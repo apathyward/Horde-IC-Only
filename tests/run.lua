@@ -214,7 +214,7 @@ check("walrus orca", E.Speak("walrus", "normal", "the enemy is here", 255, { ic 
 local cg = E.Speak("cat", "normal", "good luck", 255, { ic = false }); check("cat good hunting", cg:lower():find("hunting"), cg)
 local ch = E.Speak("chicken", "thick", "that is excellent", 255, { ic = false }); check("chicken no stutter in egg-cellent", not ch:find("e%-egg"), ch)
 local bt = E.Speak("bear", "normal", "thank you", 255, { ic = false }); check("bear thank", bt:find("thank cub"), bt)
-check("dedupe repeats", E.Tidy("thanks pod-mate pod-mate, orrk orrk") == "Thanks pod-mate, orrk")
+local dd = E.Tidy("thanks pod-mate pod-mate, orrk orrk"); check("dedupe repeats", dd == "Thanks pod-mate, orrk", dd)
 check("clause comma", E.Tidy("my apologies I am late"):find("apologies,"))
 
 if fails == 0 then print("All tests passed") else os.exit(1) end
