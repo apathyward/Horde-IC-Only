@@ -18,6 +18,8 @@ Voices\Undead.lua
 Voices\Skyborne.lua
 Voices\Bear.lua
 Voices\Cat.lua
+Voices\Walrus.lua
+Voices\Chicken.lua
 Data\Settings.lua
 Chat\Intercept.lua
 Interface\Panel.lua

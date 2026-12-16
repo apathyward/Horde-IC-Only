@@ -28,7 +28,7 @@ local function handle(msg)
   elseif cmd == "status" then
     status()
   elseif cmd == "help" then
-    ns.Say("/hic (settings window) | on|off | race <auto|orc|troll|tauren|undead|skyborne|bear|cat> | level <normal|thick|apothecary> | forms [on|off] | guild [on|off] | channel <name> [on|off] | ic [on|off] | minimap | test <text>")
+    ns.Say("/hic (settings window) | on|off | race <auto|orc|troll|tauren|undead|skyborne|bear|cat|walrus|chicken> | level <normal|thick|apothecary> | forms [on|off] | guild [on|off] | channel <name> [on|off] | ic [on|off] | minimap | test <text>")
   elseif cmd == "on" or cmd == "off" then
     d.enabled = cmd == "on"; status()
   elseif cmd == "forms" then

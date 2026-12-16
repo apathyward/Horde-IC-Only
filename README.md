@@ -22,7 +22,7 @@ The race is detected automatically. Gutterspeak is invented for this addon. Thal
 
 Click the bear on the minimap (right-click toggles the addon, drag to move it), or type `/hic`. The window sets race, level, channels and Azeroth terms, and has a live preview.
 
-- **Bear and cat forms:** when a druid shifts, the addon switches voice by itself (toggle with `/hic forms`). Bear speaks in the third person like a caveman: no articles, is/are or plurals, others are "cubs", and "everyone" becomes "everybear". Cat has normal and thick levels (purrs and rolled r's).
+- **Druid forms:** the voice switches by itself (toggle with `/hic forms`). Bear form speaks in the third person as the character's first name ("Barry need heal"), caveman style: no articles, is/are or plurals, others are "cubs", "everyone" becomes "everybear", healers are "magic friend" and mana is "blue juice". Cat form has normal and thick levels. Aquatic form is a walrus. Travel form is a cat, or a chicken for Skyborne Elves.
 - **Guild chat** is off by default; turn it on with the checkbox or `/hic guild on`.
 
 ## Commands (`/hic`)

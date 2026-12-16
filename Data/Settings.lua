@@ -29,11 +29,20 @@ end
 
 function ns.Say(msg) print("|cffc41f3bHorde IC Only|r: " .. msg) end
 
--- "bear" or "cat" while a druid is shapeshifted, otherwise nil.
+-- Skyborne elves turn into a chicken in travel form; everyone else becomes a cat.
+local function isSkyborne()
+  local _, token = UnitRace("player")
+  return token == "BloodElf" or token == "Skyborne" or ns.GetDB().race == "skyborne"
+end
+
+local function travelVoice() return isSkyborne() and "chicken" or "cat" end
+
+-- Voice for the current druid form (bear, cat, walrus or chicken), otherwise nil.
 function ns.FormVoice()
   if GetShapeshiftFormID then
     local id = GetShapeshiftFormID()
-    if id == 1 then return "cat" elseif id == 5 or id == 8 then return "bear" end
+    if id == 1 then return "cat" elseif id == 5 or id == 8 then return "bear"
+    elseif id == 4 then return "walrus" elseif id == 3 then return travelVoice() end
   end
   if GetShapeshiftForm and GetShapeshiftFormInfo then
     local i = GetShapeshiftForm()
@@ -41,6 +50,8 @@ function ns.FormVoice()
       local icon = tostring((GetShapeshiftFormInfo(i)) or "")
       if icon:find("BearForm", 1, true) then return "bear" end
       if icon:find("CatForm", 1, true) then return "cat" end
+      if icon:find("AquaticForm", 1, true) then return "walrus" end
+      if icon:find("TravelForm", 1, true) then return travelVoice() end
     end
   end
 end

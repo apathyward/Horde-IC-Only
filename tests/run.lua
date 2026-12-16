@@ -81,12 +81,19 @@ check("undead thick readable", many("undead", "thick", "the dead walk tonight", 
 check("undead thick drops articles", not E.Speak("undead", "thick", "the dead", 255, { ic = false }):lower():find("^the"))
 
 -- Bear: third person, no articles/be-verbs/plurals/adverbs, cubs, everybear
-local function bear(s) return E.Speak("bear", "normal", s, 255, { ic = false }) end
+UnitName = function() return "Barry" end
+local function bear(s) return E.Speak("bear", "normal", s, 255, { ic = true }) end
 local function bearHas(s, pat)
   for _ = 1, 40 do if bear(s):find(pat) then return true end end
   return false
 end
-check("bear third person", bearHas("I want the honey", "[Bb]ear want honey"), bear("I want the honey"))
+check("bear uses first name", bearHas("I want the honey", "Barry want honey"), bear("I want the honey"))
+check("bear need heal", bearHas("I need heal", "Barry need heal"))
+check("bear magic friend and blue juice", bearHas("I wait for the healer to get mana", "Barry wait for magic friend to get blue juice"),
+  bear("I wait for the healer to get mana"))
+UnitName = function() return "Charles" end
+check("bear keeps names ending in s", bearHas("I run", "Charles run"))
+UnitName = function() return "Barry" end
 check("bear is/are dropped", bearHas("you are a friend", "^Cub cub"), bear("you are a friend"))
 check("bear everybear", bearHas("hello everyone", "everybear"))
 check("bear nobear", bearHas("nothing and no one", "[Nn]obear and nobear"))
@@ -110,6 +117,14 @@ GetShapeshiftFormID = function() return 1 end
 check("form cat", ns.ActiveVoice() == "cat")
 GetShapeshiftFormID = function() return nil end
 check("no form", ns.ActiveVoice() == "undead")
+GetShapeshiftFormID = function() return 4 end
+check("form aquatic", ns.ActiveVoice() == "walrus")
+GetShapeshiftFormID = function() return 3 end
+check("travel is cat", ns.ActiveVoice() == "cat")
+UnitRace = function() return "Blood Elf", "BloodElf" end
+check("skyborne travel is chicken", ns.ActiveVoice() == "chicken")
+UnitRace = function() return "Undead", "Scourge" end
+GetShapeshiftFormID = function() return nil end
 ns.GetDB().forms = false
 GetShapeshiftFormID = function() return 5 end
 check("forms off", ns.ActiveVoice() == "undead")

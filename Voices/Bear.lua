@@ -3,23 +3,39 @@
 local _, ns = ...
 local E = ns.Loom
 
-local phrases = E.Compile({
-  -- bear refers to itself in the third person
-  { "i am", "bear" }, { "i will", "bear will" }, { "i have", "bear" }, { "i would", "bear would" },
-  { "i", "bear" }, { "me", "bear" }, { "my", "bear's" }, { "mine", "bear's" }, { "myself", "bear self" },
-  { "we", "bear and cub" }, { "us", "bear and cub" }, { "our", "bear and cub's" }, { "ours", "bear and cub's" },
-  { "ourselves", "bear and cub self" },
-  -- everyone else is a cub
-  { "you", "cub" }, { "your", "cub's" }, { "yours", "cub's" }, { "yourself", "cub self" },
-  { "he", "cub" }, { "she", "cub" }, { "him", "cub" }, { "her", "cub's" }, { "his", "cub's" },
-  { "hers", "cub's" }, { "himself", "cub self" }, { "herself", "cub self" },
-  { "they", "cubs" }, { "them", "cubs" }, { "their", "cubs'" }, { "theirs", "cubs'" },
-  { "friends", "cub" }, { "friend", "cub" }, { "buddy", "cub" }, { "dude", "cub" }, { "guys", "cub" },
-  { "people", "cubs" }, { "everyone", "everybear" }, { "everybody", "everybear" },
-  { "anyone", "anybear" }, { "anybody", "anybear" }, { "someone", "somebear" }, { "somebody", "somebear" },
-  { "no one", "nobear" }, { "noone", "nobear" }, { "nobody", "nobear" }, { "nothing", "nobear" },
-  { "hello", "hrrm, hello" },
-})
+-- Bear speaks of itself by the character's first name, so the rules are built per name.
+local cache = {}
+local function phrasesFor(name)
+  if cache[name] then return cache[name] end
+  local n = name
+  cache[name] = E.Compile({
+    { "i am", n }, { "i will", n .. " will" }, { "i have", n }, { "i would", n .. " would" },
+    { "i", n }, { "me", n }, { "my", n .. "'s" }, { "mine", n .. "'s" }, { "myself", n .. " self" },
+    { "we", n .. " and cub" }, { "us", n .. " and cub" }, { "our", n .. " and cub's" },
+    { "ours", n .. " and cub's" }, { "ourselves", n .. " and cub self" },
+    -- everyone else is a cub
+    { "you", "cub" }, { "your", "cub's" }, { "yours", "cub's" }, { "yourself", "cub self" },
+    { "he", "cub" }, { "she", "cub" }, { "him", "cub" }, { "her", "cub's" }, { "his", "cub's" },
+    { "hers", "cub's" }, { "himself", "cub self" }, { "herself", "cub self" },
+    { "they", "cubs" }, { "them", "cubs" }, { "their", "cubs'" }, { "theirs", "cubs'" },
+    { "friends", "cub" }, { "friend", "cub" }, { "buddy", "cub" }, { "dude", "cub" }, { "guys", "cub" },
+    { "people", "cubs" }, { "everyone", "everybear" }, { "everybody", "everybear" },
+    { "anyone", "anybear" }, { "anybody", "anybear" }, { "someone", "somebear" }, { "somebody", "somebear" },
+    { "no one", "nobear" }, { "noone", "nobear" }, { "nobody", "nobear" }, { "nothing", "nobear" },
+    { "hello", "hrrm, hello" },
+    -- the healer is a magic friend, mana is blue juice
+    { "healer", "magic friend" }, { "healers", "magic friend" }, { "mender", "magic friend" },
+    { "menders", "magic friend" }, { "priest", "magic friend" }, { "mana", "blue juice" },
+    { "out of mana", "no blue juice" },
+  })
+  return cache[name]
+end
+
+local function myName()
+  local n = UnitName and UnitName("player")
+  if type(n) ~= "string" or not n:find("^%a[%a']*$") then return "Bear" end
+  return n
+end
 
 -- Words the caveman drops entirely.
 local dropped = {
@@ -56,21 +72,23 @@ local function simple(w)
   return stem
 end
 
-local closers = { "Rawr.", "Grrr.", "*growl*", "Bear strong.", "Bear say.", "Hrrm." }
+local closers = { "Rawr.", "Grrr.", "*growl*", "%s strong.", "%s say.", "Hrrm." }
 local openers = { "Hrrm.", "Grr.", "Rawr." }
 
 ns.RegisterVoice({
   key = "bear", label = "Bear form", raceTokens = {}, levels = { "normal" },
   translate = function(text, _, ctx)
+    local name = myName()
+    keep[name:lower()] = true
     local s = E.Apply(text, E.Uncontract)
-    s = E.Apply(s, phrases)
+    s = E.Apply(s, phrasesFor(name))
     s = E.MapWords(s, simple)
     s = E.Tidy(s)
     if ctx.extras then
       if math.random() < 0.2 then s = E.Pick(openers) .. " " .. s end
       if math.random() < 0.4 then
         if not E.EndsWithMark(s) then s = s .. "." end
-        s = s .. " " .. E.Pick(closers)
+        s = s .. " " .. E.Pick(closers):format(name)
       end
     end
     return s
