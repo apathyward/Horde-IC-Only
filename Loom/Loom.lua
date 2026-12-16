@@ -81,7 +81,7 @@ end
 
 local function matchCase(src, to)
   if to == "" then return "" end
-  if src == "I" or src:find("^I'") then return to end
+  if src == "I" or src:find("^I'") or src:find("^I ") then return to end
   if #src > 1 and src:find("%a") and src == src:upper() then return to:upper() end
   if src:find("^%u") then
     return (to:gsub("^([^%a]*)(%a)", function(a, b) return a .. b:upper() end))

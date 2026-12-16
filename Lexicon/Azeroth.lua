@@ -2,6 +2,18 @@
 local _, ns = ...
 
 ns.AddLexicon({
+  -- context fixes that must beat the single-word rules below
+  { "my boss", "my taskmaster" }, { "your boss", "your taskmaster" }, { "our boss", "our taskmaster" },
+  { "his boss", "his taskmaster" }, { "her boss", "her taskmaster" }, { "their boss", "their taskmaster" },
+  { "good job", "well done" }, { "nice job", "well done" }, { "great job", "well done" },
+  { "nice work", "well done" }, { "good work", "well done" }, { "well done", "well done" },
+  { "please don't", "I beg you, do not" }, { "please do not", "I beg you, do not" },
+  { "please dont", "I beg you, do not" }, { "can you please", "would you kindly" },
+  { "could you please", "would you kindly" }, { "would you please", "would you kindly" },
+  { "dps is", "damage dealing is" }, { "dps are", "damage-dealers are" },
+  { "congrats", "congratulations" }, { "my internet", "my connection to the ether" },
+  { "the internet", "the ether" }, { "internet", "the ether" },
+  { "texting", "sending word to" }, { "dungeon", "deep delve" }, { "dungeons", "deep delves" },
   -- the world itself ("game" is never "world": a game is a contest, a good game is a good fight)
   { "world of warcraft", "Azeroth" }, { "wow", { "by the spirits", "by the ancestors" } },
   { "in game", "in Azeroth" }, { "in-game", "in Azeroth" }, { "ingame", "in Azeroth" },

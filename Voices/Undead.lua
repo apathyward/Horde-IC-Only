@@ -1,5 +1,5 @@
 -- Forsaken. Three ways of speaking:
---   normal       - locked jaw: the vowels come out squeezed ("Thenk yuu, thet's e fine blessing. Nngh.")
+--   normal       - locked jaw: a stiff, rasping voice where some longer words come out squeezed ("Thenks for the help. Nngh.")
 --   thick        - Gutterspeak: no tongue to shape a sound, so t and d hit bone and click. Short, clipped, readable.
 --   apothecary   - Royal Apothecary Society: precise, courteous, faintly sinister; the s hisses.
 -- Gutterspeak is this addon's own invention, not official lore.
@@ -48,7 +48,10 @@ local function stutter(s)
 end
 
 local function normalSpeech(text, ctx)
-  local s = E.MapWords(text, jaw)
+  -- only some longer words get squeezed, so the line stays easy to read
+  local s = E.MapWords(text, function(w)
+    if #w >= 4 and math.random() < 0.22 then return jaw(w) end
+  end)
   if ctx.extras then
     if math.random() < 0.3 then s = stutter(s) end
     if math.random() < 0.7 then
@@ -85,8 +88,13 @@ local function gutter(w)
     else i = i + 1 end
   end
   if #spots == 0 then return nil end
-  local picks = { spots[1] }
-  if #spots > 1 and #w >= 5 and spots[#spots][1] - spots[1][1] >= 3 then picks[2] = spots[#spots] end
+  local picks = {}
+  for _, sp in ipairs(spots) do
+    local last = picks[#picks]
+    if not last or sp[1] - last[1] >= 3 then picks[#picks + 1] = sp end
+    if #picks == 3 then break end
+  end
+  if #w < 4 then picks = { spots[1] } end
   local out, at = {}, 1
   for _, p in ipairs(picks) do
     out[#out + 1] = w:sub(at, p[1] - 1)
@@ -101,6 +109,10 @@ end
 
 local function thickSpeech(text, ctx)
   local s = E.Apply(E.Apply(text, E.Uncontract), clipped)
+  -- no lips or tongue: the vowels flatten on longer words as well as the clicks
+  s = E.MapWords(s, function(w)
+    if #w >= 5 and math.random() < 0.3 then return jaw(w) end
+  end)
   s = E.MapWords(s, gutter)
   s = s:gsub("%s%s+", " ")
   if ctx.extras then

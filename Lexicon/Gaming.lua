@@ -21,7 +21,7 @@ ns.AddLexicon({
   { "alt", "other hero" }, { "alts", "other heroes" }, { "twink", "gifted youth" },
   { "newb", "greenhorn" }, { "noobs", "greenhorns" }, { "scrub", "greenhorn" }, { "carry", "bear the burden" },
   { "carried", "bore the burden" }, { "afk", "away from my post" }, { "dc", "fell silent" },
-  { "dced", "fell silent" }, { "disconnected", "lost the thread" }, { "lag", "sluggishness" },
+  { "dced", "fell silent" }, { "disconnected", "lost the thread" }, { "lag", "sluggishness" }, { "lagging", "sluggish" },
   { "laggy", "sluggish" }, { "laggin", "sluggish" }, { "ping", "delay" }, { "fps", "swiftness of sight" },
   { "glitch", "mishap" }, { "glitched", "went awry" }, { "bug", "mishap" }, { "bugged", "gone awry" },
   { "bugs", "mishaps" }, { "exploit", "cheat" }, { "exploiting", "cheating" }, { "hacker", "cheat" },

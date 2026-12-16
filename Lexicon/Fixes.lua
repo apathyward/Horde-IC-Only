@@ -2,6 +2,12 @@
 -- Only forms that cannot be another real word are listed (so "ill", "id", "its" and "were" stay as typed).
 local _, ns = ...
 
+-- "lets" is only repaired when a verb clearly follows ("lets" alone could be a real word)
+for _, v in ipairs({ "go", "do", "get", "see", "try", "start", "farm", "run", "wait", "kill", "fight", "head",
+  "move", "pull", "hit", "begin", "make", "take", "meet", "stay", "leave", "rest", "eat", "drink", "hunt" }) do
+  ns.AddFixes({ { "lets " .. v, "let's " .. v } })
+end
+
 ns.AddFixes({
   -- the lone "i"
   { "i", "I" },

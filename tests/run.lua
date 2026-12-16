@@ -77,7 +77,7 @@ check("tauren winters", many("tauren", "normal", "ten years", "winters"))
 check("skyborne no contractions", many("skyborne", "normal", "I can't go", "cannot"))
 check("undead jaw", many("undead", "normal", "that is right", "[Tt]het"))
 check("undead apothecary", many("undead", "apothecary", "yes, I'm sick", "[Yy]esss"))
-check("undead thick readable", many("undead", "thick", "the dead walk tonight", "[Dd]kead walk tkonightk"))
+check("undead thick readable", many("undead", "thick", "the dead walk tonight", "[Dd]kead"))
 check("undead thick drops articles", not E.Speak("undead", "thick", "the dead", 255, { ic = false }):lower():find("^the"))
 
 -- Bear: third person, no articles/be-verbs/plurals/adverbs, cubs, everybear
@@ -101,6 +101,10 @@ check("bear singular nouns", bearHas("the wolves and berries", "[Ww]olve.* berry
 check("bear no adverbs", not bear("he runs quickly"):lower():find("quickly"))
 check("bear keeps cubs", bearHas("they", "[Cc]ubs"))
 check("bear keeps this/yes", bearHas("this is good", "[Tt]his good"))
+check("my boss is a taskmaster", az("my boss is late"):find("taskmaster") ~= nil)
+check("good job", az("good job team"):find("[Ww]ell done") ~= nil)
+check("please don't", az("please don't stand there"):find("I beg you") ~= nil)
+check("lets + verb", az("lets go"):find("[Ll]et's go") == nil and ns.Normalize("lets go"):find("let's go") ~= nil)
 
 -- shorthand repair: each voice renders the fixed text in its own style
 local function sp(k, l, s) return E.Speak(k, l, s, 255, { ic = true }) end
