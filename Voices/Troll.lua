@@ -11,7 +11,7 @@ local normal = E.Compile({
   { "what's", "what be" }, { "yourself", "yaself" }, { "myself", "meself" },
   { "you", "ya" }, { "your", "ya" }, { "nothing", "nuttin'" }, { "something", "somethin'" },
   { "anything", "anyting" }, { "everything", "everyting" }, { "someone", "somebody" },
-  { "going to", "gonna" }, { "want to", "wanna" }, { "got to", "gotta" }, { "have to", "gotta" },
+  { "going to", "gonna" }, { "going to the", "goin' to da" }, { "i'm going to", "I be goin' to" }, { "want to", "wanna" }, { "got to", "gotta" }, { "have to", "gotta" },
   { "out of", "outta" }, { "kind of", "kinda" }, { "really", "real" }, { "hello", { "hey", "ey" } },
   { "hi", { "hey", "ey" } }, { "isn't", "ain't" }, { "aren't", "ain't" }, { "doesn't", "don't" },
   -- address words are swapped, not appended

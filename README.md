@@ -47,6 +47,7 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 ## Changelog
 
+- **1.5.5:** Small fixes: Bear greetings and "how are you", Troll "going to the", Chicken "weary bones".
 - **1.5.4:** Better flow: commas after back-soon phrases, "Barry sorry," and names or friends before "that was".
 - **1.5.3:** Fewer clucks and stutters for Chicken, fewer pauses for Walrus. Fixed "no problem" (Chicken, apothecary) and "good luck" (Orc thick). Cat thick keeps the comma after "grooming".
 - **1.5.2:** Fixes the repeat collapse so it catches every repeat (1.5.1 missed some). Use 1.5.2, not 1.5.1.

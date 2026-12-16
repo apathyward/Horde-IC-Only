@@ -27,7 +27,7 @@ local words = E.Compile({
   { "idiot", "bird-brain" }, { "fox", "fox!" }, { "enemy", "fox" }, { "enemies", "foxes" }, { "danger", "hawk overhead" },
   { "dangerous", "hawk-infested" }, { "kill", "peck to bits" }, { "fight", "scrap" },
   { "home", "coop" }, { "house", "coop" }, { "hut", "coop" }, { "bed", "nest" }, { "sleep", "roost" },
-  { "tired", "ready to roost" }, { "weary", "ready to roost" },
+  { "tired", "ready to roost" }, { "weary bones", "tired bones" }, { "weary", "ready to roost" },
   { "mom", "mother hen" }, { "dad", "rooster" }, { "boss", "rooster" }, { "leader", "rooster" },
   { "kids", "chicks" }, { "kid", "chick" }, { "baby", "chick" }, { "children", "chicks" },
   { "younglings", "chicks" }, { "youngling", "chick" }, { "girl", "hen" }, { "woman", "hen" },

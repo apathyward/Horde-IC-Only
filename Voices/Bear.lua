@@ -38,7 +38,7 @@ local function phrasesFor(name)
     { "i see", n .. " see" }, { "well fought", "good fight" }, { "fine fight", "good fight" },
     { "well done", "good work" }, { "back in a moment", n .. " back soon" }, { "back shortly", n .. " back soon" },
     { "back in moment", n .. " back soon" }, { "see you later", n .. " see cub later" },
-    { "see you", n .. " see cub" }, { "going to", "go to" },
+    { "see you", n .. " see cub" }, { "going to", "go to" }, { "greetings", "hello" }, { "how are you", "how cub feel" },
     -- the bear's world: honey, caves, cubs, cold time
     { "food", "honey" }, { "gold", "shiny" }, { "coin", "shiny" }, { "money", "shiny" }, { "home", "cave" },
     { "house", "cave" }, { "hut", "cave" }, { "inn", "cave" }, { "mom", "mama bear" }, { "mother", "mama bear" },
