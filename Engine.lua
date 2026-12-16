@@ -1,0 +1,206 @@
+-- Horde IC Only: translation engine shared by every race. Pure Lua 5.1, no WoW API, so it is testable offline.
+local _, ns = ...
+local E = {}
+ns.Engine = E
+ns.races = ns.races or {}
+ns.raceOrder = ns.raceOrder or {}
+
+local concat, random = table.concat, math.random
+
+---------------------------------------------------------------------------
+-- Protected spans: links, colour codes, textures, {raid marks} and %t pass through untouched.
+---------------------------------------------------------------------------
+function E.Protect(text)
+  local saved, n = {}, 0
+  local function stash(s) n = n + 1; saved[n] = s; return "\1" .. n .. "\2" end
+  text = text:gsub("|c%x%x%x%x%x%x%x%x|H.-|h.-|h|r", stash)
+  text = text:gsub("|H.-|h.-|h", stash)
+  text = text:gsub("|T.-|t", stash)
+  text = text:gsub("|A.-|a", stash)
+  text = text:gsub("|c%x%x%x%x%x%x%x%x", stash)
+  text = text:gsub("|r", stash)
+  text = text:gsub("{%a+}", stash)
+  text = text:gsub("%%t", stash)
+  return text, saved
+end
+
+function E.Restore(text, saved)
+  return (text:gsub("\1(%d+)\2", function(i) return saved[tonumber(i)] end))
+end
+
+---------------------------------------------------------------------------
+-- Tokens and case
+---------------------------------------------------------------------------
+local function tokenize(text)
+  local toks, pos = {}, 1
+  while pos <= #text do
+    local s, e = text:find("^%a[%a']*", pos)
+    if s then
+      toks[#toks + 1] = { w = true, t = text:sub(s, e) }
+    else
+      s, e = text:find("^[^%a]+", pos)
+      toks[#toks + 1] = { t = text:sub(s, e) }
+    end
+    pos = e + 1
+  end
+  return toks
+end
+
+local function matchCase(src, to)
+  if to == "" then return "" end
+  if src == "I" or src:find("^I'") then return to end
+  if #src > 1 and src:find("%a") and src == src:upper() then return to:upper() end
+  if src:find("^%u") then
+    return (to:gsub("^([^%a]*)(%a)", function(a, b) return a .. b:upper() end))
+  end
+  return to
+end
+E.MatchCase = matchCase
+
+---------------------------------------------------------------------------
+-- Rule lists: { "phrase", "replacement" | { choices } | function(src), chance = 0..1 }
+-- Phrases are whole words, case-insensitive; the longest phrase starting at a word wins.
+---------------------------------------------------------------------------
+function E.Compile(list)
+  local c = { by = {} }
+  for idx, r in ipairs(list) do
+    local words = {}
+    for w in r[1]:lower():gmatch("[%a']+") do words[#words + 1] = w end
+    local rule = { words = words, n = #words, to = r[2], chance = r.chance or 1, idx = idx }
+    local bucket = c.by[words[1]]
+    if not bucket then bucket = {}; c.by[words[1]] = bucket end
+    bucket[#bucket + 1] = rule
+  end
+  for _, bucket in pairs(c.by) do
+    table.sort(bucket, function(a, b)
+      if a.n ~= b.n then return a.n > b.n end
+      return a.idx < b.idx
+    end)
+  end
+  return c
+end
+
+function E.Apply(text, compiled)
+  local toks, out, i = tokenize(text), {}, 1
+  while i <= #toks do
+    local tk, done = toks[i], false
+    local bucket = tk.w and compiled.by[tk.t:lower()]
+    if bucket then
+      for _, r in ipairs(bucket) do
+        local j, ok = i, true
+        for k = 2, r.n do
+          local sep, nxt = toks[j + 1], toks[j + 2]
+          if not (sep and not sep.w and sep.t == " " and nxt and nxt.w and nxt.t:lower() == r.words[k]) then
+            ok = false
+            break
+          end
+          j = j + 2
+        end
+        if ok then
+          local parts = {}
+          for k = i, j do parts[#parts + 1] = toks[k].t end
+          local src = concat(parts)
+          if random() <= r.chance then
+            local to = r.to
+            if type(to) == "table" then to = to[random(#to)] end
+            if type(to) == "function" then to = to(src) end
+            out[#out + 1] = matchCase(src, to)
+          else
+            out[#out + 1] = src
+          end
+          i, done = j + 1, true
+          break
+        end
+      end
+    end
+    if not done then out[#out + 1] = tk.t; i = i + 1 end
+  end
+  return concat(out)
+end
+
+-- fn(word) -> replacement or nil, for every word.
+function E.MapWords(text, fn)
+  return (text:gsub("%a[%a']*", function(w) return fn(w) end))
+end
+
+---------------------------------------------------------------------------
+-- Tidy: spacing, doubled commas, capital letters (not after "..." so trailing off stays lower-case)
+---------------------------------------------------------------------------
+function E.Tidy(s)
+  s = s:gsub("%s+", " ")
+  s = s:gsub("%s+([,%.!%?;:])", "%1")
+  s = s:gsub("^[%s,;:]+", "")
+  s = s:gsub(",%s*,", ",")
+  s = s:gsub("[,;:]%s*([%.!%?])", "%1")
+  s = s:gsub("%s+$", "")
+  s = s:gsub("^([^%a\1]*)(%l)", function(a, b) return a .. b:upper() end)
+  s = s:gsub("()([%.!%?]+)(%s+)([\"']?)(%l)", function(_, p, sp, q, c)
+    if p == "..." then return nil end
+    return p .. sp .. q .. c:upper()
+  end)
+  return s
+end
+
+function E.EndsWithMark(s)
+  return s:find("[%.!%?][\"']?$") ~= nil
+end
+
+function E.Pick(list) return list[random(#list)] end
+
+---------------------------------------------------------------------------
+-- Shared: spoken-style contractions written out (races that speak in full sentences)
+---------------------------------------------------------------------------
+E.Uncontract = E.Compile({
+  { "i'm", "I am" }, { "you're", "you are" }, { "we're", "we are" }, { "they're", "they are" },
+  { "he's", "he is" }, { "she's", "she is" }, { "it's", "it is" }, { "that's", "that is" },
+  { "there's", "there is" }, { "what's", "what is" }, { "who's", "who is" }, { "here's", "here is" },
+  { "i've", "I have" }, { "you've", "you have" }, { "we've", "we have" }, { "they've", "they have" },
+  { "i'll", "I will" }, { "you'll", "you will" }, { "he'll", "he will" }, { "she'll", "she will" },
+  { "we'll", "we will" }, { "they'll", "they will" }, { "it'll", "it will" },
+  { "i'd", "I would" }, { "you'd", "you would" }, { "we'd", "we would" }, { "they'd", "they would" },
+  { "don't", "do not" }, { "doesn't", "does not" }, { "didn't", "did not" }, { "isn't", "is not" },
+  { "aren't", "are not" }, { "wasn't", "was not" }, { "weren't", "were not" }, { "haven't", "have not" },
+  { "hasn't", "has not" }, { "hadn't", "had not" }, { "won't", "will not" }, { "wouldn't", "would not" },
+  { "couldn't", "could not" }, { "shouldn't", "should not" }, { "can't", "cannot" }, { "ain't", "is not" },
+  { "let's", "let us" }, { "gonna", "going to" }, { "wanna", "want to" }, { "gotta", "have to" },
+})
+
+---------------------------------------------------------------------------
+-- Races
+-- ns.RegisterRace{ key, label, raceTokens = {UnitRace tokens}, levels = {...}, translate = fn(text, level, ctx) }
+-- ctx.extras is false when the line must be kept short (openers, closers and sounds are skipped).
+---------------------------------------------------------------------------
+function ns.RegisterRace(def)
+  ns.races[def.key] = def
+  ns.raceOrder[#ns.raceOrder + 1] = def.key
+end
+
+function E.LevelValid(raceKey, level)
+  local r = ns.races[raceKey]
+  if not r then return false end
+  for _, l in ipairs(r.levels) do
+    if l == level then return true end
+  end
+  return false
+end
+
+-- Speak(raceKey, level, text, max, opts) -> the line in character, never longer than max bytes
+-- (falls back to dropping extras, then to the in-game terms only, then to the original line).
+function E.Speak(raceKey, level, text, max, opts)
+  opts = opts or {}
+  local race = ns.races[raceKey]
+  if not race or text:find("^%s*$") then return text end
+  if not E.LevelValid(raceKey, level) then level = "normal" end
+  local protected, saved = E.Protect(text)
+  local base = protected
+  if opts.ic ~= false and ns.TranslateIC then base = ns.TranslateIC(protected) end
+
+  for _, extras in ipairs({ true, false }) do
+    local out = E.Tidy(race.translate(base, level, { extras = extras }))
+    out = E.Restore(out, saved)
+    if not max or #out <= max then return out end
+  end
+  local plain = E.Restore(E.Tidy(base), saved)
+  if not max or #plain <= max then return plain end
+  return text
+end
