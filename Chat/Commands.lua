@@ -5,8 +5,9 @@ local E = ns.Loom
 local function status()
   local d = ns.GetDB()
   local voice = ns.ActiveVoice()
-  ns.Say(("%s | race: %s (%s) | level: %s | Azeroth terms: %s"):format(
-    d.enabled and "ON" or "OFF", d.race, voice or "none", ns.ActiveLevel(voice), d.ic and "on" or "off"))
+  ns.Say(("%s | voice: %s | race: %s | level: %s | Azeroth terms: %s | druid forms: %s | guild: %s"):format(
+    d.enabled and "ON" or "OFF", voice or "none", d.race, ns.ActiveLevel(voice), d.ic and "on" or "off",
+    d.forms and "on" or "off", d.channels.GUILD and "on" or "off"))
   if ns.RefreshPanel then ns.RefreshPanel() end
 end
 
@@ -27,9 +28,16 @@ local function handle(msg)
   elseif cmd == "status" then
     status()
   elseif cmd == "help" then
-    ns.Say("/hic (settings window) | on|off | race <auto|orc|troll|tauren|undead|skyborne> | level <normal|thick|apothecary> | channel <name> [on|off] | ic [on|off] | minimap | test <text>")
+    ns.Say("/hic (settings window) | on|off | race <auto|orc|troll|tauren|undead|skyborne|bear|cat> | level <normal|thick|apothecary> | forms [on|off] | guild [on|off] | channel <name> [on|off] | ic [on|off] | minimap | test <text>")
   elseif cmd == "on" or cmd == "off" then
     d.enabled = cmd == "on"; status()
+  elseif cmd == "forms" then
+    d.forms = toggle(arg:lower(), d.forms); status()
+  elseif cmd == "guild" then
+    local on = toggle(arg:lower(), d.channels.GUILD)
+    d.channels.GUILD, d.channels.OFFICER = on, on
+    ns.Say("Guild chat accent: " .. (on and "on" or "off"))
+    if ns.RefreshPanel then ns.RefreshPanel() end
   elseif cmd == "ic" then
     d.ic = toggle(arg:lower(), d.ic); status()
   elseif cmd == "race" then

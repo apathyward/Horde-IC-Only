@@ -16,6 +16,8 @@ Voices\Troll.lua
 Voices\Tauren.lua
 Voices\Undead.lua
 Voices\Skyborne.lua
+Voices\Bear.lua
+Voices\Cat.lua
 Data\Settings.lua
 Chat\Intercept.lua
 Interface\Panel.lua

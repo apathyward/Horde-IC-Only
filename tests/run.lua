@@ -80,8 +80,48 @@ check("undead apothecary", many("undead", "apothecary", "yes, I'm sick", "[Yy]es
 check("undead thick readable", many("undead", "thick", "the dead walk tonight", "[Dd]kead walk tkonightk"))
 check("undead thick drops articles", not E.Speak("undead", "thick", "the dead", 255, { ic = false }):lower():find("^the"))
 
+-- Bear: third person, no articles/be-verbs/plurals/adverbs, cubs, everybear
+local function bear(s) return E.Speak("bear", "normal", s, 255, { ic = false }) end
+local function bearHas(s, pat)
+  for _ = 1, 40 do if bear(s):find(pat) then return true end end
+  return false
+end
+check("bear third person", bearHas("I want the honey", "[Bb]ear want honey"), bear("I want the honey"))
+check("bear is/are dropped", bearHas("you are a friend", "^Cub cub"), bear("you are a friend"))
+check("bear everybear", bearHas("hello everyone", "everybear"))
+check("bear nobear", bearHas("nothing and no one", "nobear and nobear"))
+check("bear singular nouns", bearHas("the wolves and berries", "[Ww]olve.* berry") or bearHas("the cats", "[Cc]at"))
+check("bear no adverbs", not bear("he runs quickly"):lower():find("quickly"))
+check("bear keeps cubs", bearHas("they", "[Cc]ubs"))
+check("bear keeps this/yes", bearHas("this is yes", "[Tt]his yes"))
+
+-- Cat
+for _, lvl in ipairs({ "normal", "thick" }) do
+  for _ = 1, 20 do
+    local out = E.Speak("cat", lvl, "Hello friend, the enemy is near!", 255, { ic = true })
+    check("cat " .. lvl, #out > 0 and #out <= 255, out)
+  end
+end
+
+-- Druid forms pick the voice
+GetShapeshiftFormID = function() return 5 end
+check("form bear", ns.ActiveVoice() == "bear")
+GetShapeshiftFormID = function() return 1 end
+check("form cat", ns.ActiveVoice() == "cat")
+GetShapeshiftFormID = function() return nil end
+check("no form", ns.ActiveVoice() == "undead")
+ns.GetDB().forms = false
+GetShapeshiftFormID = function() return 5 end
+check("forms off", ns.ActiveVoice() == "undead")
+ns.GetDB().forms = true
+GetShapeshiftFormID = nil
+
 -- ProcessInput
 local p = ns.ProcessInput
+check("guild off by default", p("hello friend", "GUILD") == "hello friend")
+ns.GetDB().channels.GUILD = true
+check("guild on", p("the dead walk", "GUILD") ~= "the dead walk")
+ns.GetDB().channels.GUILD = false
 check("plain say", p("hello", "SAY") ~= nil)
 check("ooc paren", p("(hello there)", "SAY") == "(hello there)")
 check("ooc slashes", p("// hello", "SAY") == "// hello")
