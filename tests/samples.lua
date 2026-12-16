@@ -130,7 +130,9 @@ if arg and arg[1] == "show" then
   end
 end
 if arg and arg[1] == "all" then
-  for _, src in ipairs(lines) do
+  local limit = tonumber(arg[4]) or #lines
+  for i = 1, math.min(limit, #lines) do
+    local src = lines[i]
     print("> " .. src)
     print("  " .. E.Speak(arg[2] or "orc", arg[3] or "normal", src, 255, { ic = true }))
   end

@@ -11,6 +11,7 @@ local defaults = {
     CHANNEL6 = false, CHANNEL7 = false, CHANNEL8 = false, CHANNEL9 = false, CHANNEL10 = false },
   minimap = { hide = false, angle = 215 },
   channelVoice = {},
+  feedback = { enabled = false, words = {}, flags = {}, count = 0 },
 }
 
 local function fill(dst, src)

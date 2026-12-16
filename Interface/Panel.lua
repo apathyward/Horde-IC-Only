@@ -66,6 +66,7 @@ function ns.RefreshPanel()
   checks.enabled:SetChecked(d.enabled)
   checks.ic:SetChecked(d.ic)
   checks.forms:SetChecked(d.forms)
+  checks.feedback:SetChecked(d.feedback.enabled)
   for _, row in ipairs(rows) do
     row.check:SetChecked(d.channels[row.key])
     row.button:SetText(voiceText(d.channelVoice[row.key] or "auto"))
@@ -93,7 +94,7 @@ end
 
 local function build()
   local f = CreateFrame("Frame", "HordeICOnlyPanel", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-  f:SetSize(380, 620)
+  f:SetSize(380, 690)
   f:SetPoint("CENTER")
   f:SetFrameStrata("DIALOG")
   f:SetMovable(true)
@@ -189,6 +190,20 @@ local function build()
   previewOut:SetJustifyH("LEFT")
   previewOut:SetJustifyV("TOP")
   previewOut:SetHeight(50)
+
+  checks.feedback = checkbox(f, "Help improve the addon (saves word counts locally)", 24, -612, function(v)
+    d.feedback.enabled = v
+  end)
+  local exp = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+  exp:SetSize(110, 22)
+  exp:SetPoint("TOPLEFT", 26, -640)
+  exp:SetText("Export")
+  exp:SetScript("OnClick", function() ns.ShowExport() end)
+  local clr = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+  clr:SetSize(110, 22)
+  clr:SetPoint("LEFT", exp, "RIGHT", 8, 0)
+  clr:SetText("Clear")
+  clr:SetScript("OnClick", function() ns.ClearFeedback() end)
 
   f:SetScript("OnShow", function() ns.RefreshPanel() end)
   return f

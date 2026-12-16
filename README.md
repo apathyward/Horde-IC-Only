@@ -31,10 +31,28 @@ Start a message with `(` or `//` to send it as is.
 - `/hic voice <channel> <auto|race|voice>` (channel `1`–`10` works too)
 - `/hic forms [on|off]`, `/hic guild [on|off]`, `/hic ic [on|off]`
 - `/hic test <text>`
+- `/hic feedback [on|off]`, `/hic flag [note]`, `/hic export`, `/hic clear`
+
+## Help improve the addon (optional, off by default)
+
+Turn on "Help improve the addon" in settings. While on, the addon saves **word counts only** to your own saved variables: words you type, plus words in public say, yell and channel chat. It never saves sentences, player names, whispers, party, raid or guild chat.
+
+- `/hic flag` marks your last line as a bad translation.
+- `/hic export` shows a block to copy. Paste it into a "Slang submission" issue on GitHub. Nothing is sent automatically; WoW addons cannot use the network.
+- `/hic clear` deletes everything saved.
+
+Maintainers run `tools/propose.sh <issue numbers>`. It builds a report, runs the tests and opens a PR for review. Nothing merges on its own.
+
+Check your game's addon rules before turning this on.
+
+## Changelog
+
+- **1.2.0:** opt-in feedback and export, `tools/` for community reports, Undead thick easier to read on long words, many translation fixes, expanded dictionaries, numbered channels.
+- **1.1.0:** druid forms, per-channel voices, settings window.
 
 ## Layout
 
-`Loom/` engine, `Lexicon/` word lists, `Voices/` one file per voice, `Data/` settings, `Chat/` chat hook and commands, `Interface/` window and minimap button.
+`Loom/` engine, `Lexicon/` word lists, `Voices/` one file per voice, `Data/` settings and feedback, `Chat/` chat hook and commands, `Interface/` window and minimap button, `tools/` community report scripts.
 
 Tests: `lua5.1 tests/run.lua`
 

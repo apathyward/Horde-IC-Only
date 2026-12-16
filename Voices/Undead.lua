@@ -92,7 +92,7 @@ local function gutter(w)
   for _, sp in ipairs(spots) do
     local last = picks[#picks]
     if not last or sp[1] - last[1] >= 3 then picks[#picks + 1] = sp end
-    if #picks == 3 then break end
+    if #picks >= (#w >= 8 and 2 or 3) then break end
   end
   if #w < 4 then picks = { spots[1] } end
   local out, at = {}, 1
@@ -111,7 +111,7 @@ local function thickSpeech(text, ctx)
   local s = E.Apply(E.Apply(text, E.Uncontract), clipped)
   -- no lips or tongue: the vowels flatten on longer words as well as the clicks
   s = E.MapWords(s, function(w)
-    if #w >= 5 and math.random() < 0.3 then return jaw(w) end
+    if #w >= 5 and #w <= 7 and math.random() < 0.3 then return jaw(w) end
   end)
   s = E.MapWords(s, gutter)
   s = s:gsub("%s%s+", " ")

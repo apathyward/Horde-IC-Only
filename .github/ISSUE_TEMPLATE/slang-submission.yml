@@ -1,0 +1,16 @@
+name: Slang submission
+description: Share slang or bad translations from /hic export
+labels: ["slang-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only word counts and lines you flagged are in the export. Check it before posting.
+  - type: textarea
+    id: export
+    attributes:
+      label: Paste the /hic export block
+      description: Starts with HIC1
+      render: text
+    validations:
+      required: true

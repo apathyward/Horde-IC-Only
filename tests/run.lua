@@ -184,6 +184,21 @@ ns.GetDB().channels.CHANNEL2 = true
 ns.GetDB().channels.CHANNEL6 = true
 check("channel 6 toggled on", p("/6 the dead walk", "SAY") ~= "/6 the dead walk")
 ns.GetDB().channels.CHANNEL6 = false
+-- feedback: off by default, counts words only, flags the last line
+ns.CollectWords("fuzzywuzz is here")
+check("feedback off by default", next(ns.GetDB().feedback.words) == nil)
+ns.GetDB().feedback.enabled = true
+ns.CollectWords("Fuzzywuzz fuzzywuzz |cff1eff00|Hitem:1|h[Sword]|h|r hi")
+check("feedback counts once per line", ns.GetDB().feedback.words.fuzzywuzz == 1)
+check("feedback skips links and short words", not ns.GetDB().feedback.words.sword and not ns.GetDB().feedback.words.hi)
+p("fuzzywuzz the dead walk", "SAY")
+check("flag last line", ns.FlagLast("odd"))
+local ex = ns.BuildExport()
+check("export format", ex:find("^HIC1\n") and ex:find("w fuzzywuzz 2") and ex:find("\nf undead"), ex)
+ns.ClearFeedback()
+check("clear", next(ns.GetDB().feedback.words) == nil and #ns.GetDB().feedback.flags == 0)
+ns.GetDB().feedback.enabled = false
+
 ns.GetDB().enabled = false
 check("disabled", p("hello friend", "SAY") == "hello friend")
 

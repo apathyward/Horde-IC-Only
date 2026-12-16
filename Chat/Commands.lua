@@ -29,7 +29,7 @@ local function handle(msg)
   elseif cmd == "status" then
     status()
   elseif cmd == "help" then
-    ns.Say("/hic (settings window) | on|off | race <auto|orc|troll|tauren|undead|skyborne|bear|cat|walrus|chicken> | level <normal|thick|apothecary> | forms [on|off] | guild [on|off] | voice <channel> <auto|race|voice> | channel <name> [on|off] | ic [on|off] | minimap | test <text>")
+    ns.Say("/hic (settings window) | on|off | race <auto|orc|troll|tauren|undead|skyborne|bear|cat|walrus|chicken> | level <normal|thick|apothecary> | forms [on|off] | guild [on|off] | voice <channel> <auto|race|voice> | channel <name> [on|off] | ic [on|off] | feedback [on|off] | flag [note] | export | clear | minimap | test <text>")
   elseif cmd == "on" or cmd == "off" then
     d.enabled = cmd == "on"; status()
   elseif cmd == "forms" then
@@ -71,6 +71,18 @@ local function handle(msg)
     else
       ns.Say("/hic voice <say|yell|party|raid|guild|officer|whisper|instance|emote|1-10> <auto|race|" .. table.concat(ns.voiceOrder, "|") .. ">")
     end
+  elseif cmd == "feedback" then
+    local fb = d.feedback
+    fb.enabled = toggle(arg:lower(), fb.enabled)
+    ns.Say("Feedback (word counts, saved locally only): " .. (fb.enabled and "on" or "off"))
+    if ns.RefreshPanel then ns.RefreshPanel() end
+  elseif cmd == "flag" then
+    if ns.FlagLast(arg) then ns.Say("Flagged your last line. /hic export to share.")
+    else ns.Say("Nothing to flag yet.") end
+  elseif cmd == "export" then
+    ns.ShowExport()
+  elseif cmd == "clear" then
+    ns.ClearFeedback(); ns.Say("Saved feedback cleared.")
   elseif cmd == "minimap" then
     d.minimap.hide = not d.minimap.hide
     if ns.RefreshMinimap then ns.RefreshMinimap() end
