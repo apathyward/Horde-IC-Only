@@ -1,4 +1,5 @@
--- Darkspear Troll: th -> d/t, "da", -in', "be", "mon". Thick: full Darkspear.
+-- Darkspear Troll: Caribbean cadence. th -> t/d, "be" for is/am/are, dropped g, loa and juju in place of plain words.
+-- Normal: the sound shifts. Thick: adds the grammar and the Darkspear vocabulary.
 local _, ns = ...
 local E = ns.Loom
 
@@ -13,29 +14,36 @@ local normal = E.Compile({
   { "going to", "gonna" }, { "want to", "wanna" }, { "got to", "gotta" }, { "have to", "gotta" },
   { "out of", "outta" }, { "kind of", "kinda" }, { "really", "real" }, { "hello", { "hey", "ey" } },
   { "hi", { "hey", "ey" } }, { "isn't", "ain't" }, { "aren't", "ain't" }, { "doesn't", "don't" },
+  -- address words are swapped, not appended
+  { "friend", "mon" }, { "friends", "mon" }, { "dear friend", "mon" }, { "my good fellow", "mon" },
+  { "man", "mon" }, { "dude", "mon" }, { "bro", "mon" }, { "brother", "mon" },
+  { "good luck", "good juju" }, { "luck", "juju" }, { "lucky", "juju-blessed" },
+  { "no problem", "no worry" }, { "no trouble", "no worry" }, { "problem", "trouble" },
+  { "very well", "irie" }, { "ok", "irie" }, { "okay", "irie" }, { "alright", "irie" }, { "all right", "irie" },
+  { "very", "real" }, { "crazy", "mad" }, { "ha", "hah" }, { "ha ha", "hah hah" },
 })
 
 local thick = E.Compile({
   { "thank you so much", "tank ya plenty" }, { "thank you very much", "tank ya plenty" },
   { "i'm", "me be" }, { "i am", "me be" }, { "i'll", "me gonna" }, { "i've", "me" }, { "i", "me" },
   { "my", "me" }, { "was", "be" }, { "were", "be" }, { "is", "be" }, { "are", "be" }, { "am", "be" },
-  { "yes", { "yah", "yah, mon" } }, { "very", "real" }, { "before", "'fore" }, { "and", "an'" },
+  { "yes", { "yah", "yah, mon" } }, { "aye", "yah" }, { "no", "nah" }, { "before", "'fore" }, { "and", "an'" },
   { "of", "o'" }, { "little", "lil'" }, { "small", "lil'" }, { "friend", "bruddah" }, { "friends", "bruddahs" },
-  { "brother", "bruddah" }, { "sister", "sistah" }, { "drink", "grog" }, { "ale", "grog" },
+  { "sister", "sistah" }, { "drink", "grog" }, { "ale", "grog" },
   { "should", "oughta" }, { "to", "ta", chance = 0.7 }, { "for", "fa", chance = 0.7 },
   { "humans", "pinkskins" }, { "human", "pinkskin" },
+  { "magic", "juju" }, { "spell", "juju" }, { "spells", "juju" }, { "curse", "hex" }, { "ghost", "spirit" },
+  { "god", "loa" }, { "gods", "loa" }, { "die", "meet Bwonsamdi" }, { "died", "met Bwonsamdi" },
+  { "dead", "wit' Bwonsamdi" }, { "kill", "send ta Bwonsamdi" }, { "stupid", "dumb as a murloc" },
+  { "idiot", "murloc-brain" }, { "soon", "soon come" }, { "strong", "mighty" }, { "tomorrow", "next sun" },
+  { "enemy", "enemy o' da tribe" }, { "afraid", "fearin'" }, { "scared", "fearin'" },
 })
 
-local tags = { ", mon", ", mon", ", ya know" }
-local closers = {
-  thanks = { "Good juju.", "Da loa bless ya." }, fight = { "Da spirits be wit' us.", "Bwonsamdi be waitin' fa dem." },
-  any = { "Da loa be watchin'.", "Dat be strong juju.", "Da spirits be tellin' me so." },
-}
 local openers = { "Ey!", "Ooh!", "Heh." }
 
 local function dropGs(w)
   local stem, plural = w:match("^(%a-)ing(s?)$")
-  if stem and stem:find("[aeiouyAEIOUY]") and w:lower() ~= "taing" then return stem .. "in'" .. plural end
+  if stem and stem:find("[aeiouyAEIOUY]") and w:lower() ~= "taing" and w:lower() ~= "greetings" then return stem .. "in'" .. plural end
 end
 
 local function thWords(w)
@@ -53,20 +61,7 @@ ns.RegisterVoice({
     s = E.Apply(s, normal)
     s = E.MapWords(s, function(w) return dropGs(w) or thWords(w) end)
     s = E.Tidy(s)
-    if ctx.extras then
-      if math.random() < (level == "thick" and 0.65 or 0.5) and not s:lower():find("mon") then
-        local tag = E.Pick(tags)
-        local body, mark = s:match("^(.-)([%.!%?]*)$")
-        s = body .. tag .. (mark ~= "" and mark or ".")
-      end
-      if level == "thick" and math.random() < 0.3 then
-        local l = s:lower()
-        local k = (l:find("tank") or l:find("good")) and "thanks" or (l:find("fight") or l:find("kill")) and "fight" or "any"
-        if not E.EndsWithMark(s) then s = s .. "." end
-        s = s .. " " .. E.Pick(closers[k])
-      end
-      if level == "thick" and math.random() < 0.25 then s = E.Pick(openers) .. " " .. s end
-    end
+    if ctx.extras and level == "thick" and math.random() < 0.2 then s = E.Pick(openers) .. " " .. s end
     return s
   end,
 })

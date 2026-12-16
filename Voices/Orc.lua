@@ -1,19 +1,31 @@
--- Orc: blunt, short, no softening. Thick: grunts, with Orcish words.
+-- Orc: blunt and martial. Short sentences, honor and blood. Words are swapped, not tacked on.
+-- Normal: gruff vocabulary. Thick: "me" grammar, no helper verbs, Orcish words in place of the plain ones.
 local _, ns = ...
 local E = ns.Loom
 
 local normal = E.Compile({
   { "hello there", "Throm-ka" }, { "hello", "Throm-ka" }, { "hi", "Throm-ka" }, { "greetings", "Throm-ka" },
-  { "well met", "Throm-ka" },
-  { "thank you very much", "Aka'magosh" }, { "thank you", { "Aka'magosh", "my thanks" } },
-  { "thanks", { "Aka'magosh", "my thanks" } },
+  { "well met", "Throm-ka" }, { "goodbye", "Lok'tar" }, { "farewell", "Lok'tar" }, { "bye", "Lok'tar" },
+  { "thank you very much", "Aka'magosh" }, { "thank you", "Aka'magosh" }, { "thanks", "Aka'magosh" },
   { "for the horde", "Lok'tar ogar" },
-  { "goodbye", "Lok'tar" }, { "farewell", "Lok'tar" },
+  { "very well", "dabu" }, { "ok", "dabu" }, { "okay", "dabu" }, { "alright", "dabu" }, { "all right", "dabu" },
+  { "sure", "dabu" },
+  { "ha", "kek" }, { "ha ha", "kek" }, { "hah", "kek" }, { "heh", "kek" },
+  { "friend", "brother" }, { "friends", "brothers" }, { "dear friend", "brother" },
   { "please", "" }, { "kindly", "" }, { "just", "" }, { "really", "" }, { "very", "" }, { "quite", "" },
   { "would you mind", "you mind" }, { "would you like", "you want" }, { "could you", "can you" },
-  { "perhaps", "maybe" }, { "wonderful", "good" }, { "lovely", "good" }, { "nice", "good" },
+  { "would you kindly", "you" }, { "i beg you", "I say" },
+  { "i think", "I say" }, { "i believe", "I say" }, { "perhaps", "maybe" },
+  { "sorry", "my fault" }, { "my apologies", "my fault" }, { "my apology", "my fault" },
+  { "no trouble", "no matter" }, { "no problem", "no matter" },
+  { "wonderful", "mighty" }, { "lovely", "mighty" }, { "great", "mighty" }, { "awesome", "mighty" },
+  { "amazing", "mighty" }, { "excellent", "mighty" }, { "impressive", "mighty" },
+  { "weak", "puny" }, { "small", "puny" }, { "tiny", "puny" }, { "coward", "weakling" },
+  { "enemy", "foe" }, { "enemies", "foes" }, { "problem", "trouble" }, { "idea", "plan" },
+  { "hurry", "move" }, { "quickly", "swiftly" }, { "wait", "hold" }, { "afraid", "fearful" }, { "scared", "fearful" },
+  { "tired", "weary" }, { "angry", "wrathful" }, { "mad", "wrathful" },
   { "a lot of", "much" }, { "the", "", chance = 0.35 }, { "a", "", chance = 0.25 },
-  { "friend", "friend" }, { "yes", { "yes", "zug zug" } },
+  { "yes", { "yes", "zug zug" } }, { "aye", { "aye", "zug zug" } },
 })
 
 local thick = E.Compile({
@@ -22,27 +34,18 @@ local thick = E.Compile({
   { "he is", "he" }, { "she is", "she" }, { "do not", "no" }, { "does not", "no" }, { "did not", "no" },
   { "is not", "no" }, { "are not", "no" }, { "cannot", "no can" }, { "will not", "no" },
   { "going to", "go to" }, { "want to", "want" }, { "have to", "must" }, { "should", "must" },
-  { "and", "." }, { "the", "" }, { "a", "" }, { "an", "" }, { "some", "" },
-  { "human", "pinkskin" }, { "humans", "pinkskins" }, { "food", "meat" }, { "gold", "gold" },
-  { "ale", "grog" }, { "drink", "grog" }, { "weak", "puny" }, { "small", "puny" }, { "little", "puny" },
-  { "kill", "smash" }, { "attack", "smash" }, { "defeat", "smash" }, { "enemy", "foe" }, { "enemies", "foes" },
-  { "fool", "peon" }, { "idiot", "peon" }, { "strong", "mighty" }, { "great", "mighty" },
-  { "run", "kagh" }, { "yes", "zug zug" }, { "friend", "clanmate" },
+  { "we", "us" }, { "our", "us" },
+  { "and", "an'", chance = 0.7 }, { "and", "." }, { "the", "" }, { "a", "" }, { "an", "" }, { "some", "" },
+  { "human", "pinkskin" }, { "humans", "pinkskins" }, { "food", "meat" }, { "gold", "coin" },
+  { "ale", "grog" }, { "drink", "grog" }, { "kill", "smash" }, { "attack", "smash" }, { "defeat", "crush" },
+  { "win", "lok'tar" }, { "won", "lok'tar" }, { "victory", "lok'tar" }, { "winning", "lok'tar" },
+  { "fool", "peon" }, { "idiot", "peon" }, { "stupid", "peon" }, { "strong", "mighty" },
+  { "run", "kagh" }, { "friend", "clanmate" }, { "brother", "clanmate" }, { "brothers", "clanmates" },
+  { "good", "strong" }, { "bad", "weak" }, { "big", "mighty" }, { "very", "" },
+  { "dabu", "dabu" }, { "kek", "kek" },
 })
 
-local closers = {
-  thanks = { "Aka'magosh." }, fight = { "Lok'tar ogar!", "Blood and thunder!", "For the Horde!" },
-  ask = { "Dabu?", "Zug zug?" }, any = { "Lok'tar!", "Zug zug.", "Dabu." },
-}
 local openers = { "Hrm.", "Hmph.", "Bah." }
-
-local function mood(s)
-  local l = s:lower()
-  if l:find("aka'magosh") or l:find("thank") then return "thanks" end
-  if l:find("fight") or l:find("kill") or l:find("war") or l:find("smash") or l:find("horde") or l:find("battle") then return "fight" end
-  if l:find("%?$") then return "ask" end
-  return "any"
-end
 
 ns.RegisterVoice({
   key = "orc", label = "Orc", raceTokens = { "Orc" }, levels = { "normal", "thick" },
@@ -54,13 +57,8 @@ ns.RegisterVoice({
       s = s:gsub(",", ".")
     end
     s = E.Tidy(s)
-    if ctx.extras then
-      local chance = level == "thick" and 0.5 or 0.3
-      if math.random() < chance and not s:find("Lok'tar") and not s:find("Aka'magosh") then
-        if not E.EndsWithMark(s) then s = s .. "." end
-        s = s .. " " .. E.Pick(closers[mood(s)])
-      end
-      if level == "thick" and math.random() < 0.3 and not s:find("^Throm") then s = E.Pick(openers) .. " " .. s end
+    if ctx.extras and level == "thick" and math.random() < 0.12 and not s:find("^Throm") then
+      s = E.Pick(openers) .. " " .. s
     end
     return s
   end,

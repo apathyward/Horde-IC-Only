@@ -8,7 +8,7 @@ Copy the `HordeICOnly` folder into `Interface/AddOns/`.
 
 ## Voices
 
-- **Orc, Troll, Tauren, Skyborne Elf:** normal and thick.
+- **Orc, Troll, Tauren, Skyborne Elf:** normal and thick. Each swaps words for its own (orc "okay" → "dabu", troll "luck" → "juju", tauren "tomorrow" → "when the sun rises again", skyborne "annoying" → "tiresome") and has its own grammar (orc "me" speech, troll "be", tauren "shall" and long pauses, skyborne no contractions).
 - **Undead:** normal (locked jaw), thick (Gutterspeak, with clicks and clacks) and apothecary (Royal Apothecary Society).
 - **Druid forms:** bear, cat, walrus (aquatic), and travel form (cat, or chicken for Skyborne Elves). Bear talks in third person using your character's name: "Barry need heal".
 
@@ -43,10 +43,11 @@ Turn on "Help improve the addon" in settings. While on, the addon saves **word c
 
 Maintainers run `tools/propose.sh <issue numbers>`. It builds a report, runs the tests and opens a PR for review. Nothing merges on its own.
 
-Check your game's addon rules before turning this on.
+Check your game's addon rules before turning this on. The beta client may not load saved variables (bug 34 on ClassicWoWCommunity/forever-bugs), so settings and saved feedback can reset on relog.
 
 ## Changelog
 
+- **1.3.0:** Orc, Troll, Tauren and Skyborne voices rebuilt: words are swapped for race words instead of adding "dabu" or "lok'tar" to the end.
 - **1.2.0:** opt-in feedback and export, `tools/` for community reports, Undead thick easier to read on long words, many translation fixes, expanded dictionaries, numbered channels.
 - **1.1.0:** druid forms, per-channel voices, settings window.
 

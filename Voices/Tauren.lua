@@ -1,36 +1,49 @@
--- Tauren: calm, unhurried, full sentences, Earth Mother. Thick: Taur-ahe and the elders' pauses.
+-- Tauren: calm and unhurried, full sentences, the sun and moon for time, the Earth Mother for everything else.
+-- Normal: measured wording. Thick: elder speech (shall and must, the long pause, Taur-ahe words).
 local _, ns = ...
 local E = ns.Loom
 
 local normal = E.Compile({
   { "hello there", "greetings" }, { "hello", "greetings" }, { "hi", "greetings" }, { "hey", "greetings" },
   { "goodbye", "walk with the Earth Mother" }, { "farewell", "walk with the Earth Mother" },
+  { "bye", "walk with the Earth Mother" }, { "see you", "we will meet again beneath the sun" },
   { "thank you very much", "you honor me" }, { "thank you", { "my thanks", "I thank you" } },
   { "thanks", "my thanks" }, { "good luck", "may the winds be at your back" },
+  { "good morning", "may the sun greet you" }, { "good night", "may the moon watch over you" },
   { "hurry up", "make haste" }, { "hurry", "make haste" },
   { "years", "winters" }, { "year", "winter" }, { "months", "moons" }, { "month", "moon" },
   { "horse", "kodo" }, { "horses", "kodos" }, { "family", "tribe" }, { "awesome", "wondrous" },
-  { "amazing", "wondrous" }, { "dude", "friend" }, { "buddy", "friend" }, { "mate", "friend" },
+  { "amazing", "wondrous" }, { "great", "fine" }, { "wow", "such wonder" },
+  { "friend", "friend" }, { "friends", "friends" },
   { "oh my god", "by the Earth Mother" }, { "good heavens", "by the Earth Mother" },
+  { "very well", "so be it" }, { "ok", "so be it" }, { "okay", "so be it" }, { "alright", "so be it" },
+  { "sure", "so be it" },
+  { "ha", "hoh" }, { "ha ha", "hoh hoh" }, { "hah", "hoh" }, { "heh", "hoh" },
+  { "quickly", "swiftly" }, { "fast", "swift" }, { "slow", "patient" }, { "angry", "troubled" },
+  { "mad", "troubled" }, { "scared", "uneasy" }, { "afraid", "uneasy" }, { "crazy", "wild" },
+  { "monster", "beast" }, { "monsters", "beasts" }, { "tired", "weary" },
+  { "tomorrow", "when the sun rises again" }, { "yesterday", "before the last sunrise" },
   { "they say", "the elders say", chance = 0.4 },
 })
 
 local thick = E.Compile({
   { "thank you so much", "nechi owachi" }, { "thank you", "nechi owachi" }, { "thanks", "nechi owachi" },
   { "farewell", "ish-ne-alo por-ah" }, { "goodbye", "ish-ne-alo por-ah" },
-  { "so be it", "theia-shoush ahmen" }, { "very well", "aho" }, { "yes", { "yes", "aho" } },
-  { "the sun", "An'she" }, { "the moon", "Mu'sha" }, { "today", "this sun" }, { "tomorrow", "the next sun" },
-  { "yesterday", "the last sun" }, { "days", "suns" }, { "tonight", "this night" },
-  { "i think", { "I believe", "my heart tells me" } }, { "quickly", "swiftly" }, { "really", "truly", chance = 0.5 },
+  { "so be it", "theia-shoush ahmen" }, { "yes", { "yes", "aho" } }, { "aye", "aho" },
+  { "the sun", "An'she" }, { "the moon", "Mu'sha" }, { "today", "this sun" },
+  { "days", "suns" }, { "tonight", "this night" }, { "day", "sun" }, { "night", "moon" },
+  { "i think", "my heart tells me" }, { "i believe", "my heart tells me" },
+  { "i will", "I shall" }, { "we will", "we shall" }, { "you will", "you shall" },
+  { "you should", "you would do well to" }, { "we should", "we must" }, { "i should", "I must" },
+  { "i want to", "I wish to" }, { "want to", "wish to" }, { "need to", "must" },
+  { "can you", "might you" }, { "can i", "may I" }, { "could you", "would you be so kind as to" },
+  { "kill", "bring down" }, { "killed", "brought down" }, { "fight", "hunt" }, { "run", "race" },
+  { "really", "truly", chance = 0.5 }, { "now", "this moment" }, { "soon", "before the next sunrise" },
 })
 
-local closers = {
-  thanks = { "The Earth Mother smiles on you.", "You honor me." },
-  fight = { "May the ancestors guide your hand.", "The Earth Mother is with us." },
-  any = { "Walk with the Earth Mother.", "The winds have spoken." },
-}
+local openers = { "Hmm.", "Ah.", "Hm." }
 
--- One comma becomes a thinking pause.
+-- Thick elders pause often: one comma or the gap after a short first clause becomes "...".
 local function pause(s)
   local spots = {}
   for a, b in s:gmatch("(),%s+()") do spots[#spots + 1] = { a, b } end
@@ -45,16 +58,9 @@ ns.RegisterVoice({
     local s = E.Apply(text, E.Uncontract)
     if level == "thick" then s = E.Apply(s, thick) end
     s = E.Apply(s, normal)
-    if level == "thick" and ctx.extras and math.random() < 0.5 then s = pause(s) end
+    if level == "thick" and ctx.extras and math.random() < 0.6 then s = pause(s) end
     s = E.Tidy(s)
-    if ctx.extras and not s:find("%?$") and math.random() < (level == "thick" and 0.5 or 0.3) then
-      local l = s:lower()
-      if not (l:find("earth mother") or l:find("winds") or l:find("ancestors")) then
-        local k = l:find("thank") and "thanks" or (l:find("fight") or l:find("kill") or l:find("war")) and "fight" or "any"
-        if not E.EndsWithMark(s) then s = s .. "." end
-        s = s .. " " .. E.Pick(closers[k])
-      end
-    end
+    if level == "thick" and ctx.extras and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end
     return s
   end,
 })
