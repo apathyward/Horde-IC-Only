@@ -43,6 +43,18 @@ local normal = E.Compile({
   { "sleep", "rest" }, { "died", "returned to the Earth Mother" }, { "dead", "gone to the spirits" },
   { "i do not know", "the winds have not told me", chance = 0.6 }, { "maybe", "perhaps" },
   { "luck", "fortune" }, { "lucky", "fortunate" }, { "bored", "restless" }, { "boring", "wearying" },
+  -- the Earth Mother's way
+  { "city", "settlement" }, { "town", "camp" }, { "house", "lodge" }, { "home", "hearth" },
+  { "job", "calling" }, { "work", "labor" }, { "learn", "gain wisdom" }, { "teach", "share wisdom" },
+  { "smart", "wise" }, { "stupid", "unwise" }, { "old", "venerable" }, { "quiet", "still" },
+  { "busy", "occupied" }, { "fun", "joyful" }, { "party", "gathering" }, { "meeting", "council" },
+  { "important", "of great weight" }, { "cheat", "deceive" }, { "steal", "take what is not yours" },
+  { "lie", "speak falsely" }, { "liar", "false-tongue" }, { "honest", "true of word" }, { "truth", "truth" },
+  { "peace", "balance" }, { "calm", "at peace" }, { "angry", "troubled" }, { "grass", "grass" },
+  { "hurry", "make haste" }, { "rush", "haste" }, { "wise", "wise" }, { "forest", "wood" },
+  { "gold", "coin" }, { "fight", "fight" }, { "enough", "enough" }, { "sit", "rest" }, { "stand", "rise" },
+  { "yell", "call out" }, { "shout", "call out" }, { "talk", "speak" }, { "chat", "speak" },
+  { "dance", "dance" }, { "cook", "prepare the meal" }, { "healing", "mending" }, { "heal", "mend" },
   { "they say", "the elders say", chance = 0.4 },
 })
 

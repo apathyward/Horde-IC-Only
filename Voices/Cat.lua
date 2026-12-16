@@ -1,25 +1,56 @@
--- Cat form: sleek, curious, a little superior. Thick purrs, rolls its r's and drags its s's.
+-- Cat form: sleek, curious, a little superior. Words are swapped for cat things (prey, sunbeams, shinies).
+-- Normal: haughty cat vocabulary. Thick: also purrs, drags its s's and rolls its r's.
 local _, ns = ...
 local E = ns.Loom
 
 local normal = E.Compile({
-  { "hello", { "mrrp", "mrrow" } }, { "hi", { "mrrp", "mrrow" } }, { "hey", "mrrp" },
+  { "hello", { "mrrp", "mrrow" } }, { "hi", { "mrrp", "mrrow" } }, { "hey", "mrrp" }, { "greetings", "mrrow" },
+  { "goodbye", "off to a sunbeam" }, { "farewell", "off to a sunbeam" }, { "bye", "off to a sunbeam" },
   { "thank you", "mrrp, thank you" }, { "thanks", "mrrp, thanks" },
+  { "good luck", "good hunting" }, { "see you later", "until our paths cross again" },
+  { "well done", "well hunted" }, { "well fought", "well hunted" },
+  { "sorry", "forgive me, I was grooming" }, { "my apologies", "forgive me, I was grooming" },
+  { "oops", "I meant to do that" }, { "my bad", "I meant to do that" },
+  { "ha", "mrrp-rp-rp" }, { "ha ha", "mrrp-rp-rp" }, { "hah", "mrrp-rp" }, { "heh", "mrrp-rp" },
+  { "wow", "mrrow" }, { "yes", "naturally" }, { "aye", "naturally" }, { "very well", "if I must" },
+  { "ok", "if I must" }, { "okay", "if I must" }, { "no", "absolutely not" },
+  -- the world, as a cat sees it
   { "friend", "packmate" }, { "friends", "packmates" }, { "enemy", "prey" }, { "enemies", "prey" },
   { "fight", "hunt" }, { "kill", "pounce on" }, { "run", "dash" }, { "sleep", "nap" }, { "tired", "sleepy" },
-  { "food", "meal" }, { "stupid", "clumsy" }, { "boring", "dull" }, { "quickly", "swiftly" },
-  { "quiet", "silent" }, { "sneak", "stalk" }, { "afraid", "wary" }, { "scared", "wary" },
+  { "weary", "sleepy" }, { "food", "meal" }, { "eat", "devour" }, { "drink", "lap" }, { "water", "water" },
+  { "gold", "shinies" }, { "coin", "shinies" }, { "money", "shinies" }, { "treasure", "shinies" },
+  { "home", "territory" }, { "house", "territory" }, { "hut", "den" }, { "bed", "cushion" },
+  { "dog", "mutt" }, { "dogs", "mutts" }, { "bird", "snack" }, { "birds", "snacks" }, { "rat", "snack" },
+  { "stupid", "clumsy" }, { "foolish", "clumsy" }, { "idiot", "clumsy fool" }, { "smart", "cunning" },
+  { "boring", "dull" }, { "quickly", "swiftly" }, { "fast", "swift" }, { "slow", "sluggish" },
+  { "quiet", "silent" }, { "loud", "yowling" }, { "sneak", "stalk" }, { "afraid", "wary" }, { "scared", "wary" },
+  { "angry", "hissing mad" }, { "mad", "hissing mad" }, { "happy", "purring" }, { "love", "purr for" },
+  { "hate", "hiss at" }, { "cute", "adorable" }, { "ugly", "unkempt" }, { "beautiful", "graceful" },
+  { "jump", "leap" }, { "climb", "scale" }, { "look at", "watch" }, { "find", "stalk" },
+  { "mom", "mother cat" }, { "kids", "kittens" }, { "kid", "kitten" }, { "baby", "kitten" },
+  { "children", "kittens" }, { "younglings", "kittens" }, { "youngling", "kitten" },
+  { "boss", "alpha" }, { "champion", "big cat" }, { "people", "two-legs" }, { "everyone", "all two-legs" },
+  { "bath", "torment" }, { "wait", "crouch" }, { "hurry", "dash" }, { "danger", "a rustle in the grass" },
+  { "tomorrow", "after the next nap" }, { "morning", "first sunbeam" }, { "night", "prowling hour" },
 })
 
 local thick = E.Compile({
   { "yes", "yesss" }, { "so", "sooo" }, { "please", "pleeease" }, { "no", "nooo" }, { "mine", "mine, all mine" },
-  { "love", "purr for" }, { "like", "purr for", chance = 0.4 }, { "good", "purrfect", chance = 0.5 },
-  { "perfect", "purrfect" },
+  { "like", "purr for", chance = 0.4 }, { "good", "purrfect", chance = 0.5 },
+  { "perfect", "purrfect" }, { "great", "purrfect", chance = 0.5 }, { "mighty", "purrfect", chance = 0.5 },
+  { "of course", "naturally, hsss" }, { "never", "never ever" }, { "stop", "hsss, stop" },
+  { "come here", "come hither" }, { "give me", "bring me" }, { "i want", "I demand" }, { "i need", "I demand" },
+  { "cuddle", "knead" }, { "hug", "knead" }, { "annoying", "hsss-worthy" },
 })
 
 local function roll(w, chance)
   if #w < 4 or math.random() > chance then return nil end
   return (w:gsub("([^rR])([rR])([^rR])", "%1%2%2%3", 1))
+end
+
+-- thick cats drag a final s: "yesss", "thanksss"
+local function drag(w)
+  if #w >= 4 and w:lower():find("s$") and not w:lower():find("ss$") and math.random() < 0.2 then return w .. "ss" end
 end
 
 local lines = {
@@ -34,11 +65,11 @@ ns.RegisterVoice({
     local s = E.Apply(text, normal)
     local isThick = level == "thick"
     if isThick then s = E.Apply(s, thick) end
-    s = E.MapWords(s, function(w) return roll(w, isThick and 0.4 or 0.08) end)
+    s = E.MapWords(s, function(w) return (isThick and drag(w)) or roll(w, isThick and 0.4 or 0.05) end)
     s = E.Tidy(s)
     if ctx.extras then
-      if isThick and math.random() < 0.3 then s = E.Pick({ "Mrrow.", "Mrrp.", "Prrr." }) .. " " .. s end
-      if math.random() < (isThick and 0.7 or 0.35) then
+      if isThick and math.random() < 0.2 then s = E.Pick({ "Mrrow.", "Mrrp.", "Prrr." }) .. " " .. s end
+      if math.random() < (isThick and 0.4 or 0.12) then
         local mark = s:match("([%.!%?])[\"']?$") or "."
         if not E.EndsWithMark(s) then s = s .. "." end
         s = s .. " " .. E.Pick(lines[mark])

@@ -1,19 +1,47 @@
--- Travel form for skyborne elves: a chicken. Cluck-heavy, easily startled, obsessed with grain.
+-- Travel form for skyborne elves: a chicken. Cluck-heavy, easily startled, obsessed with grain. Words are swapped for coop things.
+-- Normal: chicken vocabulary and the odd stutter. Thick: panicky stutters and clucks in place of commas.
 local _, ns = ...
 local E = ns.Loom
 
 local words = E.Compile({
-  { "hello", { "bawk", "cluck-cluck" } }, { "hi", "bawk" }, { "yes", "cluck" }, { "no", "bawk-bawk, no" },
-  { "friend", "flockmate" }, { "friends", "flockmates" }, { "food", "grain" }, { "hungry", "peckish" },
-  { "good", "egg-cellent" }, { "great", "egg-cellent" }, { "bad", "fowl" }, { "terrible", "fowl" },
-  { "run", "scratch" }, { "hurry", "flap along" }, { "scared", "ruffled" }, { "afraid", "ruffled" },
-  { "angry", "ruffled" }, { "fox", "fox!" }, { "enemy", "fox" }, { "enemies", "foxes" },
-  { "home", "coop" }, { "house", "coop" }, { "bed", "nest" }, { "sleep", "roost" }, { "tired", "ready to roost" },
+  { "hello", { "bawk", "cluck-cluck" } }, { "hi", "bawk" }, { "hey", "bawk" }, { "greetings", "bawk-bawk" },
+  { "goodbye", "off to roost" }, { "farewell", "off to roost" }, { "bye", "off to roost" },
+  { "yes", "cluck" }, { "aye", "cluck" }, { "ok", "cluck" }, { "okay", "cluck" }, { "very well", "cluck" },
+  { "no", "bawk-bawk" }, { "thank you", "cluck-cluck, thank you" }, { "thanks", "cluck-cluck, thanks" },
+  { "good luck", "good scratching" }, { "see you later", "until we roost again" },
+  { "sorry", "I flapped too soon" }, { "my apologies", "I flapped too soon" },
+  { "oops", "fowl-up" }, { "mistake", "fowl-up" }, { "my bad", "fowl-up" },
+  { "ha", "bwuk-bwuk" }, { "ha ha", "bwuk-bwuk" }, { "heh", "bwuk" }, { "wow", "bawk-bawk" },
+  { "good morning", "cock-a-doodle-morning" }, { "morning", "dawn" }, { "tomorrow", "at the next dawn" },
+  { "night", "roosting time" }, { "wake up", "rise and crow" }, { "early", "at dawn" },
+  -- the world, as a chicken sees it
+  { "friend", "flockmate" }, { "friends", "flockmates" }, { "everyone", "the whole flock" }, { "people", "flock" },
+  { "guys", "flock" }, { "group", "flock" }, { "band", "flock" },
+  { "food", "grain" }, { "eat", "peck at" }, { "drink", "sip" }, { "hungry", "peckish" },
+  { "gold", "grain" }, { "coin", "grain" }, { "money", "grain" },
+  { "good", "egg-cellent" }, { "great", "egg-cellent" }, { "perfect", "egg-cellent" }, { "excellent", "egg-cellent" },
+  { "mighty", "egg-cellent" }, { "bad", "fowl" }, { "terrible", "fowl" }, { "awful", "fowl" }, { "worst", "fowlest" },
+  { "run", "scurry" }, { "jump", "hop" }, { "hurry", "flap along" }, { "fast", "quick" },
+  { "scared", "in a flap" }, { "afraid", "in a flap" }, { "nervous", "in a flap" }, { "angry", "ruffled" },
+  { "mad", "ruffled" }, { "crazy", "scatterbrained" }, { "stupid", "bird-brained" }, { "foolish", "bird-brained" },
+  { "idiot", "bird-brain" }, { "fox", "fox!" }, { "enemy", "fox" }, { "enemies", "foxes" }, { "danger", "hawk overhead" },
+  { "dangerous", "hawk-infested" }, { "kill", "peck to bits" }, { "fight", "scrap" },
+  { "home", "coop" }, { "house", "coop" }, { "hut", "coop" }, { "bed", "nest" }, { "sleep", "roost" },
+  { "tired", "ready to roost" }, { "weary", "ready to roost" },
+  { "mom", "mother hen" }, { "dad", "rooster" }, { "boss", "rooster" }, { "leader", "rooster" },
+  { "kids", "chicks" }, { "kid", "chick" }, { "baby", "chick" }, { "children", "chicks" },
+  { "younglings", "chicks" }, { "youngling", "chick" }, { "girl", "hen" }, { "woman", "hen" },
+  { "man", "rooster" }, { "boy", "young rooster" }, { "fly", "flutter" },
 })
 
-local function peck(w)
-  if #w < 4 or math.random() > 0.1 then return nil end
-  return w:sub(1, 1) .. "-" .. w:sub(1, 1):lower() .. w:sub(2)
+-- Sound words and the compounds above are never stuttered.
+local sounds = { egg = true, cellent = true, cluck = true, bawk = true, bwuk = true, flap = true, fowl = true, buk = true }
+
+local function peck(chance)
+  return function(w)
+    if #w < 4 or sounds[w:lower()] or math.random() > chance then return nil end
+    return w:sub(1, 1) .. "-" .. w:sub(1, 1):lower() .. w:sub(2)
+  end
 end
 
 local lines = {
@@ -23,14 +51,17 @@ local lines = {
 }
 
 ns.RegisterVoice({
-  key = "chicken", label = "Chicken (travel form)", raceTokens = {}, levels = { "normal" },
-  translate = function(text, _, ctx)
+  key = "chicken", label = "Chicken (travel form)", raceTokens = {}, levels = { "normal", "thick" },
+  translate = function(text, level, ctx)
+    local isThick = level == "thick"
     local s = E.Apply(text, words)
-    s = E.MapWords(s, peck)
+    s = E.MapWords(s, peck(isThick and 0.3 or 0.07))
+    -- panicked clucks replace some commas
+    if isThick and ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.5 and ", cluck, " or ", " end) end
     s = E.Tidy(s)
     if ctx.extras then
-      if math.random() < 0.25 then s = E.Pick({ "Bawk!", "Cluck." }) .. " " .. s end
-      if math.random() < 0.65 then
+      if math.random() < (isThick and 0.3 or 0.1) then s = E.Pick({ "Bawk!", "Cluck." }) .. " " .. s end
+      if math.random() < (isThick and 0.45 or 0.15) then
         local mark = s:match("([%.!%?])[\"']?$") or "."
         if not E.EndsWithMark(s) then s = s .. "." end
         s = s .. " " .. E.Pick(lines[mark])

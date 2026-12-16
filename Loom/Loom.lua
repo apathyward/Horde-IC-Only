@@ -159,7 +159,29 @@ end
 ---------------------------------------------------------------------------
 -- Tidy: spacing, doubled commas, capital letters (not after "..." so trailing off stays lower-case)
 ---------------------------------------------------------------------------
+-- An opening phrase ("my apologies", "so be it") gets a comma when a new clause follows it.
+local introPhrases = {
+  "my apologies", "my fault", "forgive me", "forgive me, i was grooming", "i was grooming", "my flippers slipped",
+  "i flapped too soon", "pardon me", "so be it", "quite so", "if i must", "very well", "dabu", "irie", "kek",
+  "hoh", "hah", "orrk", "cluck", "bawk", "mrrp", "mrrow", "how amusing", "well fought", "well met", "well hunted",
+  "my thanks", "i am obliged", "indeed", "certainly", "naturally", "aye", "zug zug", "aho", "tsk", "fowl-up",
+  "i meant to do that", "watch ya back", "walk with care", "no worry", "no matter", "it is no burden",
+  "not at all", "of course",
+}
+local startsClause = {
+  i = true, ["i'm"] = true, ["i've"] = true, we = true, you = true, the = true, it = true, my = true, he = true,
+  she = true, they = true, that = true, this = true, there = true, me = true, us = true,
+}
+local function ci(p) return (p:gsub("%a", function(c) return "[" .. c:upper() .. c:lower() .. "]" end):gsub("%-", "%%-")) end
+local introPats = {}
+for i, p in ipairs(introPhrases) do introPats[i] = "%f[%a](" .. ci(p) .. ")%f[%A](%s+)([%a']+)" end
+
 function E.Tidy(s)
+  for _, pat in ipairs(introPats) do
+    s = s:gsub(pat, function(phrase, sp, nxt)
+      if startsClause[nxt:lower()] then return phrase .. "," .. sp .. nxt end
+    end)
+  end
   s = s:gsub("%s+", " ")
   s = s:gsub("%s+([,%.!%?;:])", "%1")
   s = s:gsub("^[%s,;:]+", "")

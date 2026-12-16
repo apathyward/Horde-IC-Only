@@ -30,6 +30,26 @@ local function phrasesFor(name)
     { "healer", "magic friend" }, { "healers", "magic friend" }, { "mender", "magic friend" },
     { "menders", "magic friend" }, { "priest", "magic friend" }, { "mana", "blue juice" },
     { "out of mana", "no blue juice" },
+    -- polite words keep the caveman as the speaker
+    { "thank you very much", n .. " thank cub much" }, { "thank you", n .. " thank cub" },
+    { "thanks", n .. " thank" }, { "my apologies", n .. " sorry" }, { "my apology", n .. " sorry" },
+    { "sorry", n .. " sorry" }, { "pardon me", n .. " sorry" }, { "excuse me", n .. " sorry" },
+    { "i think", n .. " think" }, { "i believe", n .. " think" }, { "i understand", n .. " understand" },
+    { "i see", n .. " see" }, { "well fought", "good fight" }, { "fine fight", "good fight" },
+    { "well done", "good work" }, { "back in a moment", n .. " back soon" }, { "back shortly", n .. " back soon" },
+    { "back in moment", n .. " back soon" }, { "see you later", n .. " see cub later" },
+    { "see you", n .. " see cub" }, { "going to", "go to" },
+    -- the bear's world: honey, caves, cubs, cold time
+    { "food", "honey" }, { "gold", "shiny" }, { "coin", "shiny" }, { "money", "shiny" }, { "home", "cave" },
+    { "house", "cave" }, { "hut", "cave" }, { "inn", "cave" }, { "mom", "mama bear" }, { "mother", "mama bear" },
+    { "dad", "papa bear" }, { "father", "papa bear" }, { "kids", "cubs" }, { "kid", "cub" }, { "baby", "cub" },
+    { "children", "cubs" }, { "child", "cub" }, { "younglings", "cubs" }, { "youngling", "cub" },
+    { "champion", "big enemy" }, { "boss", "big enemy" }, { "enemy", "enemy" }, { "tomorrow", "next sun" },
+    { "yesterday", "last sun" }, { "morning", "sun-up" }, { "night", "dark time" }, { "winter", "cold time" },
+    { "tired", "sleepy" }, { "weary", "sleepy" }, { "famished", "need honey" }, { "hungry", "need honey" },
+    { "lol", n .. " laugh" }, { "ha", n .. " laugh" }, { "wow", "rawr" }, { "ok", "ok" }, { "very well", "ok" },
+    { "mighty", "strong" }, { "great", "strong" }, { "awesome", "strong" }, { "dangerous", "danger" },
+    { "mender", "magic friend" },
   })
   return cache[name]
 end
@@ -88,8 +108,8 @@ ns.RegisterVoice({
     s = E.MapWords(s, simple)
     s = E.Tidy(s)
     if ctx.extras then
-      if math.random() < 0.2 then s = E.Pick(openers) .. " " .. s end
-      if math.random() < 0.4 then
+      if math.random() < 0.08 then s = E.Pick(openers) .. " " .. s end
+      if math.random() < 0.15 then
         if not E.EndsWithMark(s) then s = s .. "." end
         s = s .. " " .. E.Pick(closers):format(name)
       end

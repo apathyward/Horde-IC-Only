@@ -37,6 +37,16 @@ local normal = E.Compile({
   -- things
   { "food", "grub" }, { "eat", "feast" }, { "music", "drums" }, { "sleep", "rest" }, { "party", "feast" },
   { "island", "isle" }, { "ocean", "sea" }, { "fast", "quick" }, { "weak", "frail" },
+  -- troll life
+  { "forest", "jungle" }, { "town", "village" }, { "city", "village" }, { "king", "chief" }, { "queen", "chieftess" },
+  { "job", "task" }, { "gift", "blessin'" }, { "blessing", "blessin'" }, { "prayer", "chant" }, { "pray", "chant" },
+  { "dance", "dance" }, { "song", "chant" }, { "sing", "chant" }, { "drum", "drum" }, { "welcome", "welcome, mon" },
+  { "how are you", "how ya be" }, { "what's up", "wha' happenin'" }, { "probably", "prolly" },
+  { "i think", "me tink" }, { "i love", "me love" }, { "believe", "trust" }, { "cool", "smooth" },
+  { "nice", "smooth" }, { "great", "strong" }, { "amazing", "powerful" }, { "hurt", "wounded" },
+  { "pain", "pain" }, { "ghost", "spirit" }, { "god", "loa" }, { "gods", "loa" }, { "luckily", "wit' juju" },
+  { "drunk", "grog-struck" }, { "alcohol", "rum" }, { "bar", "tavern" }, { "hello there", "ey, mon" },
+  { "come back", "return" }, { "miss", "miss" }, { "sneaky", "slippery" }, { "sneak", "creep" },
   { "scary", "spooky" }, { "creepy", "spooky" },
 })
 

@@ -57,6 +57,17 @@ local thick = E.Compile({
   { "because", "for", chance = 0.3 }, { "think", "contemplate", chance = 0.3 }, { "tired", "drained of arcane energy" },
   { "hungry", "starved" }, { "love", "adore" }, { "bored", "ennui-stricken" }, { "ask", "inquire" },
   { "tell me", "inform me" }, { "show me", "present to me" }, { "look at", "observe" },
+  { "agree", "concur" }, { "disagree", "dissent" }, { "suggest", "propose" }, { "explain", "elucidate" },
+  { "tell", "inform" }, { "sit", "be seated" }, { "stand", "rise" }, { "wine", "vintage" },
+  { "party", "soiree" }, { "meeting", "audience" }, { "invite", "extend an invitation to" },
+  { "excuse me", "pardon me" }, { "i don't care", "I am indifferent" }, { "i do not care", "I am indifferent" },
+  { "i do not know", "I could not say" }, { "obviously", "evidently" }, { "seriously", "truly" },
+  { "honestly", "candidly" }, { "fail", "falter" }, { "failed", "faltered" }, { "lose", "suffer defeat" },
+  { "beat", "best" }, { "enemy", "adversary" }, { "enemies", "adversaries" }, { "noob", "novice" },
+  { "late", "tardy" }, { "on time", "punctual" }, { "tonight", "this evening" }, { "right now", "at once" },
+  { "immediately", "at once" }, { "almost", "very nearly" }, { "enough", "sufficient" }, { "wrong", "mistaken" },
+  { "common", "vulgar" }, { "peasant", "commoner" }, { "opinion", "estimation" }, { "fire", "flame" },
+  { "king", "sovereign" }, { "queen", "sovereign" }, { "castle", "palace" }, { "city", "city" },
 })
 
 local openers = { "Ah.", "Hmm.", "Honestly." }

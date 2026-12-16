@@ -1,18 +1,39 @@
--- Aquatic form: a walrus. Slow, heavy, content, fond of fish and cold water.
+-- Aquatic form: a walrus. Slow, heavy, content, fond of clams and cold water. Words are swapped for pod and ice things.
+-- Normal: walrus vocabulary and slow "..." pauses. Thick: also a lazy drawl on longer words.
 local _, ns = ...
 local E = ns.Loom
 
 local words = E.Compile({
-  { "hello", { "hoooorf", "orrk" } }, { "hi", "orrk" }, { "yes", "orrk" }, { "no", "hooorf, no" },
-  { "friend", "pod-mate" }, { "friends", "pod-mates" }, { "water", "sea" }, { "swim", "glide" },
-  { "fish", "tasty fish" }, { "food", "fish" }, { "hungry", "hungry for fish" }, { "cold", "pleasantly chilly" },
-  { "hurry", "mosey" }, { "fast", "slow" }, { "quickly", "slowly" }, { "enemy", "land-walker" },
-  { "enemies", "land-walkers" }, { "fight", "bellow" }, { "tired", "heavy" }, { "sleep", "float" },
+  { "hello", { "hoooorf", "orrk" } }, { "hi", "orrk" }, { "hey", "orrk" }, { "greetings", "hoooorf" },
+  { "goodbye", "fair tides" }, { "farewell", "fair tides" }, { "bye", "fair tides" },
+  { "yes", "orrk" }, { "aye", "orrk" }, { "ok", "orrk" }, { "okay", "orrk" }, { "very well", "orrk" }, { "no", "nay" },
+  { "thank you", "gratitude" }, { "thanks", "gratitude" },
+  { "good luck", "fair seas" }, { "see you later", "until the tide returns" }, { "later", "when the tide turns" },
+  { "no problem", "smooth ice" }, { "sorry", "my flippers slipped" }, { "my apologies", "my flippers slipped" },
+  { "oops", "my flippers slipped" }, { "ha", "orrk" }, { "ha ha", "orrk" }, { "heh", "orrk" },
+  { "wow", "hoooorf" }, { "tomorrow", "when the tide turns" }, { "night", "the long dark" },
+  -- the world, as a walrus sees it
+  { "friend", "pod-mate" }, { "friends", "pod-mates" }, { "everyone", "the whole pod" }, { "people", "pod" },
+  { "guys", "pod" }, { "group", "pod" }, { "band", "pod" }, { "guild", "herd" },
+  { "water", "sea" }, { "swim", "glide" }, { "ocean", "sea" }, { "ice", "ice" }, { "cold", "pleasantly chilly" },
+  { "hot", "too warm" }, { "warm", "too warm" }, { "home", "ice floe" }, { "house", "ice floe" },
+  { "fish", "tasty fish" }, { "food", "clams" }, { "eat", "munch" }, { "drink", "slurp" }, { "hungry", "hungry for clams" },
+  { "gold", "clams" }, { "coin", "clams" }, { "money", "clams" },
+  { "sleep", "doze on the ice" }, { "tired", "heavy" }, { "weary", "heavy" }, { "lazy", "restful" },
+  { "hurry", "mosey" }, { "fast", "slow" }, { "quickly", "slowly" }, { "run", "waddle" }, { "walk", "waddle" },
+  { "sit", "haul out" }, { "big", "hefty" }, { "fat", "well-blubbered" },
+  { "enemy", "orca" }, { "enemies", "orcas" }, { "fight", "bellow" }, { "kill", "gore" }, { "danger", "polar bear" },
+  { "angry", "grumpy" }, { "mad", "grumpy" }, { "scared", "spooked" }, { "afraid", "spooked" }, { "happy", "content" },
+  { "love", "cherish" }, { "boring", "pleasantly calm" },
+  { "mom", "cow" }, { "dad", "bull" }, { "boss", "bull" }, { "leader", "bull" }, { "kids", "pups" },
+  { "kid", "pup" }, { "baby", "pup" }, { "children", "pups" }, { "younglings", "pups" }, { "youngling", "pup" },
+  { "teeth", "tusks" }, { "tooth", "tusk" }, { "hands", "flippers" }, { "hand", "flipper" }, { "feet", "flippers" },
 })
 
-local function stretch(w)
-  if #w < 4 or math.random() > 0.15 then return nil end
-  return (w:gsub("([oO])", "%1%1", 1))
+-- Thick walrus drawls the first vowel of longer words.
+local function drawl(w)
+  if #w < 5 or math.random() > 0.35 then return nil end
+  return (w:gsub("([aeiouAEIOU])", "%1%1", 1))
 end
 
 local lines = {
@@ -22,12 +43,14 @@ local lines = {
 }
 
 ns.RegisterVoice({
-  key = "walrus", label = "Walrus (aquatic form)", raceTokens = {}, levels = { "normal" },
-  translate = function(text, _, ctx)
+  key = "walrus", label = "Walrus (aquatic form)", raceTokens = {}, levels = { "normal", "thick" },
+  translate = function(text, level, ctx)
     local s = E.Apply(text, words)
-    s = E.MapWords(s, stretch)
+    if level == "thick" then s = E.MapWords(s, drawl) end
+    -- walruses are in no hurry: a comma becomes a slow pause
+    if ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.5 and "... " or ", " end) end
     s = E.Tidy(s)
-    if ctx.extras and math.random() < 0.6 then
+    if ctx.extras and math.random() < (level == "thick" and 0.35 or 0.15) then
       local mark = s:match("([%.!%?])[\"']?$") or "."
       if not E.EndsWithMark(s) then s = s .. "." end
       s = s .. " " .. E.Pick(lines[mark])

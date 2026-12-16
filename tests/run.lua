@@ -156,7 +156,7 @@ dbx.channelVoice.GUILD = nil
 GetShapeshiftFormID = function() return nil end
 dbx.channelVoice.WHISPER = "bear"
 check("whisper always bear", ns.ActiveVoice("WHISPER") == "bear")
-check("process uses override", ns.ProcessInput("/w Bob I need heal", "SAY"):find("^/w Bob Barry need heal"))
+local po = ns.ProcessInput("/w Bob I need heal", "SAY"); check("process uses override", po:find("^/w Bob .*Barry need heal"), po)
 dbx.channelVoice.WHISPER = nil
 GetShapeshiftFormID = nil
 
@@ -210,5 +210,9 @@ check("tauren time", E.Speak("tauren", "normal", "see you tomorrow", 255, { ic =
 check("skyborne feelings", E.Speak("skyborne", "normal", "that is annoying", 255, { ic = false }):find("tiresome"))
 local sp = E.Speak("skyborne", "normal", "no problem", 255, { ic = false }); check("skyborne no problem", sp:lower():find("not at all"), sp)
 check("a to an", E.Tidy("a idle oathbreaker and a one") == "An idle oathbreaker and a one")
+check("walrus orca", E.Speak("walrus", "normal", "the enemy is here", 255, { ic = false }):find("orca"))
+local cg = E.Speak("cat", "normal", "good luck", 255, { ic = false }); check("cat good hunting", cg:lower():find("hunting"), cg)
+local ch = E.Speak("chicken", "thick", "that is excellent", 255, { ic = false }); check("chicken no stutter in egg-cellent", not ch:find("e%-egg"), ch)
+local bt = E.Speak("bear", "normal", "thank you", 255, { ic = false }); check("bear thank", bt:find("thank cub"), bt)
 
 if fails == 0 then print("All tests passed") else os.exit(1) end
