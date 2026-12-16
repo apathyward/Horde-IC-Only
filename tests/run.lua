@@ -202,4 +202,13 @@ ns.GetDB().feedback.enabled = false
 ns.GetDB().enabled = false
 check("disabled", p("hello friend", "SAY") == "hello friend")
 
+-- race vocabulary swaps (replace words, no tacked-on closers)
+check("orc dabu swap", E.Speak("orc", "normal", "I understand", 255, { ic = false }):find("^Dabu"))
+check("orc no closer", not E.Speak("orc", "normal", "we will fight", 255, { ic = true }):find("Lok'tar"))
+check("troll luck is juju", E.Speak("troll", "normal", "good luck", 255, { ic = false }):lower():find("juju"))
+check("tauren time", E.Speak("tauren", "normal", "see you tomorrow", 255, { ic = false }):find("sun rises"))
+check("skyborne feelings", E.Speak("skyborne", "normal", "that is annoying", 255, { ic = false }):find("tiresome"))
+local sp = E.Speak("skyborne", "normal", "no problem", 255, { ic = false }); check("skyborne no problem", sp:lower():find("not at all"), sp)
+check("a to an", E.Tidy("a idle oathbreaker and a one") == "An idle oathbreaker and a one")
+
 if fails == 0 then print("All tests passed") else os.exit(1) end

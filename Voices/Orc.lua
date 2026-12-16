@@ -24,6 +24,31 @@ local normal = E.Compile({
   { "enemy", "foe" }, { "enemies", "foes" }, { "problem", "trouble" }, { "idea", "plan" },
   { "hurry", "move" }, { "quickly", "swiftly" }, { "wait", "hold" }, { "afraid", "fearful" }, { "scared", "fearful" },
   { "tired", "weary" }, { "angry", "wrathful" }, { "mad", "wrathful" },
+  -- understanding and agreement
+  { "i understand", "dabu" }, { "understood", "dabu" }, { "got it", "dabu" }, { "i see", "dabu" },
+  { "younglings", "whelps" }, { "youngling", "whelp" },
+  { "yes sir", "zug zug" }, { "yes ma'am", "zug zug" }, { "work work", "zug zug" },
+  { "welcome back", "well met again" }, { "welcome", "well met" }, { "no way", "never" },
+  -- people and family
+  { "boys", "grunts" }, { "kids", "whelps" }, { "kid", "whelp" }, { "baby", "whelp" }, { "child", "whelp" },
+  { "children", "whelps" }, { "mom", "mother" }, { "mum", "mother" }, { "dad", "father" },
+  { "everyone", "every warrior" }, { "everybody", "every warrior" }, { "people", "warriors" },
+  { "girl", "shaman" }, { "woman", "warrior" }, { "man", "warrior" },
+  { "liar", "oathbreaker" }, { "traitor", "oathbreaker" }, { "thief", "sneak" }, { "coward", "weakling" },
+  { "boss", "warchief" }, { "leader", "warchief" }, { "teammate", "clanmate" }, { "teammates", "clanmates" },
+  -- virtue and vice
+  { "brave", "valiant" }, { "lazy", "idle" }, { "respect", "honor" }, { "trust", "honor" },
+  { "promise", "oath" }, { "swear", "oath" }, { "boring", "dull" }, { "fun", "glorious" },
+  { "funny", "glorious" }, { "happy", "glad" }, { "sad", "grim" }, { "stupid", "foolish" },
+  { "best", "mightiest" }, { "strongest", "mightiest" }, { "worst", "weakest" }, { "hard", "grueling" },
+  { "easy", "simple" }, { "loud", "booming" }, { "dangerous", "deadly" }, { "danger", "peril" },
+  -- everyday things
+  { "food", "meat" }, { "eat", "feast" }, { "sleep", "rest" }, { "work", "toil" }, { "job", "duty" },
+  { "money", "coin" }, { "ale", "grog" }, { "beer", "grog" }, { "rich", "wealthy" }, { "home", "hearth" },
+  { "house", "hut" }, { "stop", "halt" }, { "leave", "depart" }, { "run away", "flee" }, { "escape", "flee" },
+  { "destroy", "smash" }, { "defeat", "crush" }, { "win", "triumph" }, { "winning", "triumphing" },
+  { "died", "fell" }, { "dead", "slain" }, { "die", "fall in battle" },
+  { "together", "as one clan" }, { "again", "once more" },
   { "a lot of", "much" }, { "the", "", chance = 0.35 }, { "a", "", chance = 0.25 },
   { "yes", { "yes", "zug zug" } }, { "aye", { "aye", "zug zug" } },
 })

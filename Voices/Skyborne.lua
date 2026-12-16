@@ -23,6 +23,22 @@ local normal = E.Compile({
   { "kill", "dispatch" }, { "guys", "friends" }, { "dude", "my good fellow" },
   { "i think", "I believe" }, { "maybe", "perhaps" }, { "a lot of", "a great deal of" },
   { "lots of", "a great many" }, { "friend", "friend" },
+  -- feelings
+  { "angry", "incensed" }, { "mad", "incensed" }, { "sad", "melancholy" }, { "happy", "delighted" },
+  { "excited", "enthused" }, { "scared", "alarmed" }, { "afraid", "apprehensive" }, { "annoyed", "vexed" },
+  { "jealous", "envious" }, { "hate", "loathe" }, { "love", "adore" }, { "thirsty", "parched" },
+  { "lucky", "fortunate" }, { "unlucky", "ill-fated" }, { "smart", "astute" }, { "clever", "astute" },
+  { "crazy", "unhinged" }, { "poor", "impoverished" }, { "rich", "affluent" }, { "expensive", "extravagant" },
+  -- things and manners
+  { "dirty", "unclean" }, { "clean", "pristine" }, { "smelly", "foul" }, { "loud", "clamorous" },
+  { "noise", "din" }, { "fast", "swift" }, { "slow", "sluggish" }, { "big", "substantial" }, { "small", "diminutive" },
+  { "mistake", "error" }, { "my bad", "my error" }, { "oops", "how careless of me" }, { "whatever", "as you wish" },
+  { "anyway", "regardless" }, { "understand", "comprehend" }, { "got it", "understood" }, { "i see", "I comprehend" },
+  { "talk", "converse" }, { "talking", "conversing" }, { "fix", "repair" }, { "stop", "cease" },
+  { "come here", "approach" }, { "go away", "begone" }, { "shut up", "silence" }, { "leave", "depart" },
+  { "mom", "mother" }, { "mum", "mother" }, { "dad", "father" }, { "kids", "children" }, { "kid", "child" },
+  { "baby", "infant" }, { "food", "fare" }, { "eat", "dine" }, { "sleep", "slumber" }, { "chance", "opportunity" },
+  { "yay", "delightful" }, { "uh oh", "dear me" }, { "gold", "coin" },
 })
 
 local thick = E.Compile({
@@ -36,6 +52,11 @@ local thick = E.Compile({
   { "home", "Quel'Thalas" }, { "magic", "the arcane" }, { "mana", "arcane essence" }, { "dear", "darling" },
   { "friend", "dear friend" }, { "friends", "dear friends" },
   { "ugh", "tsk" }, { "problem", "inconvenience" }, { "job", "occupation" },
+  { "mage", "magister" }, { "mages", "magisters" }, { "wizard", "magister" }, { "wizards", "magisters" },
+  { "drink", "imbibe" }, { "house", "estate" }, { "also", "furthermore" }, { "but", "however", chance = 0.3 },
+  { "because", "for", chance = 0.3 }, { "think", "contemplate", chance = 0.3 }, { "tired", "drained of arcane energy" },
+  { "hungry", "starved" }, { "love", "adore" }, { "bored", "ennui-stricken" }, { "ask", "inquire" },
+  { "tell me", "inform me" }, { "show me", "present to me" }, { "look at", "observe" },
 })
 
 local openers = { "Ah.", "Hmm.", "Honestly." }

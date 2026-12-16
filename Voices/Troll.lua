@@ -21,6 +21,23 @@ local normal = E.Compile({
   { "no problem", "no worry" }, { "no trouble", "no worry" }, { "problem", "trouble" },
   { "very well", "irie" }, { "ok", "irie" }, { "okay", "irie" }, { "alright", "irie" }, { "all right", "irie" },
   { "very", "real" }, { "crazy", "mad" }, { "ha", "hah" }, { "ha ha", "hah hah" },
+  { "i am", "I be", chance = 0.6 }, { "i'm", "I be", chance = 0.6 },
+  -- family and people
+  { "mom", "mama" }, { "mother", "mama" }, { "dad", "papa" }, { "father", "papa" }, { "sister", "sistah" },
+  { "kid", "lil' one" }, { "kids", "lil' ones" }, { "baby", "lil' one" }, { "child", "lil' one" },
+  { "children", "lil' ones" }, { "girl", "sistah" }, { "boy", "young bruddah" }, { "woman", "lady" },
+  { "everyone", "everybody" }, { "healer", "witch doctor" }, { "mender", "witch doctor" },
+  -- sayings
+  { "be careful", "watch ya back" }, { "take care", "watch ya back" }, { "careful", "watchful" },
+  { "calm down", "cool ya head" }, { "relax", "take it easy" }, { "come on", "come now" },
+  { "right now", "dis minute" }, { "never", "nevah" }, { "ever", "evah" }, { "over", "ovah" },
+  { "water", "wata" }, { "after", "afta" }, { "other", "odda" }, { "better", "bettah" },
+  { "mother", "mama" }, { "father", "papa" }, { "together", "togedda" }, { "whatever", "whatevah" },
+  { "i don't know", "me don't know" },   { "i do not know", "me don't know" }, { "younglings", "lil' ones" }, { "youngling", "lil' one" },
+  -- things
+  { "food", "grub" }, { "eat", "feast" }, { "music", "drums" }, { "sleep", "rest" }, { "party", "feast" },
+  { "island", "isle" }, { "ocean", "sea" }, { "fast", "quick" }, { "weak", "frail" },
+  { "scary", "spooky" }, { "creepy", "spooky" },
 })
 
 local thick = E.Compile({
@@ -43,7 +60,7 @@ local openers = { "Ey!", "Ooh!", "Heh." }
 
 local function dropGs(w)
   local stem, plural = w:match("^(%a-)ing(s?)$")
-  if stem and stem:find("[aeiouyAEIOUY]") and w:lower() ~= "taing" and w:lower() ~= "greetings" then return stem .. "in'" .. plural end
+  if stem and plural == "" and stem:find("[aeiouyAEIOUY]") and w:lower() ~= "taing" then return stem .. "in'" end
 end
 
 local function thWords(w)

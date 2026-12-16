@@ -47,6 +47,7 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 ## Changelog
 
+- **1.4.0:** about 350 more race-specific word swaps (family, feelings, time, danger, food and more) for Orc, Troll, Tauren and Skyborne; "a idle" now becomes "an idle".
 - **1.3.0:** Orc, Troll, Tauren and Skyborne voices rebuilt: words are swapped for race words instead of adding "dabu" or "lok'tar" to the end.
 - **1.2.0:** opt-in feedback and export, `tools/` for community reports, Undead thick easier to read on long words, many translation fixes, expanded dictionaries, numbered channels.
 - **1.1.0:** druid forms, per-channel voices, settings window.

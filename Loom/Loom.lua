@@ -167,6 +167,12 @@ function E.Tidy(s)
   s = s:gsub("[,;:]%s*([%.!%?])", "%1")
   s = s:gsub("([^%.%s])%.%.([^%.])", "%1.%2")
   s = s:gsub("%s+$", "")
+  -- "a idle" -> "an idle" (words starting with a vowel sound; one/once/eu- stay "a")
+  s = s:gsub("(%f[%a])([Aa])(%s+)([AaEeIiOo]%a*)", function(_, art, sp, word)
+    local lw = word:lower()
+    if lw == "one" or lw == "once" or lw:find("^eu") then return nil end
+    return art .. "n" .. sp .. word
+  end)
   s = s:gsub("^([^%a\1]*)(%l)", function(a, b) return a .. b:upper() end)
   s = s:gsub("()([%.!%?]+)(%s+)([\"']?)(%l)", function(_, p, sp, q, c)
     if p == "..." then return nil end

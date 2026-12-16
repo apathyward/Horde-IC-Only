@@ -23,6 +23,26 @@ local normal = E.Compile({
   { "mad", "troubled" }, { "scared", "uneasy" }, { "afraid", "uneasy" }, { "crazy", "wild" },
   { "monster", "beast" }, { "monsters", "beasts" }, { "tired", "weary" },
   { "tomorrow", "when the sun rises again" }, { "yesterday", "before the last sunrise" },
+  -- time by the sun and moon
+  { "morning", "sunrise" }, { "evening", "dusk" }, { "noon", "high sun" }, { "midnight", "deep moon" },
+  { "week", "seven suns" }, { "minute", "moment" }, { "later", "when the sun has moved" },
+  { "forever", "until the sun fades" }, { "always", "beneath every sun", chance = 0.5 },
+  -- family and people
+  { "kid", "calf" }, { "kids", "calves" }, { "baby", "calf" }, { "child", "calf" }, { "children", "calves" },
+  { "younglings", "calves" }, { "youngling", "calf" }, { "i understand", "I hear your words" },
+  { "see you later", "we will meet again beneath the sun" },
+  { "boy", "young one" }, { "girl", "young one" }, { "mom", "mother" }, { "mum", "mother" }, { "dad", "father" },
+  { "people", "folk" }, { "old man", "elder" }, { "old woman", "elder" }, { "leader", "chieftain" },
+  { "boss", "chieftain" }, { "enemy", "foe" }, { "enemies", "foes" },
+  -- manner
+  { "sorry", "forgive me" }, { "my apologies", "forgive me" }, { "no problem", "it is no burden" },
+  { "problem", "burden" }, { "idea", "thought" }, { "careful", "watchful" }, { "be careful", "walk with care" },
+  { "calm down", "find peace" }, { "relax", "find peace" }, { "wait", "be patient" },
+  { "dangerous", "perilous" }, { "danger", "peril" }, { "stop", "halt" }, { "please", "if it pleases the Earth Mother", chance = 0.3 },
+  { "very", "truly", chance = 0.5 }, { "big", "great" }, { "huge", "mighty" }, { "food", "sustenance" },
+  { "sleep", "rest" }, { "died", "returned to the Earth Mother" }, { "dead", "gone to the spirits" },
+  { "i do not know", "the winds have not told me", chance = 0.6 }, { "maybe", "perhaps" },
+  { "luck", "fortune" }, { "lucky", "fortunate" }, { "bored", "restless" }, { "boring", "wearying" },
   { "they say", "the elders say", chance = 0.4 },
 })
 
