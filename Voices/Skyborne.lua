@@ -19,7 +19,8 @@ local normal = E.Compile({
   { "bad", "dreadful" }, { "stupid", "foolish" }, { "dumb", "foolish" }, { "idiot", "buffoon" },
   { "boring", "tedious" }, { "annoying", "tiresome" }, { "ugly", "unsightly" }, { "weird", "peculiar" },
   { "rude", "ill-mannered" }, { "cheap", "paltry" }, { "gross", "distasteful" }, { "tired", "drained" },
-  { "really", "truly" }, { "very", "most" }, { "wait", "one moment" }, { "hurry", "make haste" },
+  { "really", "truly" }, { "very", "most" }, { "please wait", "one moment, please" }, { "hold on", "one moment" },
+  { "wait a sec", "one moment" }, { "wait up", "hold a moment" }, { "wait", "be patient" }, { "hurry", "make haste" },
   { "kill", "dispatch" }, { "guys", "friends" }, { "dude", "my good fellow" },
   { "i think", "I believe" }, { "maybe", "perhaps" }, { "a lot of", "a great deal of" },
   { "lots of", "a great many" }, { "friend", "friend" },
@@ -68,6 +69,11 @@ local thick = E.Compile({
   { "immediately", "at once" }, { "almost", "very nearly" }, { "enough", "sufficient" }, { "wrong", "mistaken" },
   { "common", "vulgar" }, { "peasant", "commoner" }, { "opinion", "estimation" }, { "fire", "flame" },
   { "king", "sovereign" }, { "queen", "sovereign" }, { "castle", "palace" }, { "city", "city" },
+  -- dramatic fronting: a clause moved for emphasis, in the elven way
+  { "i can't believe", "scarcely can I credit" }, { "i cannot believe", "scarcely can I credit" },
+  { "i hate it when", "how I detest it when" }, { "i love it when", "how I delight when" },
+  { "that was amazing", "magnificent, that performance" }, { "that is annoying", "tiresome, that is" },
+  { "i never said that", "that, I never said" }, { "i don't want that", "that, I do not desire" },
 })
 
 local openers = { "Ah.", "Hmm.", "Honestly." }

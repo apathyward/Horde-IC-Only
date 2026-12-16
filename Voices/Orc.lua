@@ -81,6 +81,17 @@ local thick = E.Compile({
   { "dabu", "dabu" }, { "kek", "kek" },
 })
 
+local function terse(s, chance)
+  -- Clipped command speech: "Me need help" -> "Need help." Only strips a leading subject before a verb.
+  local lead, rest = s:match("^(%a+)%s+(%a.*)$")
+  if not lead then return s end
+  local ll = lead:lower()
+  if (ll == "me" or ll == "you" or ll == "we") and math.random() < chance then
+    return rest:sub(1, 1):upper() .. rest:sub(2)
+  end
+  return s
+end
+
 local openers = { "Hrm.", "Hmph.", "Bah." }
 
 ns.RegisterVoice({
@@ -91,6 +102,7 @@ ns.RegisterVoice({
     if level == "thick" then
       s = E.Apply(s, thick)
       s = s:gsub(",", ".")
+      if ctx.extras then s = terse(s, 0.18) end
     end
     s = E.Tidy(s)
     if ctx.extras and level == "thick" and math.random() < 0.12 and not s:find("^Throm") then

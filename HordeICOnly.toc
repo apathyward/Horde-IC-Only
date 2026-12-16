@@ -2,7 +2,7 @@
 ## Title: Horde IC Only
 ## Notes: Keeps Horde chat in character: racial accents (Orc, Troll, Tauren, Undead, Skyborne Elf) and modern words turned into Azeroth terms. /hic
 ## Author: apathyward
-## Version: 1.5.5
+## Version: 1.6.0
 ## Category: Roleplay
 ## IconTexture: Interface\Icons\Ability_Racial_BearForm
 ## SavedVariables: HordeICOnlyDB

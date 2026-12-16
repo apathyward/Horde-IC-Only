@@ -56,6 +56,12 @@ local normal = E.Compile({
   { "yell", "call out" }, { "shout", "call out" }, { "talk", "speak" }, { "chat", "speak" },
   { "dance", "dance" }, { "cook", "prepare the meal" }, { "healing", "mending" }, { "heal", "mend" },
   { "they say", "the elders say", chance = 0.4 },
+  -- formal register: hedging and casual filler become measured speech
+  { "i guess", "I suppose" }, { "i suppose", "I suppose" }, { "kind of", "somewhat" }, { "sort of", "somewhat" },
+  { "a bit", "somewhat" }, { "stuff", "things" }, { "you need to", "you must" }, { "i need to", "I must" },
+  { "if i were you", "were I in your place" }, { "whatever you want", "as you wish" },
+  { "no matter what", "whatever comes" }, { "why don't you", "would you not consider" },
+  { "you should", "you would do well to" }, { "i'd say", "I would say" },
 })
 
 local thick = E.Compile({

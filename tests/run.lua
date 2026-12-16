@@ -218,5 +218,10 @@ local dd = E.Tidy("thanks pod-mate pod-mate, orrk orrk"); check("dedupe repeats"
 check("clause comma", E.Tidy("my apologies I am late"):find("apologies,"))
 local vc = E.Tidy("well fought friends that was mighty"); check("vocative comma", vc:find("friends, that was"), vc)
 local nv = E.Tidy("i know that is true"); check("no false comma", not nv:find(","), nv)
+local sv = E.Speak("skyborne", "thick", "if I were you I would wait", 255, { ic = false })
+check("skyborne wait as verb", not sv:find("would one moment"), sv)
+local tc = E.Speak("troll", "thick", "I can't believe you did that", 255, { ic = false })
+check("troll believe phrase intact", tc:find("b'lieve"), tc)
+local to = E.Speak("orc", "thick", "I don't know anything", 255, { ic = false }); check("orc runs", to ~= nil)
 
 if fails == 0 then print("All tests passed") else os.exit(1) end

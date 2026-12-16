@@ -47,6 +47,7 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 ## Changelog
 
+- **1.6.0:** Deeper race voices. Orc thick occasionally drops a leading subject for clipped commands ("Me need help" -> "Need help"). Troll gets patois double negatives ("don't know nuttin'"). Tauren gets more formal/subjunctive phrasing ("were I in your place"). Skyborne gets a few dramatic-fronted phrases ("scarcely can I credit"). Fixed a bug where Skyborne's "wait" swap broke sentences like "I would wait".
 - **1.5.5:** Small fixes: Bear greetings and "how are you", Troll "going to the", Chicken "weary bones".
 - **1.5.4:** Better flow: commas after back-soon phrases, "Barry sorry," and names or friends before "that was".
 - **1.5.3:** Fewer clucks and stutters for Chicken, fewer pauses for Walrus. Fixed "no problem" (Chicken, apothecary) and "good luck" (Orc thick). Cat thick keeps the comma after "grooming".

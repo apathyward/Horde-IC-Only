@@ -34,6 +34,10 @@ local normal = E.Compile({
   { "water", "wata" }, { "after", "afta" }, { "other", "odda" }, { "better", "bettah" },
   { "mother", "mama" }, { "father", "papa" }, { "together", "togedda" }, { "whatever", "whatevah" },
   { "i don't know", "me don't know" },   { "i do not know", "me don't know" }, { "younglings", "lil' ones" }, { "youngling", "lil' one" },
+  { "don't know anything", "don't know nuttin'" }, { "do not know anything", "don't know nuttin'" },
+  { "can't do anything", "can't do nuttin'" }, { "didn't see anything", "didn't see nuttin'" },
+  { "won't do anything", "won't do nuttin'" }, { "isn't anything", "ain't nuttin'" },
+  { "hasn't", "ain't" }, { "haven't", "ain't" },
   -- things
   { "food", "grub" }, { "eat", "feast" }, { "music", "drums" }, { "sleep", "rest" }, { "party", "feast" },
   { "island", "isle" }, { "ocean", "sea" }, { "fast", "quick" }, { "weak", "frail" },
@@ -52,6 +56,7 @@ local normal = E.Compile({
 
 local thick = E.Compile({
   { "thank you so much", "tank ya plenty" }, { "thank you very much", "tank ya plenty" },
+  { "i can't believe", "me can't b'lieve" }, { "i cannot believe", "me can't b'lieve" },
   { "i'm", "me be" }, { "i am", "me be" }, { "i'll", "me gonna" }, { "i've", "me" }, { "i", "me" },
   { "my", "me" }, { "was", "be" }, { "were", "be" }, { "is", "be" }, { "are", "be" }, { "am", "be" },
   { "yes", { "yah", "yah, mon" } }, { "aye", "yah" }, { "no", "nah" }, { "before", "'fore" }, { "and", "an'" },
