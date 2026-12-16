@@ -7,6 +7,7 @@ local defaults = {
   channels = { SAY = true, YELL = true, PARTY = true, RAID = true, GUILD = false, OFFICER = false,
     WHISPER = true, INSTANCE_CHAT = true, EMOTE = false, CHANNEL = false },
   minimap = { hide = false, angle = 215 },
+  channelVoice = {},
 }
 
 local function fill(dst, src)
@@ -57,18 +58,29 @@ function ns.FormVoice()
 end
 
 -- Voice key for what the player is right now: a druid form, else the selected race ("auto" follows the character).
-function ns.ActiveVoice()
+-- The voice of the selected race ("auto" follows the character), ignoring druid forms.
+function ns.RaceVoice()
   local d = ns.GetDB()
-  if d.forms then
-    local form = ns.FormVoice()
-    if form then return form end
-  end
   if d.race ~= "auto" then return d.race end
   local _, token = UnitRace("player")
   for key, v in pairs(ns.voices) do
     for _, t in ipairs(v.raceTokens) do if t == token then return key end end
   end
   return nil
+end
+
+-- Voice for what the player is right now. With a chat type, that channel's override applies:
+-- "race" always speaks as the race, a voice key (e.g. "bear") always speaks as that voice.
+function ns.ActiveVoice(chatType)
+  local d = ns.GetDB()
+  local pick = chatType and d.channelVoice[chatType == "OFFICER" and "GUILD" or chatType]
+  if pick == "race" then return ns.RaceVoice() end
+  if pick and ns.voices[pick] then return pick end
+  if d.forms then
+    local form = ns.FormVoice()
+    if form then return form end
+  end
+  return ns.RaceVoice()
 end
 
 function ns.ActiveLevel(voice)

@@ -16,8 +16,6 @@ local needsTarget = { w = true, whisper = true, t = true, tell = true }
 function ns.ProcessInput(raw, chatType)
   local d = ns.GetDB()
   if not d.enabled or type(raw) ~= "string" or raw == "" then return raw end
-  local voice = ns.ActiveVoice()
-  if not voice then return raw end
 
   local prefix, body, ctype = "", raw, chatType
   if raw:sub(1, 1) == "/" then
@@ -35,6 +33,8 @@ function ns.ProcessInput(raw, chatType)
   end
   if not ctype or not d.channels[ctype] then return raw end
   if body == "" or body:sub(1, 1) == "(" or body:sub(1, 2) == "//" then return raw end
+  local voice = ns.ActiveVoice(ctype)
+  if not voice then return raw end
 
   local out = E.Speak(voice, ns.ActiveLevel(voice), body, 255 - #prefix, { ic = d.ic })
   return prefix .. (out or body)

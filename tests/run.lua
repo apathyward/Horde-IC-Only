@@ -129,6 +129,20 @@ ns.GetDB().forms = false
 GetShapeshiftFormID = function() return 5 end
 check("forms off", ns.ActiveVoice() == "undead")
 ns.GetDB().forms = true
+
+-- Per-channel voice overrides
+local dbx = ns.GetDB()
+GetShapeshiftFormID = function() return 5 end
+dbx.channelVoice.GUILD = "race"
+check("guild keeps race in form", ns.ActiveVoice("GUILD") == "undead")
+check("officer follows guild", ns.ActiveVoice("OFFICER") == "undead")
+check("say still uses form", ns.ActiveVoice("SAY") == "bear")
+dbx.channelVoice.GUILD = nil
+GetShapeshiftFormID = function() return nil end
+dbx.channelVoice.WHISPER = "bear"
+check("whisper always bear", ns.ActiveVoice("WHISPER") == "bear")
+check("process uses override", ns.ProcessInput("/w Bob I need heal", "SAY"):find("^/w Bob Barry need heal"))
+dbx.channelVoice.WHISPER = nil
 GetShapeshiftFormID = nil
 
 -- ProcessInput

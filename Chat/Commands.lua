@@ -28,7 +28,7 @@ local function handle(msg)
   elseif cmd == "status" then
     status()
   elseif cmd == "help" then
-    ns.Say("/hic (settings window) | on|off | race <auto|orc|troll|tauren|undead|skyborne|bear|cat|walrus|chicken> | level <normal|thick|apothecary> | forms [on|off] | guild [on|off] | channel <name> [on|off] | ic [on|off] | minimap | test <text>")
+    ns.Say("/hic (settings window) | on|off | race <auto|orc|troll|tauren|undead|skyborne|bear|cat|walrus|chicken> | level <normal|thick|apothecary> | forms [on|off] | guild [on|off] | voice <channel> <auto|race|voice> | channel <name> [on|off] | ic [on|off] | minimap | test <text>")
   elseif cmd == "on" or cmd == "off" then
     d.enabled = cmd == "on"; status()
   elseif cmd == "forms" then
@@ -57,6 +57,19 @@ local function handle(msg)
       ns.Say(key .. ": " .. (d.channels[key] and "on" or "off"))
       if ns.RefreshPanel then ns.RefreshPanel() end
     else ns.Say("Channels: say yell party raid guild officer whisper instance emote channel") end
+  elseif cmd == "voice" then
+    local name, mode = arg:match("^(%S+)%s+(%S+)$")
+    local key = name and channelNames[name:lower()]
+    mode = mode and mode:lower()
+    if key and (mode == "auto" or mode == "race" or ns.voices[mode]) then
+      local value = mode ~= "auto" and mode or nil
+      d.channelVoice[key] = value
+      if key == "GUILD" then d.channelVoice.OFFICER = value end
+      ns.Say(key .. " voice: " .. mode)
+      if ns.RefreshPanel then ns.RefreshPanel() end
+    else
+      ns.Say("/hic voice <say|yell|party|raid|guild|officer|whisper|instance|emote|channel> <auto|race|" .. table.concat(ns.voiceOrder, "|") .. ">")
+    end
   elseif cmd == "minimap" then
     d.minimap.hide = not d.minimap.hide
     if ns.RefreshMinimap then ns.RefreshMinimap() end

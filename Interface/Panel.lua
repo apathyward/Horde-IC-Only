@@ -5,14 +5,22 @@ local E = ns.Loom
 local panel
 local checks, raceBtn, levelBtn, previewOut
 
+-- Each row is one chat channel: an on/off box and the voice used there.
+-- Guild also covers officer chat.
 local channelList = {
   { "SAY", "Say" }, { "YELL", "Yell" }, { "PARTY", "Party" }, { "RAID", "Raid" },
-  { "WHISPER", "Whisper" }, { "INSTANCE_CHAT", "Instance" },
-  { "EMOTE", "Emote" },
+  { "GUILD", "Guild" }, { "WHISPER", "Whisper" }, { "INSTANCE_CHAT", "Instance" }, { "EMOTE", "Emote" },
 }
+local rows = {}
 
 local function raceChoices()
   local list = { "auto" }
+  for _, k in ipairs(ns.voiceOrder) do list[#list + 1] = k end
+  return list
+end
+
+local function voiceChoices()
+  local list = { "auto", "race" }
   for _, k in ipairs(ns.voiceOrder) do list[#list + 1] = k end
   return list
 end
@@ -22,6 +30,25 @@ local function cycle(list, cur)
     if v == cur then return list[i % #list + 1] end
   end
   return list[1]
+end
+
+local function voiceText(mode)
+  if mode == "auto" then return "Auto (druid form, else race)" end
+  if mode == "race" then return "Always my race" end
+  return "Always " .. ns.voices[mode].label
+end
+
+local function setChannel(key, on)
+  local d = ns.GetDB()
+  d.channels[key] = on
+  if key == "GUILD" then d.channels.OFFICER = on end
+end
+
+local function setChannelVoice(key, mode)
+  local d = ns.GetDB()
+  local value = mode ~= "auto" and mode or nil
+  d.channelVoice[key] = value
+  if key == "GUILD" then d.channelVoice.OFFICER = value end
 end
 
 local function updatePreview(text)
@@ -39,9 +66,11 @@ function ns.RefreshPanel()
   checks.enabled:SetChecked(d.enabled)
   checks.ic:SetChecked(d.ic)
   checks.forms:SetChecked(d.forms)
-  checks.guild:SetChecked(d.channels.GUILD)
-  for key, cb in pairs(checks.channels) do cb:SetChecked(d.channels[key]) end
-  local label = d.race == "auto" and ("Auto (" .. (voice and ns.voices[voice].label or "none") .. ")")
+  for _, row in ipairs(rows) do
+    row.check:SetChecked(d.channels[row.key])
+    row.button:SetText(voiceText(d.channelVoice[row.key] or "auto"))
+  end
+  local label = d.race == "auto" and ("Auto (" .. (ns.RaceVoice() and ns.voices[ns.RaceVoice()].label or "none") .. ")")
     or ns.voices[d.race].label
   raceBtn:SetText("Race: " .. label)
   local lvl = ns.ActiveLevel(voice)
@@ -63,7 +92,7 @@ end
 
 local function build()
   local f = CreateFrame("Frame", "HordeICOnlyPanel", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-  f:SetSize(340, 450)
+  f:SetSize(380, 570)
   f:SetPoint("CENTER")
   f:SetFrameStrata("DIALOG")
   f:SetMovable(true)
@@ -85,30 +114,27 @@ local function build()
   local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
   close:SetPoint("TOPRIGHT", -6, -6)
 
-  checks = { channels = {} }
+  checks = {}
   local d = ns.GetDB()
   checks.enabled = checkbox(f, "Speak in character", 24, -46, function(v) d.enabled = v end)
   checks.ic = checkbox(f, "Turn modern words into Azeroth terms", 24, -72, function(v)
     d.ic = v; ns.RefreshPanel()
   end)
-  checks.forms = checkbox(f, "Speak as bear or cat in druid forms", 24, -98, function(v)
+  checks.forms = checkbox(f, "Speak as bear, cat, walrus or chicken in druid forms", 24, -98, function(v)
     d.forms = v; ns.RefreshPanel()
-  end)
-  checks.guild = checkbox(f, "Accent in guild and officer chat", 24, -124, function(v)
-    d.channels.GUILD, d.channels.OFFICER = v, v
   end)
 
   raceBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-  raceBtn:SetSize(290, 24)
-  raceBtn:SetPoint("TOPLEFT", 24, -158)
+  raceBtn:SetSize(330, 24)
+  raceBtn:SetPoint("TOPLEFT", 24, -134)
   raceBtn:SetScript("OnClick", function()
     d.race = cycle(raceChoices(), d.race)
     ns.RefreshPanel()
   end)
 
   levelBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-  levelBtn:SetSize(290, 24)
-  levelBtn:SetPoint("TOPLEFT", 24, -188)
+  levelBtn:SetSize(330, 24)
+  levelBtn:SetPoint("TOPLEFT", 24, -164)
   levelBtn:SetScript("OnClick", function()
     local voice = ns.ActiveVoice()
     if not voice then return end
@@ -117,21 +143,29 @@ local function build()
   end)
 
   local chLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  chLabel:SetPoint("TOPLEFT", 26, -226)
-  chLabel:SetText("Channels")
+  chLabel:SetPoint("TOPLEFT", 26, -204)
+  chLabel:SetText("Channels: tick to use an accent, click the voice to change it")
   for i, c in ipairs(channelList) do
-    local col, row = (i - 1) % 3, math.floor((i - 1) / 3)
-    checks.channels[c[1]] = checkbox(f, c[2], 24 + col * 98, -244 - row * 24, function(v)
-      d.channels[c[1]] = v
+    local y = -222 - (i - 1) * 28
+    local key = c[1]
+    local row = { key = key }
+    row.check = checkbox(f, c[2], 24, y, function(v) setChannel(key, v) end)
+    row.button = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+    row.button:SetSize(220, 22)
+    row.button:SetPoint("TOPLEFT", 134, y - 1)
+    row.button:SetScript("OnClick", function()
+      setChannelVoice(key, cycle(voiceChoices(), d.channelVoice[key] or "auto"))
+      ns.RefreshPanel()
     end)
+    rows[#rows + 1] = row
   end
 
   local pv = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  pv:SetPoint("TOPLEFT", 26, -322)
+  pv:SetPoint("TOPLEFT", 26, -452)
   pv:SetText("Preview")
   local input = CreateFrame("EditBox", nil, f, "InputBoxTemplate")
-  input:SetSize(280, 22)
-  input:SetPoint("TOPLEFT", 30, -340)
+  input:SetSize(320, 22)
+  input:SetPoint("TOPLEFT", 30, -470)
   input:SetAutoFocus(false)
   input:SetMaxLetters(200)
   input:SetScript("OnTextChanged", function(self) updatePreview(self:GetText()) end)
@@ -140,11 +174,11 @@ local function build()
   f.input = input
 
   previewOut = f:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-  previewOut:SetPoint("TOPLEFT", 28, -370)
-  previewOut:SetWidth(284)
+  previewOut:SetPoint("TOPLEFT", 28, -500)
+  previewOut:SetWidth(324)
   previewOut:SetJustifyH("LEFT")
   previewOut:SetJustifyV("TOP")
-  previewOut:SetHeight(60)
+  previewOut:SetHeight(50)
 
   f:SetScript("OnShow", function() ns.RefreshPanel() end)
   return f
