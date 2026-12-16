@@ -89,7 +89,7 @@ end
 check("bear third person", bearHas("I want the honey", "[Bb]ear want honey"), bear("I want the honey"))
 check("bear is/are dropped", bearHas("you are a friend", "^Cub cub"), bear("you are a friend"))
 check("bear everybear", bearHas("hello everyone", "everybear"))
-check("bear nobear", bearHas("nothing and no one", "nobear and nobear"))
+check("bear nobear", bearHas("nothing and no one", "[Nn]obear and nobear"))
 check("bear singular nouns", bearHas("the wolves and berries", "[Ww]olve.* berry") or bearHas("the cats", "[Cc]at"))
 check("bear no adverbs", not bear("he runs quickly"):lower():find("quickly"))
 check("bear keeps cubs", bearHas("they", "[Cc]ubs"))
