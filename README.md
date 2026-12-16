@@ -47,6 +47,7 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 ## Changelog
 
+- **1.5.1:** Speech flow: repeated words ("pod-mate pod-mate", "orrk orrk") are collapsed; intro phrases get a comma.
 - **1.5.0:** Cat, Walrus and Chicken rewritten with word swaps instead of tacked-on sounds; Walrus and Chicken gain a thick level. Bear keeps its caveman voice for thanks and sorry, and has world words (honey, cave, cubs). More swaps for all four races. Sounds are rarer, and openers like "my apologies" now get a comma.
 - **1.4.0:** about 350 more race-specific word swaps (family, feelings, time, danger, food and more) for Orc, Troll, Tauren and Skyborne; "a idle" now becomes "an idle".
 - **1.3.0:** Orc, Troll, Tauren and Skyborne voices rebuilt: words are swapped for race words instead of adding "dabu" or "lok'tar" to the end.

@@ -183,6 +183,13 @@ function E.Tidy(s)
     end)
   end
   s = s:gsub("%s+", " ")
+  -- collapse accidental repeats ("pod-mate pod-mate"), but keep legitimate "had had" / "that that"
+  for _ = 1, 2 do
+    s = s:gsub("(%f[%w][%w'%-]+)(%s+)([%w'%-]+%f[%W])", function(a, sp, b)
+      local la = a:lower()
+      if la == b:lower() and #la > 3 and la ~= "had" and la ~= "that" then return a end
+    end)
+  end
   s = s:gsub("%s+([,%.!%?;:])", "%1")
   s = s:gsub("^[%s,;:]+", "")
   s = s:gsub(",%s*,", ",")
