@@ -216,5 +216,7 @@ local ch = E.Speak("chicken", "thick", "that is excellent", 255, { ic = false })
 local bt = E.Speak("bear", "normal", "thank you", 255, { ic = false }); check("bear thank", bt:find("thank cub"), bt)
 local dd = E.Tidy("thanks pod-mate pod-mate, orrk orrk"); check("dedupe repeats", dd == "Thanks pod-mate, orrk", dd)
 check("clause comma", E.Tidy("my apologies I am late"):find("apologies,"))
+local vc = E.Tidy("well fought friends that was mighty"); check("vocative comma", vc:find("friends, that was"), vc)
+local nv = E.Tidy("i know that is true"); check("no false comma", not nv:find(","), nv)
 
 if fails == 0 then print("All tests passed") else os.exit(1) end

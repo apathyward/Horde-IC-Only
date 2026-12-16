@@ -166,15 +166,20 @@ local introPhrases = {
   "hoh", "hah", "orrk", "cluck", "bawk", "mrrp", "mrrow", "how amusing", "well fought", "well met", "well hunted",
   "my thanks", "i am obliged", "indeed", "certainly", "naturally", "aye", "zug zug", "aho", "tsk", "fowl-up",
   "i meant to do that", "watch ya back", "walk with care", "no worry", "no matter", "it is no burden",
-  "not at all", "of course",
+  "not at all", "of course", "barry sorry", "back in a moment", "back shortly", "back soon", "thanks pod-mate",
+  "good fight cub",
 }
 local startsClause = {
+  barry = true, need = true, da = true, dat = true, dis = true, ["i'll"] = true, ["don't"] = true, please = true,
   i = true, ["i'm"] = true, ["i've"] = true, we = true, you = true, the = true, it = true, my = true, he = true,
   she = true, they = true, that = true, this = true, there = true, me = true, us = true,
 }
 local function ci(p) return (p:gsub("%a", function(c) return "[" .. c:upper() .. c:lower() .. "]" end):gsub("%-", "%%-")) end
 local introPats = {}
 for i, p in ipairs(introPhrases) do introPats[i] = "%f[%a](" .. ci(p) .. ")%f[%A](%s+)([%a']+)" end
+
+local vocatives = {}
+for w in ("friend friends cub cubs mon bruddah bruddahs brother brothers clanmate clanmates packmate packmates pod-mate pod-mates flockmate flockmates colleague colleagues"):gmatch("%S+") do vocatives[w] = true end
 
 function E.Tidy(s)
   for _, pat in ipairs(introPats) do
@@ -183,6 +188,13 @@ function E.Tidy(s)
     end)
   end
   s = s:gsub("%s+", " ")
+  -- after a vocative ("well fought friends that was mighty") the next clause needs a comma
+  s = s:gsub("(%a[%a%-']*)(%s+)([TtDd]h?at)(%s+)(%a+)", function(prev, sp, that, sp2, nxt)
+    local n = nxt:lower()
+    if vocatives[prev:lower()] and (n == "was" or n == "is" or n == "be" or n == "were") then
+      return prev .. "," .. sp .. that .. sp2 .. nxt
+    end
+  end)
   -- collapse accidental repeats ("pod-mate pod-mate"), but keep legitimate "had had" / "that that"
   do
     local out, prev, pos = {}, nil, 1
