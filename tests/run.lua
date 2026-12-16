@@ -170,7 +170,16 @@ check("slash keeps prefix", p("/s the dead walk", "SAY"):find("^/s "))
 local w = p("/w Bob the dead walk", "SAY")
 check("whisper keeps target", w:find("^/w Bob "), w)
 check("emote channel off", p("hello friend", "EMOTE") == "hello friend")
-check("channel not toggled", p("hello friend", "CHANNEL") == "hello friend")
+check("channel 1 on", p("the dead walk", "CHANNEL", 1) ~= "the dead walk")
+check("channel 6 ooc off", p("the dead walk", "CHANNEL", 6) == "the dead walk")
+check("slash /3 on", p("/3 the dead walk", "SAY"):find("^/3 ") and p("/3 the dead walk", "SAY") ~= "/3 the dead walk")
+check("slash /6 off", p("/6 the dead walk", "SAY") == "/6 the dead walk")
+ns.GetDB().channels.CHANNEL2 = false
+check("channel 2 toggled off", p("the dead walk", "CHANNEL", 2) == "the dead walk")
+ns.GetDB().channels.CHANNEL2 = true
+ns.GetDB().channels.CHANNEL6 = true
+check("channel 6 toggled on", p("/6 the dead walk", "SAY") ~= "/6 the dead walk")
+ns.GetDB().channels.CHANNEL6 = false
 ns.GetDB().enabled = false
 check("disabled", p("hello friend", "SAY") == "hello friend")
 

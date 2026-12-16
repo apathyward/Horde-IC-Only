@@ -13,22 +13,29 @@ local prefixes = {
 local needsTarget = { w = true, whisper = true, t = true, tell = true }
 
 -- Returns the text to actually send (unchanged when nothing applies).
-function ns.ProcessInput(raw, chatType)
+function ns.ProcessInput(raw, chatType, channelNum)
   local d = ns.GetDB()
   if not d.enabled or type(raw) ~= "string" or raw == "" then return raw end
 
   local prefix, body, ctype = "", raw, chatType
+  if ctype == "CHANNEL" then ctype = channelNum and ("CHANNEL" .. tonumber(channelNum)) or nil end
   if raw:sub(1, 1) == "/" then
     local cmd, rest = raw:match("^/(%S+)%s*(.*)$")
     local key = cmd and cmd:lower()
-    if not key or not prefixes[key] then return raw end
-    ctype = prefixes[key]
-    if needsTarget[key] then
-      local target, msg = rest:match("^(%S+)%s+(.*)$")
-      if not target then return raw end
-      prefix, body = "/" .. cmd .. " " .. target .. " ", msg
-    else
+    local num = key and key:match("^(%d+)$")
+    if num then
+      ctype = "CHANNEL" .. tonumber(num)
       prefix, body = "/" .. cmd .. " ", rest
+    elseif not key or not prefixes[key] then return raw
+    else
+      ctype = prefixes[key]
+      if needsTarget[key] then
+        local target, msg = rest:match("^(%S+)%s+(.*)$")
+        if not target then return raw end
+        prefix, body = "/" .. cmd .. " " .. target .. " ", msg
+      else
+        prefix, body = "/" .. cmd .. " ", rest
+      end
     end
   end
   if not ctype or not d.channels[ctype] then return raw end
@@ -44,7 +51,7 @@ local function rewrite(box)
   if not box or box.hoicBusy then return end
   local ok, err = pcall(function()
     local text = box:GetText()
-    local out = ns.ProcessInput(text, box:GetAttribute("chatType"))
+    local out = ns.ProcessInput(text, box:GetAttribute("chatType"), box:GetAttribute("channelTarget"))
     if out and out ~= text then box:SetText(out) end
   end)
   if not ok then geterrorhandler()(err) end

@@ -17,7 +17,8 @@ local function toggle(arg, cur)
 end
 
 local channelNames = { say = "SAY", yell = "YELL", party = "PARTY", raid = "RAID", guild = "GUILD",
-  officer = "OFFICER", whisper = "WHISPER", instance = "INSTANCE_CHAT", emote = "EMOTE", channel = "CHANNEL" }
+  officer = "OFFICER", whisper = "WHISPER", instance = "INSTANCE_CHAT", emote = "EMOTE" }
+for i = 1, 10 do channelNames["channel" .. i], channelNames[tostring(i)] = "CHANNEL" .. i, "CHANNEL" .. i end
 
 local function handle(msg)
   local d = ns.GetDB()
@@ -56,7 +57,7 @@ local function handle(msg)
       d.channels[key] = toggle(state:lower(), d.channels[key])
       ns.Say(key .. ": " .. (d.channels[key] and "on" or "off"))
       if ns.RefreshPanel then ns.RefreshPanel() end
-    else ns.Say("Channels: say yell party raid guild officer whisper instance emote channel") end
+    else ns.Say("Channels: say yell party raid guild officer whisper instance emote 1-10") end
   elseif cmd == "voice" then
     local name, mode = arg:match("^(%S+)%s+(%S+)$")
     local key = name and channelNames[name:lower()]
@@ -68,7 +69,7 @@ local function handle(msg)
       ns.Say(key .. " voice: " .. mode)
       if ns.RefreshPanel then ns.RefreshPanel() end
     else
-      ns.Say("/hic voice <say|yell|party|raid|guild|officer|whisper|instance|emote|channel> <auto|race|" .. table.concat(ns.voiceOrder, "|") .. ">")
+      ns.Say("/hic voice <say|yell|party|raid|guild|officer|whisper|instance|emote|1-10> <auto|race|" .. table.concat(ns.voiceOrder, "|") .. ">")
     end
   elseif cmd == "minimap" then
     d.minimap.hide = not d.minimap.hide

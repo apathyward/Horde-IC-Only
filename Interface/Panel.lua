@@ -3,7 +3,7 @@ local _, ns = ...
 local E = ns.Loom
 
 local panel
-local checks, raceBtn, levelBtn, previewOut
+local checks, raceBtn, levelBtn, previewOut, numChecks
 
 -- Each row is one chat channel: an on/off box and the voice used there.
 -- Guild also covers officer chat.
@@ -70,6 +70,7 @@ function ns.RefreshPanel()
     row.check:SetChecked(d.channels[row.key])
     row.button:SetText(voiceText(d.channelVoice[row.key] or "auto"))
   end
+  for n = 1, 10 do numChecks[n]:SetChecked(d.channels["CHANNEL" .. n]) end
   local label = d.race == "auto" and ("Auto (" .. (ns.RaceVoice() and ns.voices[ns.RaceVoice()].label or "none") .. ")")
     or ns.voices[d.race].label
   raceBtn:SetText("Race: " .. label)
@@ -92,7 +93,7 @@ end
 
 local function build()
   local f = CreateFrame("Frame", "HordeICOnlyPanel", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-  f:SetSize(380, 570)
+  f:SetSize(380, 620)
   f:SetPoint("CENTER")
   f:SetFrameStrata("DIALOG")
   f:SetMovable(true)
@@ -160,12 +161,21 @@ local function build()
     rows[#rows + 1] = row
   end
 
+  local numLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+  numLabel:SetPoint("TOPLEFT", 26, -450)
+  numLabel:SetText("Numbered channels (/1 to /10): tick to use an accent")
+  numChecks = {}
+  for n = 1, 10 do
+    local key = "CHANNEL" .. n
+    numChecks[n] = checkbox(f, tostring(n), 24 + (n - 1) * 34, -466, function(v) setChannel(key, v) end)
+  end
+
   local pv = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  pv:SetPoint("TOPLEFT", 26, -452)
+  pv:SetPoint("TOPLEFT", 26, -506)
   pv:SetText("Preview")
   local input = CreateFrame("EditBox", nil, f, "InputBoxTemplate")
   input:SetSize(320, 22)
-  input:SetPoint("TOPLEFT", 30, -470)
+  input:SetPoint("TOPLEFT", 30, -524)
   input:SetAutoFocus(false)
   input:SetMaxLetters(200)
   input:SetScript("OnTextChanged", function(self) updatePreview(self:GetText()) end)
@@ -174,7 +184,7 @@ local function build()
   f.input = input
 
   previewOut = f:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-  previewOut:SetPoint("TOPLEFT", 28, -500)
+  previewOut:SetPoint("TOPLEFT", 28, -554)
   previewOut:SetWidth(324)
   previewOut:SetJustifyH("LEFT")
   previewOut:SetJustifyV("TOP")

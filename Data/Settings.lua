@@ -5,7 +5,10 @@ local E = ns.Loom
 local defaults = {
   enabled = true, ic = true, forms = true, race = "auto", level = "normal",
   channels = { SAY = true, YELL = true, PARTY = true, RAID = true, GUILD = false, OFFICER = false,
-    WHISPER = true, INSTANCE_CHAT = true, EMOTE = false, CHANNEL = false },
+    WHISPER = true, INSTANCE_CHAT = true, EMOTE = false,
+    -- numbered channels (/1 to /10): General, Trade and so on are on, the rest (such as an OOC channel) are off
+    CHANNEL1 = true, CHANNEL2 = true, CHANNEL3 = true, CHANNEL4 = false, CHANNEL5 = false,
+    CHANNEL6 = false, CHANNEL7 = false, CHANNEL8 = false, CHANNEL9 = false, CHANNEL10 = false },
   minimap = { hide = false, angle = 215 },
   channelVoice = {},
 }

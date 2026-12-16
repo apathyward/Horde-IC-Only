@@ -18,7 +18,7 @@ Your race is detected automatically. Gutterspeak is invented. The Thalassian phr
 
 Click the bear on the minimap, or type `/hic`. Right-click the bear to turn the addon on or off.
 
-For each channel you can turn the accent on or off and pick a voice: **Auto** (druid form, else race), **Always my race**, or a fixed voice. Guild chat is off by default.
+For each channel you can turn the accent on or off and pick a voice: **Auto** (druid form, else race), **Always my race**, or a fixed voice. Guild chat is off by default. Numbered channels `/1`–`/3` are on and `/4`–`/10` (such as an OOC channel on `/6`) are off; toggle them in the settings window.
 
 Start a message with `(` or `//` to send it as is.
 
