@@ -77,7 +77,7 @@ local thick = E.Compile({
   { "win", "lok'tar" }, { "won", "lok'tar" }, { "victory", "lok'tar" }, { "winning", "lok'tar" },
   { "fool", "peon" }, { "idiot", "peon" }, { "stupid", "peon" }, { "strong", "mighty" },
   { "run", "kagh" }, { "friend", "clanmate" }, { "brother", "clanmate" }, { "brothers", "clanmates" },
-  { "good", "strong" }, { "bad", "weak" }, { "big", "mighty" }, { "very", "" },
+  { "good luck", "good fortune" }, { "good", "strong" }, { "bad", "weak" }, { "big", "mighty" }, { "very", "" },
   { "dabu", "dabu" }, { "kek", "kek" },
 })
 

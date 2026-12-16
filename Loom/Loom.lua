@@ -162,7 +162,7 @@ end
 -- An opening phrase ("my apologies", "so be it") gets a comma when a new clause follows it.
 local introPhrases = {
   "my apologies", "my fault", "forgive me", "forgive me, i was grooming", "i was grooming", "my flippers slipped",
-  "i flapped too soon", "pardon me", "so be it", "quite so", "if i must", "very well", "dabu", "irie", "kek",
+  "i flapped too soon", "forrgive me, i was grrooming", "forgive me, i was grrooming", "forrgive me, i was grooming", "pardon me", "so be it", "quite so", "if i must", "very well", "dabu", "irie", "kek",
   "hoh", "hah", "orrk", "cluck", "bawk", "mrrp", "mrrow", "how amusing", "well fought", "well met", "well hunted",
   "my thanks", "i am obliged", "indeed", "certainly", "naturally", "aye", "zug zug", "aho", "tsk", "fowl-up",
   "i meant to do that", "watch ya back", "walk with care", "no worry", "no matter", "it is no burden",

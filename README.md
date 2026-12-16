@@ -47,6 +47,7 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 ## Changelog
 
+- **1.5.3:** Fewer clucks and stutters for Chicken, fewer pauses for Walrus. Fixed "no problem" (Chicken, apothecary) and "good luck" (Orc thick). Cat thick keeps the comma after "grooming".
 - **1.5.2:** Fixes the repeat collapse so it catches every repeat (1.5.1 missed some). Use 1.5.2, not 1.5.1.
 - **1.5.1:** Speech flow: repeated words ("pod-mate pod-mate", "orrk orrk") are collapsed; intro phrases get a comma.
 - **1.5.0:** Cat, Walrus and Chicken rewritten with word swaps instead of tacked-on sounds; Walrus and Chicken gain a thick level. Bear keeps its caveman voice for thanks and sorry, and has world words (honey, cave, cubs). More swaps for all four races. Sounds are rarer, and openers like "my apologies" now get a comma.

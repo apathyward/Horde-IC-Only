@@ -48,7 +48,7 @@ ns.RegisterVoice({
     local s = E.Apply(text, words)
     if level == "thick" then s = E.MapWords(s, drawl) end
     -- walruses are in no hurry: a comma becomes a slow pause
-    if ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.5 and "... " or ", " end) end
+    if ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.25 and "... " or ", " end) end
     s = E.Tidy(s)
     if ctx.extras and math.random() < (level == "thick" and 0.35 or 0.15) then
       local mark = s:match("([%.!%?])[\"']?$") or "."

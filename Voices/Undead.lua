@@ -138,7 +138,7 @@ end
 local apothecary = E.Compile({
   { "hello there", "ah, welcome" }, { "hello", "ah, welcome" }, { "hi", "ah, welcome" }, { "hey", "ah, welcome" },
   { "goodbye", "do try not to expire before we meet again" }, { "farewell", "until our next consultation" },
-  { "yes", "yesss" }, { "no", "I think not" }, { "thank you", "most kind" }, { "thanks", "most kind" },
+  { "yes", "yesss" }, { "no problem", "no trouble at all" }, { "no", "I think not" }, { "thank you", "most kind" }, { "thanks", "most kind" },
   { "please", "if you would be so kind" }, { "sorry", "my regrets" },
   { "friend", "colleague" }, { "friends", "colleagues" }, { "enemy", "test subject" }, { "enemies", "test subjects" },
   { "people", "subjects", chance = 0.5 }, { "kill", "dispatch" }, { "die", "expire" }, { "dies", "expires" },

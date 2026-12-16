@@ -7,7 +7,7 @@ local words = E.Compile({
   { "hello", { "bawk", "cluck-cluck" } }, { "hi", "bawk" }, { "hey", "bawk" }, { "greetings", "bawk-bawk" },
   { "goodbye", "off to roost" }, { "farewell", "off to roost" }, { "bye", "off to roost" },
   { "yes", "cluck" }, { "aye", "cluck" }, { "ok", "cluck" }, { "okay", "cluck" }, { "very well", "cluck" },
-  { "no", "bawk-bawk" }, { "thank you", "cluck-cluck, thank you" }, { "thanks", "cluck-cluck, thanks" },
+  { "no", "bawk-bawk" }, { "no problem", "no flap" }, { "thank you", "cluck-cluck, thank you" }, { "thanks", "cluck-cluck, thanks" },
   { "good luck", "good scratching" }, { "see you later", "until we roost again" },
   { "sorry", "I flapped too soon" }, { "my apologies", "I flapped too soon" },
   { "oops", "fowl-up" }, { "mistake", "fowl-up" }, { "my bad", "fowl-up" },
@@ -39,7 +39,7 @@ local sounds = { egg = true, cellent = true, cluck = true, bawk = true, bwuk = t
 
 local function peck(chance)
   return function(w)
-    if #w < 4 or sounds[w:lower()] or math.random() > chance then return nil end
+    if #w < 5 or sounds[w:lower()] or math.random() > chance then return nil end
     return w:sub(1, 1) .. "-" .. w:sub(1, 1):lower() .. w:sub(2)
   end
 end
@@ -57,8 +57,9 @@ ns.RegisterVoice({
     local s = E.Apply(text, words)
     s = E.MapWords(s, peck(isThick and 0.3 or 0.07))
     -- panicked clucks replace some commas
-    if isThick and ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.5 and ", cluck, " or ", " end) end
+    if isThick and ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.2 and ", cluck, " or ", " end) end
     s = E.Tidy(s)
+    s = s:gsub("[Cc]luck%-cluck, cluck,", "Cluck-cluck,")
     if ctx.extras then
       if math.random() < (isThick and 0.3 or 0.1) then s = E.Pick({ "Bawk!", "Cluck." }) .. " " .. s end
       if math.random() < (isThick and 0.45 or 0.15) then
