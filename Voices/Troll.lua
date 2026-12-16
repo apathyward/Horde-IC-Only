@@ -1,6 +1,6 @@
 -- Darkspear Troll: th -> d/t, "da", -in', "be", "mon". Thick: full Darkspear.
 local _, ns = ...
-local E = ns.Engine
+local E = ns.Loom
 
 local normal = E.Compile({
   { "thank you", "tank ya" }, { "thanks", "tanks" }, { "the", "da" }, { "that", "dat" }, { "this", "dis" },
@@ -45,7 +45,7 @@ local function thWords(w)
   end
 end
 
-ns.RegisterRace({
+ns.RegisterVoice({
   key = "troll", label = "Troll", raceTokens = { "Troll" }, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local s = text

@@ -1,6 +1,6 @@
 -- Orc: blunt, short, no softening. Thick: grunts, with Orcish words.
 local _, ns = ...
-local E = ns.Engine
+local E = ns.Loom
 
 local normal = E.Compile({
   { "hello there", "Throm-ka" }, { "hello", "Throm-ka" }, { "hi", "Throm-ka" }, { "greetings", "Throm-ka" },
@@ -44,7 +44,7 @@ local function mood(s)
   return "any"
 end
 
-ns.RegisterRace({
+ns.RegisterVoice({
   key = "orc", label = "Orc", raceTokens = { "Orc" }, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local s = E.Apply(text, E.Uncontract)

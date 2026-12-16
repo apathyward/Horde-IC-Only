@@ -1,7 +1,7 @@
 -- Skyborne Elf: refined, aristocratic, never slangy; no contractions. Thick: Thalassian touches and open disdain.
 -- Lore basis: Quel'Thalas court speech. Thalassian is kept to the few well-known words (Quel'Thalas, Anar'alah belore).
 local _, ns = ...
-local E = ns.Engine
+local E = ns.Loom
 
 local normal = E.Compile({
   { "hello there", "greetings" }, { "hello", "greetings" }, { "hi", "greetings" }, { "hey", "greetings" },
@@ -24,7 +24,7 @@ local thick = E.Compile({
 
 local closers = { "Anar'alah belore.", "Do try to keep up.", "Naturally.", "I trust that is clear." }
 
-ns.RegisterRace({
+ns.RegisterVoice({
   key = "skyborne", label = "Skyborne Elf", raceTokens = { "BloodElf", "Skyborne" }, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local s = E.Apply(text, E.Uncontract)

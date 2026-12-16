@@ -1,0 +1,76 @@
+-- /hic
+local _, ns = ...
+local E = ns.Loom
+
+local function status()
+  local d = ns.GetDB()
+  local voice = ns.ActiveVoice()
+  ns.Say(("%s | race: %s (%s) | level: %s | Azeroth terms: %s"):format(
+    d.enabled and "ON" or "OFF", d.race, voice or "none", ns.ActiveLevel(voice), d.ic and "on" or "off"))
+  if ns.RefreshPanel then ns.RefreshPanel() end
+end
+
+local function toggle(arg, cur)
+  if arg == "on" then return true elseif arg == "off" then return false end
+  return not cur
+end
+
+local channelNames = { say = "SAY", yell = "YELL", party = "PARTY", raid = "RAID", guild = "GUILD",
+  officer = "OFFICER", whisper = "WHISPER", instance = "INSTANCE_CHAT", emote = "EMOTE", channel = "CHANNEL" }
+
+local function handle(msg)
+  local d = ns.GetDB()
+  local cmd, arg = (msg or ""):match("^(%S*)%s*(.-)%s*$")
+  cmd = cmd:lower()
+  if cmd == "" or cmd == "config" or cmd == "options" then
+    if ns.TogglePanel then ns.TogglePanel() else status() end
+  elseif cmd == "status" then
+    status()
+  elseif cmd == "help" then
+    ns.Say("/hic (settings window) | on|off | race <auto|orc|troll|tauren|undead|skyborne> | level <normal|thick|apothecary> | channel <name> [on|off] | ic [on|off] | minimap | test <text>")
+  elseif cmd == "on" or cmd == "off" then
+    d.enabled = cmd == "on"; status()
+  elseif cmd == "ic" then
+    d.ic = toggle(arg:lower(), d.ic); status()
+  elseif cmd == "race" then
+    arg = arg:lower()
+    if arg == "auto" or ns.voices[arg] then d.race = arg; status()
+    else ns.Say("Races: auto, " .. table.concat(ns.voiceOrder, ", ")) end
+  elseif cmd == "level" then
+    arg = arg:lower()
+    local voice = ns.ActiveVoice()
+    if voice and E.LevelValid(voice, arg) then d.level = arg; status()
+    else ns.Say("Levels for " .. tostring(voice) .. ": " .. (voice and table.concat(ns.voices[voice].levels, ", ") or "n/a")) end
+  elseif cmd == "channel" then
+    local name, state = arg:match("^(%S+)%s*(%S*)$")
+    local key = name and channelNames[name:lower()]
+    if key then
+      d.channels[key] = toggle(state:lower(), d.channels[key])
+      ns.Say(key .. ": " .. (d.channels[key] and "on" or "off"))
+      if ns.RefreshPanel then ns.RefreshPanel() end
+    else ns.Say("Channels: say yell party raid guild officer whisper instance emote channel") end
+  elseif cmd == "minimap" then
+    d.minimap.hide = not d.minimap.hide
+    if ns.RefreshMinimap then ns.RefreshMinimap() end
+  elseif cmd == "test" then
+    local voice = ns.ActiveVoice()
+    if not voice then ns.Say("No race selected.") return end
+    ns.Say(E.Speak(voice, ns.ActiveLevel(voice), arg, 255, { ic = d.ic }) or arg)
+  else
+    ns.Say("Unknown command. Type /hic help")
+  end
+end
+
+local f = CreateFrame("Frame")
+f:RegisterEvent("PLAYER_LOGIN")
+f:RegisterEvent("PLAYER_ENTERING_WORLD")
+f:SetScript("OnEvent", function(_, event)
+  ns.GetDB()
+  if event == "PLAYER_LOGIN" then
+    SLASH_HORDEICONLY1 = "/hic"
+    SLASH_HORDEICONLY2 = "/hordeic"
+    SlashCmdList["HORDEICONLY"] = handle
+    if ns.BuildMinimap then ns.BuildMinimap() end
+  end
+  ns.HookChatBoxes()
+end)

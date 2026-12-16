@@ -1,0 +1,97 @@
+-- Run from the addon folder: lua5.1 tests/run.lua
+local ns = {}
+local frame = { RegisterEvent = function() end, SetScript = function() end }
+CreateFrame = function() return frame end
+UnitRace = function() return "Undead", "Scourge" end
+geterrorhandler = function() return error end
+SlashCmdList = {}
+
+-- Load in the order the .toc lists them (non-UI files only).
+local files = {}
+for line in io.lines("HordeICOnly.toc") do
+  if line:match("%.lua%s*$") and not line:find("Interface\\", 1, true) then
+    files[#files + 1] = (line:gsub("\\", "/"):gsub("%s+$", ""))
+  end
+end
+for _, f in ipairs(files) do assert(loadfile(f))("HordeICOnly", ns) end
+
+local fails = 0
+local function check(name, cond, info)
+  if not cond then fails = fails + 1; print("FAIL: " .. name .. (info and (" -> " .. tostring(info)) or "")) end
+end
+
+local E = ns.Loom
+local samples = {
+  "Hello there, I think that this is a good idea.",
+  "Thank you so much! I'm going to the game tonight.",
+  "Check |cff1eff00|Hitem:19019|h[Thunderfury]|h|r and {star} %t please",
+  "", "ok",
+}
+
+for _, key in ipairs(ns.voiceOrder) do
+  for _, lvl in ipairs(ns.voices[key].levels) do
+    for _, s in ipairs(samples) do
+      for _ = 1, 30 do
+        local out = E.Speak(key, lvl, s, 255, { ic = true })
+        local tag = key .. "/" .. lvl
+        check(tag .. " string", type(out) == "string", s)
+        check(tag .. " length", out and #out <= 255)
+        if s:find("|Hitem") then
+          check(tag .. " keeps link", out:find("|Hitem:19019|h[Thunderfury]|h", 1, true), out)
+          check(tag .. " keeps marks", out:find("{star}", 1, true) and out:find("%t", 1, true), out)
+        end
+      end
+    end
+    local long = string.rep("thank you my friend ", 20):sub(1, 240)
+    check(key .. "/" .. lvl .. " long input fits", #E.Speak(key, lvl, long, 255, { ic = true }) <= 255)
+  end
+end
+
+-- Azeroth terms
+local function az(s) return ns.Azerothize(s) end
+local function has(s, pat) return az(s):lower():find(pat) ~= nil end
+check("in game", az("in game") == "in Azeroth")
+check("good game is a fight", has("that was a good game", "good fight") and not has("good game", "world"))
+check("game is never world", not has("the game is fun", "world"))
+check("log off", not has("logging off now", "log"))
+check("gg", not has("gg", "^gg"))
+check("glhf", has("glhf everyone", "good fortune"))
+check("thank you for group", has("thank you for group", "company"))
+check("tyfg", has("tyfg", "company"))
+check("irl", has("irl", "veil"))
+check("server", has("server is down", "realm"))
+check("car pizza", has("my car and pizza", "wagon") and has("pizza", "boar"))
+check("dollars", has("ten dollars", "gold"))
+check("no partial words", az("gaming") == "gaming" and az("mobile") == "mobile")
+
+-- Voice spot checks
+local function many(key, lvl, s, pat)
+  for _ = 1, 60 do
+    if E.Speak(key, lvl, s, 255, { ic = false }):find(pat) then return true end
+  end
+  return false
+end
+check("troll da", many("troll", "normal", "the thing", "[Dd]a"))
+check("troll dropped g", many("troll", "normal", "walking", "[Ww]alkin'"))
+check("tauren winters", many("tauren", "normal", "ten years", "winters"))
+check("skyborne no contractions", many("skyborne", "normal", "I can't go", "cannot"))
+check("undead jaw", many("undead", "normal", "that is right", "[Tt]het"))
+check("undead apothecary", many("undead", "apothecary", "yes, I'm sick", "[Yy]esss"))
+check("undead thick readable", many("undead", "thick", "the dead walk tonight", "[Dd]kead walk tkonightk"))
+check("undead thick drops articles", not E.Speak("undead", "thick", "the dead", 255, { ic = false }):lower():find("^the"))
+
+-- ProcessInput
+local p = ns.ProcessInput
+check("plain say", p("hello", "SAY") ~= nil)
+check("ooc paren", p("(hello there)", "SAY") == "(hello there)")
+check("ooc slashes", p("// hello", "SAY") == "// hello")
+check("unknown command", p("/dance now", "SAY") == "/dance now")
+check("slash keeps prefix", p("/s the dead walk", "SAY"):find("^/s "))
+local w = p("/w Bob the dead walk", "SAY")
+check("whisper keeps target", w:find("^/w Bob "), w)
+check("emote channel off", p("hello friend", "EMOTE") == "hello friend")
+check("channel not toggled", p("hello friend", "CHANNEL") == "hello friend")
+ns.GetDB().enabled = false
+check("disabled", p("hello friend", "SAY") == "hello friend")
+
+if fails == 0 then print("All tests passed") else os.exit(1) end

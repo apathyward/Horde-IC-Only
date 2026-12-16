@@ -1,11 +1,10 @@
 -- Forsaken. Three ways of speaking:
 --   normal       - locked jaw: the vowels come out squeezed ("Thenk yuu, thet's e fine blessing. Nngh.")
---   thick        - Gutterspeak: no tongue, no jaw, only bone and breath. Clicks and clacks replace the tongue's
---                  consonants, articles vanish, and a small vocabulary of its own takes over.
+--   thick        - Gutterspeak: no tongue to shape a sound, so t and d hit bone and click. Short, clipped, readable.
 --   apothecary   - Royal Apothecary Society: precise, courteous, faintly sinister; the s hisses.
--- Gutterspeak's vocabulary here is invented for this addon: edit the `lexicon` list to taste.
+-- Gutterspeak is this addon's own invention, not official lore.
 local _, ns = ...
-local E = ns.Engine
+local E = ns.Loom
 
 ---------------------------------------------------------------------------
 -- normal: locked jaw
@@ -62,61 +61,52 @@ end
 
 ---------------------------------------------------------------------------
 -- thick: Gutterspeak
+-- Words stay recognisable. Connecting words are dropped, "I" becomes "me", and the first and last
+-- tongue stop in a word (t, d, th) is struck against the teeth: t -> tk, d -> dk.
 ---------------------------------------------------------------------------
-local lexicon = E.Compile({
-  { "hello", "Tka-ki" }, { "hi", "Tka-ki" }, { "greetings", "Tka-ki" }, { "goodbye", "Kla-ckek" },
-  { "farewell", "Kla-ckek" }, { "yes", "kik" }, { "no", "klak" }, { "thank you", "ck-ckuk" }, { "thanks", "ck-ckuk" },
-  { "friend", "kl-tkak" }, { "i", "ki" }, { "me", "ki" }, { "you", "ku" }, { "we", "ki-ku" },
-  { "dead", "klak-tk" }, { "death", "klak-tk" }, { "life", "ckuk" }, { "alive", "ckuk" },
-  { "the", "" }, { "a", "" }, { "an", "" }, { "is", "" }, { "are", "" }, { "am", "" },
-  { "forsaken", "Forsaken" }, { "lich king", "Kl-ckik Kikng" },
+local clipped = E.Compile({
+  { "hello", "tk, hello" }, { "hi", "tk, hi" }, { "goodbye", "farewell, tk" },
+  { "i am", "me" }, { "i'm", "me" }, { "i", "me" }, { "my", "me" }, { "we are", "we" },
+  { "the", "" }, { "a", "" }, { "an", "" }, { "is", "" }, { "are", "" }, { "am", "" }, { "was", "" },
+  { "were", "" }, { "to", "" }, { "of", "" },
 })
 
 local clicks = { "*click*", "*clack*", "*clickety-clack*", "*tk-tk*", "*rattle*", "*clack-clack*" }
 
--- Tongue and jaw sounds become clicks; lips and the rest are bone against bone.
 local function gutter(w)
+  if #w < 3 then return nil end
   local lw = w:lower()
-  local out, i, n = {}, 1, #lw
-  local prev
-  while i <= n do
+  local spots = {}
+  local i = 1
+  while i <= #lw do
     local c2, c = lw:sub(i, i + 1), lw:sub(i, i)
-    local rep, len
-    if c2 == "th" then rep, len = "tk", 2
-    elseif c2 == "sh" or c2 == "ch" then rep, len = "ck", 2
-    elseif c2 == "ph" then rep, len = "pk", 2
-    elseif c == "t" or c == "d" then rep, len = "tk", 1
-    elseif c == "s" or c == "z" or (c == "c" and lw:sub(i + 1, i + 1):find("[eiy]")) then rep, len = "ck", 1
-    elseif c == "l" or c == "r" then rep, len = "kl", 1
-    elseif c == "n" or c == "m" then rep, len = "nk", 1
-    elseif c == "f" or c == "v" or c == "p" or c == "b" then rep, len = "pk", 1
-    elseif c == "w" or c == "y" then rep, len = "u", 1
-    elseif c == "j" or c == "g" then rep, len = "gk", 1
-    elseif c == "k" and prev and prev:sub(-1) == "k" then rep, len = "", 1
-    elseif c == "'" then rep, len = "", 1
-    else rep, len = c, 1 end
-    if rep ~= prev or rep:find("^[aeiou]$") then out[#out + 1] = rep end
-    prev = rep
-    i = i + len
+    if c2 == "th" then spots[#spots + 1] = { i, 2, "tk" }; i = i + 2
+    elseif c == "t" or c == "d" then spots[#spots + 1] = { i, 1, c .. "k" }; i = i + 1
+    else i = i + 1 end
   end
-  local r = table.concat(out)
-  if r == "" then return w end
-  if #w > 1 and w == w:upper() then return r:upper() end
-  if w:find("^%u") then r = r:sub(1, 1):upper() .. r:sub(2) end
-  return r
+  if #spots == 0 then return nil end
+  local picks = { spots[1] }
+  if #spots > 1 and #w >= 5 then picks[2] = spots[#spots] end
+  local out, at = {}, 1
+  for _, p in ipairs(picks) do
+    out[#out + 1] = w:sub(at, p[1] - 1)
+    local rep = p[3]
+    if w:sub(p[1], p[1]):find("%u") then rep = rep:sub(1, 1):upper() .. rep:sub(2) end
+    out[#out + 1] = rep
+    at = p[1] + p[2]
+  end
+  out[#out + 1] = w:sub(at)
+  return table.concat(out)
 end
 
 local function thickSpeech(text, ctx)
-  local s = E.Apply(text, lexicon)
-  s = E.MapWords(s, function(w)
-    -- lexicon words already contain k/c clicks and dashes; leave anything that has no vowel+tongue sounds alone
-    if w:find("^[Kk][a-z]*%-") then return nil end
-    return gutter(w)
-  end)
+  local s = E.Apply(text, clipped)
+  s = E.MapWords(s, gutter)
+  s = s:gsub("%s%s+", " ")
   if ctx.extras then
     if math.random() < 0.5 then
       local spots = {}
-      for a, b in s:gmatch("()[,%.!%?]+%s+()") do spots[#spots + 1] = b end
+      for b in s:gmatch("[,%.!%?]+%s+()") do spots[#spots + 1] = b end
       if #spots > 0 then
         local p = E.Pick(spots)
         s = s:sub(1, p - 1) .. E.Pick(clicks) .. " " .. s:sub(p)
@@ -141,11 +131,11 @@ local apothecary = E.Compile({
   { "friend", "colleague" }, { "friends", "colleagues" }, { "enemy", "test subject" }, { "enemies", "test subjects" },
   { "people", "subjects", chance = 0.5 }, { "kill", "dispatch" }, { "die", "expire" }, { "dies", "expires" },
   { "dead", "deceased" }, { "sick", "afflicted" }, { "medicine", "remedy" }, { "poison", "tincture" },
-  { "plague", "the Blight" }, { "fascinating", "fascinating" }, { "great", "splendid" }, { "awesome", "marvelous" },
+  { "plague", "the Blight" }, { "great", "splendid" }, { "awesome", "marvelous" },
   { "idea", "hypothesis" }, { "try", "attempt" }, { "wait", "be patient" },
 })
 
-local hissWords = function(w)
+local function hissWords(w)
   if #w > 3 and math.random() < 0.12 and w:find("s", 2, true) and not w:find("ss", 1, true) then
     local at = w:match("^.*()s")
     return w:sub(1, at) .. w:sub(at)
@@ -169,7 +159,7 @@ local function apothecarySpeech(text, ctx)
   return s
 end
 
-ns.RegisterRace({
+ns.RegisterVoice({
   key = "undead", label = "Undead", raceTokens = { "Scourge", "Undead" },
   levels = { "normal", "thick", "apothecary" },
   levelNotes = { normal = "Locked jaw", thick = "Gutterspeak (clicks and clacks)", apothecary = "Royal Apothecary Society" },

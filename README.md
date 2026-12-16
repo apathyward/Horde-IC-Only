@@ -1,6 +1,6 @@
 # Horde IC Only
 
-A World of Warcraft **Forever** (Interface 16001) addon that rewrites what you type in the normal chat bar into your Horde race's accent, and turns modern words into Azeroth terms ("in game" → "in Azeroth", "server" → "realm", "irl" → "beyond the Veil").
+A World of Warcraft **Forever** (Interface 16001) addon that rewrites what you type in the normal chat bar into your Horde race's accent, and turns modern words into Azeroth terms ("in game" → "in Azeroth", "server" → "realm", "irl" → "beyond the Veil", "logging off" → "retiring to the inn", "glhf" → "good fortune and good fighting").
 
 ## Install
 
@@ -14,23 +14,36 @@ Copy the `HordeICOnly` folder to `World of Warcraft/<version>/Interface/AddOns/`
 | Troll | normal, thick |
 | Tauren | normal, thick |
 | Skyborne Elf | normal, thick (formal, no contractions; thick adds disdain and a little Thalassian) |
-| Undead | **normal** (locked jaw), **thick** (Gutterspeak: clicks and clacks, no tongue), **apothecary** (Royal Apothecary Society) |
+| Undead | **normal** (locked jaw), **thick** (Gutterspeak: clipped, with clicks where the tongue would be), **apothecary** (Royal Apothecary Society) |
 
-The race is detected automatically. Gutterspeak's vocabulary is invented for this addon; edit `lexicon` in `Races/Undead.lua`. Thalassian phrases are from memory of the lore and unverified.
+The race is detected automatically. Gutterspeak is invented for this addon. Thalassian phrases are from memory of the lore and unverified.
+
+## Settings
+
+Click the bear on the minimap (right-click toggles the addon, drag to move it), or type `/hic`. The window sets race, level, channels and Azeroth terms, and has a live preview.
 
 ## Commands (`/hic`)
 
+- `/hic` settings window, `/hic help`
 - `/hic on|off`, `/hic status`
 - `/hic race auto|orc|troll|tauren|undead|skyborne`
 - `/hic level normal|thick|apothecary`
 - `/hic channel <say|yell|party|raid|guild|officer|whisper|instance|emote> [on|off]`
 - `/hic ic [on|off]` modern-to-Azeroth terms
-- `/hic test <text>` preview
+- `/hic minimap` show or hide the button
+- `/hic test <text>` preview in chat
 
 Start a message with `(` or `//` to send it unchanged (out of character).
 
+## Layout
+
+- `Loom/` translation engine: protects links, applies rules, tidies, enforces the 255-byte limit
+- `Lexicon/` Azeroth terms (`Azeroth.lua`), MMO and chat slang (`Slang.lua`), modern life (`Mundane.lua`)
+- `Voices/` one file per race
+- `Data/` saved settings; `Chat/` chat-box hook and `/hic`; `Interface/` settings window and minimap button
+
 ## Tests
 
-`lua5.1 tests/test.lua`
+`lua5.1 tests/run.lua`
 
-Design inspired by EzAccent, TrollChat and SpeakDaTroll; all code here is original.
+Written from scratch. EzAccent, TrollChat and SpeakDaTroll were only inspiration for the idea; none of their code is used.

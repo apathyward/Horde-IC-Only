@@ -1,9 +1,16 @@
--- Horde IC Only: translation engine shared by every race. Pure Lua 5.1, no WoW API, so it is testable offline.
+-- The Loom: weaves a typed line into a voice. Shared by every voice. Pure Lua 5.1, no WoW API, so it is testable offline.
 local _, ns = ...
 local E = {}
-ns.Engine = E
-ns.races = ns.races or {}
-ns.raceOrder = ns.raceOrder or {}
+ns.Loom = E
+ns.voices = ns.voices or {}
+ns.voiceOrder = ns.voiceOrder or {}
+
+-- Lexicon files hand their rule lists over here; they are compiled together on first use.
+local lexiconRules, lexiconCompiled = {}, nil
+function ns.AddLexicon(list)
+  for _, r in ipairs(list) do lexiconRules[#lexiconRules + 1] = r end
+  lexiconCompiled = nil
+end
 
 local concat, random = table.concat, math.random
 
@@ -167,16 +174,21 @@ E.Uncontract = E.Compile({
 
 ---------------------------------------------------------------------------
 -- Races
--- ns.RegisterRace{ key, label, raceTokens = {UnitRace tokens}, levels = {...}, translate = fn(text, level, ctx) }
+-- ns.RegisterVoice{ key, label, raceTokens = {UnitRace tokens}, levels = {...}, translate = fn(text, level, ctx) }
 -- ctx.extras is false when the line must be kept short (openers, closers and sounds are skipped).
 ---------------------------------------------------------------------------
-function ns.RegisterRace(def)
-  ns.races[def.key] = def
-  ns.raceOrder[#ns.raceOrder + 1] = def.key
+function ns.RegisterVoice(def)
+  ns.voices[def.key] = def
+  ns.voiceOrder[#ns.voiceOrder + 1] = def.key
+end
+
+function ns.Azerothize(text)
+  if not lexiconCompiled then lexiconCompiled = E.Compile(lexiconRules) end
+  return E.Apply(text, lexiconCompiled)
 end
 
 function E.LevelValid(raceKey, level)
-  local r = ns.races[raceKey]
+  local r = ns.voices[raceKey]
   if not r then return false end
   for _, l in ipairs(r.levels) do
     if l == level then return true end
@@ -188,12 +200,12 @@ end
 -- (falls back to dropping extras, then to the in-game terms only, then to the original line).
 function E.Speak(raceKey, level, text, max, opts)
   opts = opts or {}
-  local race = ns.races[raceKey]
+  local race = ns.voices[raceKey]
   if not race or text:find("^%s*$") then return text end
   if not E.LevelValid(raceKey, level) then level = "normal" end
   local protected, saved = E.Protect(text)
   local base = protected
-  if opts.ic ~= false and ns.TranslateIC then base = ns.TranslateIC(protected) end
+  if opts.ic ~= false then base = ns.Azerothize(protected) end
 
   for _, extras in ipairs({ true, false }) do
     local out = E.Tidy(race.translate(base, level, { extras = extras }))

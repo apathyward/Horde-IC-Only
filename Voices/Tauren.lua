@@ -1,6 +1,6 @@
 -- Tauren: calm, unhurried, full sentences, Earth Mother. Thick: Taur-ahe and the elders' pauses.
 local _, ns = ...
-local E = ns.Engine
+local E = ns.Loom
 
 local normal = E.Compile({
   { "hello there", "greetings" }, { "hello", "greetings" }, { "hi", "greetings" }, { "hey", "greetings" },
@@ -39,7 +39,7 @@ local function pause(s)
   return s:sub(1, p[1] - 1) .. "... " .. s:sub(p[2])
 end
 
-ns.RegisterRace({
+ns.RegisterVoice({
   key = "tauren", label = "Tauren", raceTokens = { "Tauren" }, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local s = E.Apply(text, E.Uncontract)
