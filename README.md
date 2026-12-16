@@ -27,8 +27,8 @@ Start a message with `(` or `//` to send it as is.
 - `/hic on|off`, `/hic status`, `/hic help`
 - `/hic race <auto|orc|troll|tauren|undead|skyborne|bear|cat|walrus|chicken>`
 - `/hic level <normal|thick|apothecary>`
-- `/hic channel <say|yell|party|raid|guild|officer|whisper|instance|emote> [on|off]`
-- `/hic voice <channel> <auto|race|voice>`
+- `/hic channel <say|yell|party|raid|guild|officer|whisper|instance|emote|1-10> [on|off]`
+- `/hic voice <channel> <auto|race|voice>` (channel `1`–`10` works too)
 - `/hic forms [on|off]`, `/hic guild [on|off]`, `/hic ic [on|off]`
 - `/hic test <text>`
 

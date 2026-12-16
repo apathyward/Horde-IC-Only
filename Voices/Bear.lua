@@ -23,6 +23,9 @@ local function phrasesFor(name)
     { "anyone", "anybear" }, { "anybody", "anybear" }, { "someone", "somebear" }, { "somebody", "somebear" },
     { "no one", "nobear" }, { "noone", "nobear" }, { "nobody", "nobear" }, { "nothing", "nobear" },
     { "hello", "hrrm, hello" },
+    { "do not", "not" }, { "does not", "not" }, { "did not", "not" }, { "cannot", "not can" },
+    { "don't", "not" }, { "doesn't", "not" }, { "didn't", "not" }, { "can't", "not can" }, { "won't", "not" },
+    { "can not", "not can" }, { "will not", "not" },
     -- the healer is a magic friend, mana is blue juice
     { "healer", "magic friend" }, { "healers", "magic friend" }, { "mender", "magic friend" },
     { "menders", "magic friend" }, { "priest", "magic friend" }, { "mana", "blue juice" },
@@ -72,7 +75,7 @@ local function simple(w)
   return stem
 end
 
-local closers = { "Rawr.", "Grrr.", "*growl*", "%s strong.", "%s say.", "Hrrm." }
+local closers = { "Rawr.", "Grrr.", "*growl*", "%s strong.", "Hrrm." }
 local openers = { "Hrrm.", "Grr.", "Rawr." }
 
 ns.RegisterVoice({

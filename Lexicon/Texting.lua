@@ -32,7 +32,7 @@ ns.AddLexicon({
   { "hello", "greetings" }, { "hi", "greetings" }, { "hey", "ho" }, { "hiya", "greetings" },
   { "yo", "ho" }, { "sup", "how fare you" }, { "wassup", "how fare you" }, { "howdy", "greetings" },
   { "bye", "farewell" }, { "goodbye", "farewell" }, { "later", "until next time", chance = 0 },
-  { "thanks", "my thanks" }, { "thank you", "my thanks" }, { "please", "if you would" },
+  { "please", "if you would" },
   { "sorry", "my apologies" }, { "my bad", "my fault" }, { "congrats", "well earned" },
   { "congratulations", "well earned" }, { "cheers", "to your health" }, { "gg", "good fight" },
   { "stan", "admire" }, { "ghost", "vanish on" }, { "ghosted", "vanished on" }, { "simp", "doting fool" },

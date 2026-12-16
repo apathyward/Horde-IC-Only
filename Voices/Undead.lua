@@ -86,7 +86,7 @@ local function gutter(w)
   end
   if #spots == 0 then return nil end
   local picks = { spots[1] }
-  if #spots > 1 and #w >= 5 then picks[2] = spots[#spots] end
+  if #spots > 1 and #w >= 5 and spots[#spots][1] - spots[1][1] >= 3 then picks[2] = spots[#spots] end
   local out, at = {}, 1
   for _, p in ipairs(picks) do
     out[#out + 1] = w:sub(at, p[1] - 1)
@@ -100,7 +100,7 @@ local function gutter(w)
 end
 
 local function thickSpeech(text, ctx)
-  local s = E.Apply(text, clipped)
+  local s = E.Apply(E.Apply(text, E.Uncontract), clipped)
   s = E.MapWords(s, gutter)
   s = s:gsub("%s%s+", " ")
   if ctx.extras then

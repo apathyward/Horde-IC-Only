@@ -2,7 +2,7 @@
 local _, ns = ...
 
 ns.AddLexicon({
-  { "dps", "damage-dealer" }, { "dpser", "damage-dealer" }, { "aoe", "sweeping strikes" },
+  { "went afk", "wandered off" }, { "gone afk", "wandered off" }, { "dps", "damage-dealer" }, { "dpser", "damage-dealer" }, { "aoe", "sweeping strikes" },
   { "dot", "lingering curse" }, { "dots", "lingering curses" }, { "hot", "mending over time" },
   { "cc", "binding" }, { "crowd control", "binding the foe" }, { "kite", "lead the foe in circles" },
   { "kiting", "leading the foe in circles" }, { "aggro", "the foe's wrath" }, { "agro", "the foe's wrath" },
