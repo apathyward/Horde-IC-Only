@@ -100,7 +100,18 @@ check("bear nobear", bearHas("nothing and no one", "[Nn]obear and nobear"))
 check("bear singular nouns", bearHas("the wolves and berries", "[Ww]olve.* berry") or bearHas("the cats", "[Cc]at"))
 check("bear no adverbs", not bear("he runs quickly"):lower():find("quickly"))
 check("bear keeps cubs", bearHas("they", "[Cc]ubs"))
-check("bear keeps this/yes", bearHas("this is yes", "[Tt]his yes"))
+check("bear keeps this/yes", bearHas("this is good", "[Tt]his good"))
+
+-- shorthand repair: each voice renders the fixed text in its own style
+local function sp(k, l, s) return E.Speak(k, l, s, 255, { ic = true }) end
+check("im -> I am (orc)", sp("orc", "normal", "im ready"):find("I am") ~= nil, sp("orc", "normal", "im ready"))
+check("dont fixed", not sp("orc", "normal", "i dont know"):find("dont"))
+check("lone i capital", not sp("tauren", "normal", "i walk"):find("%f[%a]i%f[%A]"))
+check("elongation", not sp("orc", "normal", "hellooooo friend"):find("ooo"))
+check("cuz -> because", sp("orc", "normal", "run cuz fire"):lower():find("because") ~= nil)
+check("life dictionary", sp("orc", "normal", "my phone and my car"):find("speaking stone") ~= nil)
+check("texting dictionary", not sp("orc", "normal", "omg tbh"):lower():find("omg"))
+check("gaming dictionary", sp("orc", "normal", "we wiped on the boss"):find("fell as one") ~= nil)
 
 -- Cat
 for _, lvl in ipairs({ "normal", "thick" }) do

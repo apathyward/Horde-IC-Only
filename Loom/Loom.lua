@@ -12,6 +12,32 @@ function ns.AddLexicon(list)
   lexiconCompiled = nil
 end
 
+-- Fix rules repair typed shorthand and typos ("im" -> "I'm") before anything else sees the line.
+local fixRules, fixCompiled = {}, nil
+function ns.AddFixes(list)
+  for _, r in ipairs(list) do fixRules[#fixRules + 1] = r end
+  fixCompiled = nil
+end
+
+local function squash(w)
+  if #w < 4 or w:find("^(%a)%1+$") then return nil end
+  local out, i, n = {}, 1, #w
+  while i <= n do
+    local c = w:sub(i, i)
+    local j = i
+    while w:sub(j + 1, j + 1) == c do j = j + 1 end
+    out[#out + 1] = (j - i >= 2 and c:find("%a")) and c or w:sub(i, j)
+    i = j + 1
+  end
+  out = table.concat(out)
+  if out ~= w then return out end
+end
+
+function ns.Normalize(text)
+  if not fixCompiled then fixCompiled = E.Compile(fixRules) end
+  return E.Apply(E.MapWords(text, squash), fixCompiled)
+end
+
 local concat, random = table.concat, math.random
 
 ---------------------------------------------------------------------------
@@ -204,8 +230,8 @@ function E.Speak(raceKey, level, text, max, opts)
   if not race or text:find("^%s*$") then return text end
   if not E.LevelValid(raceKey, level) then level = "normal" end
   local protected, saved = E.Protect(text)
-  local base = protected
-  if opts.ic ~= false then base = ns.Azerothize(protected) end
+  local base = ns.Normalize(protected)
+  if opts.ic ~= false then base = ns.Azerothize(base) end
 
   for _, extras in ipairs({ true, false }) do
     local out = E.Tidy(race.translate(base, level, { extras = extras }))

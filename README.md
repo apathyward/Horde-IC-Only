@@ -1,0 +1,41 @@
+# Horde IC Only
+
+A WoW **Forever** (Interface 16001) addon. Type normally in chat and it comes out in your Horde race's accent. Modern words become Azeroth words ("in game" → "in Azeroth", "server" → "realm", "logging off" → "retiring to the inn", "glhf" → "good fortune and good fighting"). Typing shortcuts are repaired first ("im" → "I'm", "dont", "cuz", "hellooo"), so each race or form says them its own way.
+
+## Install
+
+Copy the `HordeICOnly` folder into `Interface/AddOns/`.
+
+## Voices
+
+- **Orc, Troll, Tauren, Skyborne Elf:** normal and thick.
+- **Undead:** normal (locked jaw), thick (Gutterspeak, with clicks and clacks) and apothecary (Royal Apothecary Society).
+- **Druid forms:** bear, cat, walrus (aquatic), and travel form (cat, or chicken for Skyborne Elves). Bear talks in third person using your character's name: "Barry need heal".
+
+Your race is detected automatically. Gutterspeak is invented. The Thalassian phrases are from memory and unchecked.
+
+## Settings
+
+Click the bear on the minimap, or type `/hic`. Right-click the bear to turn the addon on or off.
+
+For each channel you can turn the accent on or off and pick a voice: **Auto** (druid form, else race), **Always my race**, or a fixed voice. Guild chat is off by default.
+
+Start a message with `(` or `//` to send it as is.
+
+## Commands
+
+- `/hic on|off`, `/hic status`, `/hic help`
+- `/hic race <auto|orc|troll|tauren|undead|skyborne|bear|cat|walrus|chicken>`
+- `/hic level <normal|thick|apothecary>`
+- `/hic channel <say|yell|party|raid|guild|officer|whisper|instance|emote> [on|off]`
+- `/hic voice <channel> <auto|race|voice>`
+- `/hic forms [on|off]`, `/hic guild [on|off]`, `/hic ic [on|off]`
+- `/hic test <text>`
+
+## Layout
+
+`Loom/` engine, `Lexicon/` word lists, `Voices/` one file per voice, `Data/` settings, `Chat/` chat hook and commands, `Interface/` window and minimap button.
+
+Tests: `lua5.1 tests/run.lua`
+
+All code is original. EzAccent, TrollChat and SpeakDaTroll inspired the idea only.

@@ -8,9 +8,13 @@
 ## SavedVariables: HordeICOnlyDB
 
 Loom\Loom.lua
+Lexicon\Fixes.lua
 Lexicon\Azeroth.lua
 Lexicon\Slang.lua
 Lexicon\Mundane.lua
+Lexicon\Texting.lua
+Lexicon\Gaming.lua
+Lexicon\Life.lua
 Voices\Orc.lua
 Voices\Troll.lua
 Voices\Tauren.lua
