@@ -41,6 +41,10 @@ local thick = E.Compile({
   { "of course", "naturally, hsss" }, { "never", "never ever" }, { "stop", "hsss, stop" },
   { "come here", "come hither" }, { "give me", "bring me" }, { "i want", "I demand" }, { "i need", "I demand" },
   { "cuddle", "knead" }, { "hug", "knead" }, { "annoying", "hsss-worthy" },
+  -- haughty indirection
+  { "i don't want to", "it is beneath me to" }, { "i do not want to", "it is beneath me to" },
+  { "i guess", "if I must" }, { "i suppose", "if I must" }, { "you should", "you would be wise to" },
+  { "obviously", "clearly" }, { "whatever", "as you wish" }, { "i will", "I shall deign to" },
 })
 
 local function roll(w, chance)

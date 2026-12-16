@@ -32,6 +32,9 @@ local words = E.Compile({
   { "kids", "chicks" }, { "kid", "chick" }, { "baby", "chick" }, { "children", "chicks" },
   { "younglings", "chicks" }, { "youngling", "chick" }, { "girl", "hen" }, { "woman", "hen" },
   { "man", "rooster" }, { "boy", "young rooster" }, { "fly", "flutter" },
+  -- jumpy hedging
+  { "i think", "if my feathers are right" }, { "i guess", "if I had to guess" },
+  { "maybe", "perhaps" }, { "i'm not sure", "I can't say for certain" }, { "i am not sure", "I cannot say for certain" },
 })
 
 -- Sound words and the compounds above are never stuttered.

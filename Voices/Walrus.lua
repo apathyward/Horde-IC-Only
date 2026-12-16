@@ -28,6 +28,10 @@ local words = E.Compile({
   { "mom", "cow" }, { "dad", "bull" }, { "boss", "bull" }, { "leader", "bull" }, { "kids", "pups" },
   { "kid", "pup" }, { "baby", "pup" }, { "children", "pups" }, { "younglings", "pups" }, { "youngling", "pup" },
   { "teeth", "tusks" }, { "tooth", "tusk" }, { "hands", "flippers" }, { "hand", "flipper" }, { "feet", "flippers" },
+  -- unhurried hedging
+  { "i guess", "so it seems" }, { "i suppose", "so it seems" }, { "whatever", "no matter" },
+  { "i don't care", "makes no difference" }, { "i do not care", "makes no difference" },
+  { "should", "might as well" }, { "must", "ought to, eventually" },
 })
 
 -- Thick walrus drawls the first vowel of longer words.

@@ -223,5 +223,8 @@ check("skyborne wait as verb", not sv:find("would one moment"), sv)
 local tc = E.Speak("troll", "thick", "I can't believe you did that", 255, { ic = false })
 check("troll believe phrase intact", tc:find("b'lieve"), tc)
 local to = E.Speak("orc", "thick", "I don't know anything", 255, { ic = false }); check("orc runs", to ~= nil)
+local bd = E.Speak("bear", "normal", "i need to eat", 255, { ic = false }); check("bear drops to", bd:find("need eat"), bd)
+local ns2 = E.Speak("undead", "normal", "i'm not sure", 255, { ic = false }); check("not sure stays sensible", not ns2:find("not indeed"), ns2)
+local ct = E.Speak("cat", "thick", "i will go", 255, { ic = false }); check("cat i will reads", ct:find("deign to go"), ct)
 
 if fails == 0 then print("All tests passed") else os.exit(1) end

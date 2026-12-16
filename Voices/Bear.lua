@@ -9,7 +9,7 @@ local function phrasesFor(name)
   if cache[name] then return cache[name] end
   local n = name
   cache[name] = E.Compile({
-    { "i am", n }, { "i will", n .. " will" }, { "i have", n }, { "i would", n .. " would" },
+    { "i am", n }, { "i will", n }, { "i shall", n }, { "i have", n }, { "i would", n .. " would" },
     { "i", n }, { "me", n }, { "my", n .. "'s" }, { "mine", n .. "'s" }, { "myself", n .. " self" },
     { "we", n .. " and cub" }, { "us", n .. " and cub" }, { "our", n .. " and cub's" },
     { "ours", n .. " and cub's" }, { "ourselves", n .. " and cub self" },
@@ -63,10 +63,22 @@ end
 -- Words the caveman drops entirely.
 local dropped = {
   a = true, an = true, the = true, is = true, are = true, am = true, was = true, were = true,
-  be = true, been = true, being = true,
+  be = true, been = true, being = true, will = true, shall = true,
   very = true, really = true, quite = true, just = true, actually = true, basically = true,
   totally = true, simply = true, literally = true, definitely = true, absolutely = true,
 }
+
+-- Caveman speech drops the "to" in an infinitive after these verbs: "need to eat" -> "need eat".
+local toDropAfter = {
+  need = true, needs = true, needed = true, want = true, wants = true, wanted = true,
+  like = true, likes = true, liked = true, love = true, loves = true, try = true, tries = true,
+  tried = true, have = true, has = true, had = true, go = true, goes = true, went = true,
+}
+local function dropTo(s)
+  return (s:gsub("(%a+)(%s+)([Tt]o)(%s+)", function(prev, sp, to, sp2)
+    if toDropAfter[prev:lower()] then return prev .. sp end
+  end))
+end
 
 -- Words that look plural (-s) or like adverbs (-ly) but must stay as they are.
 local keep = {
@@ -105,6 +117,7 @@ ns.RegisterVoice({
     keep[name:lower()] = true
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, phrasesFor(name))
+    s = dropTo(s)
     s = E.MapWords(s, simple)
     s = E.Tidy(s)
     if ctx.extras then
