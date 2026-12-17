@@ -38,13 +38,22 @@ local thick = E.Compile({
 
 local blessings = { "Peace be with you.", "May the spirits watch over you.", "Blessed be." }
 
+-- Gentle and pastoral: questions asked with care, exclamations blessed, suggestions offered as counsel.
+local sentenceStyles = {
+  question = { lead = { "Tell me,", "Speak, child," }, chance = 0.25 },
+  exclamation = { tail = { "Blessed be.", "The Light provides." }, chance = 0.2 },
+  suggestive = { lead = { "I counsel that we", "Let us, in peace," }, chance = 0.25 },
+}
+
 ns.RegisterVoice({
   key = "priest", label = "Priest", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("priest"))
     if level == "thick" then s = E.Apply(s, thick) end
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras and level == "thick" and math.random() < 0.12 then
       s = s .. " " .. E.Pick(blessings)

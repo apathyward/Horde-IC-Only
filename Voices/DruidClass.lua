@@ -40,13 +40,22 @@ local thick = E.Compile({
 
 local preface = { "As the Druids of the Claw teach,", "As the seasons turn,", "The Wilds remember:" }
 
+-- Calm and rooted: questions asked gently, exclamations in wonder, suggestions as counsel.
+local sentenceStyles = {
+  question = { lead = { "Tell me, kin,", "The grove asks:" }, chance = 0.25 },
+  exclamation = { tail = { "The wild rejoices!", "How the seasons turn!" }, chance = 0.2 },
+  suggestive = { lead = { "I counsel that we", "Let the grove guide: we should" }, chance = 0.25 },
+}
+
 ns.RegisterVoice({
   key = "druidclass", label = "Druid (out of form)", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("druidclass"))
     if level == "thick" then s = E.Apply(s, thick) end
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras and level == "thick" and math.random() < 0.15 then
       s = E.Pick(preface) .. " " .. s:sub(1, 1):lower() .. s:sub(2)

@@ -34,6 +34,13 @@ end
 
 local strains = { "Nngh.", "Mmf.", "Hkk.", "Tss.", "Hmmf.", "Grrk.", "Nngh-nngh.", "Kkh." }
 
+-- Locked-jaw questions and exclamations stay short rasps; suggestions are floated plainly.
+local normalStyles = {
+  question = { tail = { "Nngh?" }, chance = 0.2 },
+  exclamation = { tail = { "Nngh!" }, chance = 0.2 },
+  suggestive = { lead = { "perhaps we" }, chance = 0.2 },
+}
+
 -- A few common sayings get swapped whole before the jaw mangles them further.
 local commonNormal = E.Compile({
   { "how are you", { "still standing, and you", "nngh, still upright", "no worse than yesterday", "the flesh holds, for now", "still shambling along" } },
@@ -59,13 +66,14 @@ local function stutter(s)
   return s:sub(1, p[1] - 1) .. first .. "-" .. again .. s:sub(p[1] + 1)
 end
 
-local function normalSpeech(text, ctx)
+local function normalSpeech(text, ctx, kind)
   local t = E.Apply(text, commonNormal)
   t = E.Apply(t, E.Nicknames("undead"))
   -- only some longer words get squeezed, so the line stays easy to read
   local s = E.MapWords(t, function(w)
     if #w >= 4 and math.random() < 0.22 then return jaw(w) end
   end)
+  if ctx.extras then s = E.ApplySentenceStyle(s, kind, normalStyles) end
   if ctx.extras then
     if math.random() < 0.3 then s = stutter(s) end
     if math.random() < 0.3 then
@@ -99,6 +107,12 @@ local clipped = E.Compile({
 
 local clicks = { "*click*", "*clack*", "*clickety-clack*", "*tk-tk*", "*rattle*", "*clack-clack*" }
 
+-- Gutterspeak stays clipped: a question gets a click, a suggestion stays terse.
+local thickStyles = {
+  question = { tail = { "*tk-tk?*" }, chance = 0.2 },
+  suggestive = { lead = { "tk, we" }, chance = 0.2 },
+}
+
 local function gutter(w)
   if #w < 3 then return nil end
   local lw = w:lower()
@@ -130,7 +144,7 @@ local function gutter(w)
   return table.concat(out)
 end
 
-local function thickSpeech(text, ctx)
+local function thickSpeech(text, ctx, kind)
   local s = E.Apply(E.Apply(text, E.Uncontract), clipped)
   s = E.Apply(s, E.Nicknames("undead"))
   -- no lips or tongue: the vowels flatten on longer words as well as the clicks
@@ -139,6 +153,7 @@ local function thickSpeech(text, ctx)
   end)
   s = E.MapWords(s, gutter)
   s = s:gsub("%s%s+", " ")
+  if ctx.extras then s = E.ApplySentenceStyle(s, kind, thickStyles) end
   if ctx.extras then
     if math.random() < 0.5 then
       local spots = {}
@@ -190,11 +205,19 @@ end
 local openers = { "Ah.", "Mmm.", "Fascinating.", "Splendid." }
 local closers = { "How fascinating.", "For science.", "Marvelous.", "The Dark Lady watches." }
 
-local function apothecarySpeech(text, ctx)
+-- Precise and faintly sinister: questions are probing, exclamations relished, suggestions proposed.
+local apothecaryStyles = {
+  question = { lead = { "pray, tell me," }, chance = 0.2 },
+  exclamation = { tail = { "How fascinating.", "For science." }, chance = 0.2 },
+  suggestive = { lead = { "I propose we", "let us, for science," }, chance = 0.2 },
+}
+
+local function apothecarySpeech(text, ctx, kind)
   local s = E.Apply(text, E.Uncontract)
   s = E.Apply(s, apothecary)
   s = E.Apply(s, E.Nicknames("undead"))
   s = E.MapWords(s, hissWords)
+  if ctx.extras then s = E.ApplySentenceStyle(s, kind, apothecaryStyles) end
   if ctx.extras then
     if math.random() < 0.3 and not s:lower():find("^ah") then s = E.Pick(openers) .. " " .. s end
     if math.random() < 0.3 then
@@ -210,8 +233,9 @@ ns.RegisterVoice({
   levels = { "normal", "thick", "apothecary" },
   levelNotes = { normal = "Locked jaw", thick = "Gutterspeak (clicks and clacks)", apothecary = "Royal Apothecary Society" },
   translate = function(text, level, ctx)
-    if level == "thick" then return thickSpeech(text, ctx) end
-    if level == "apothecary" then return apothecarySpeech(text, ctx) end
-    return normalSpeech(text, ctx)
+    local kind = E.SentenceType(text)
+    if level == "thick" then return thickSpeech(text, ctx, kind) end
+    if level == "apothecary" then return apothecarySpeech(text, ctx, kind) end
+    return normalSpeech(text, ctx, kind)
   end,
 })

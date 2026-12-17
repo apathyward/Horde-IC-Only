@@ -113,7 +113,11 @@ function E.Compile(list)
   return c
 end
 
-function E.Apply(text, compiled)
+-- `saved` is optional: when given (the same stash array E.Protect/E.Restore use), each
+-- matched replacement is stashed and swapped for a "\1N\2" placeholder instead of being
+-- spliced in directly, so no later pass (lexicon, voice grammar, another E.Apply call) can
+-- re-match words inside it. Used for custom player substitutions, which must win outright.
+function E.Apply(text, compiled, saved)
   local toks, out, i = tokenize(text), {}, 1
   while i <= #toks do
     local tk, done = toks[i], false
@@ -137,7 +141,14 @@ function E.Apply(text, compiled)
             local to = r.to
             if type(to) == "table" then to = to[random(#to)] end
             if type(to) == "function" then to = to(src) end
-            out[#out + 1] = matchCase(src, to)
+            local cased = matchCase(src, to)
+            if saved then
+              local n = #saved + 1
+              saved[n] = cased
+              out[#out + 1] = "\1" .. n .. "\2"
+            else
+              out[#out + 1] = cased
+            end
           else
             out[#out + 1] = src
           end
@@ -385,8 +396,10 @@ function E.Speak(raceKey, level, text, max, opts)
   if not E.LevelValid(raceKey, level) then level = "normal" end
   local protected, saved = E.Protect(text)
   local base = ns.Normalize(protected)
+  -- Custom player substitutions run first and are stashed (like links/colour codes) so that
+  -- neither the global lexicon nor the voice's own word-swap tables can override them.
+  if ns.ApplyCustomByKind then base = ns.ApplyCustomByKind(base, raceKey, saved) end
   if opts.ic ~= false then base = ns.Azerothize(base) end
-  if ns.ApplyCustomByKind then base = ns.ApplyCustomByKind(base, raceKey) end
 
   for _, extras in ipairs({ true, false }) do
     local out = E.Tidy(race.translate(base, level, { extras = extras }))

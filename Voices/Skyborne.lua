@@ -87,13 +87,24 @@ local thick = E.Compile({
 
 local openers = { "Ah.", "Hmm.", "Honestly." }
 
+-- Refined and courtly: questions get a formal ask, exclamations a touch of restrained awe,
+-- suggestions a polite proposal.
+local sentenceStyles = {
+  question = { lead = { "Pray tell,", "I ask you," }, chance = 0.25 },
+  exclamation = { tail = { "How extraordinary.", "Remarkable, truly." }, chance = 0.2 },
+  suggestive = { lead = { "I propose we", "It would be wise that we" }, chance = 0.25 },
+  imperative = { tail = { "If you would be so kind." }, chance = 0.15 },
+}
+
 ns.RegisterVoice({
   key = "skyborne", label = "Skyborne Elf", kind = "race", raceTokens = { "BloodElf", "Skyborne" }, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("skyborne"))
     if level == "thick" then s = E.Apply(s, thick) end
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras and level == "thick" and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end
     return s

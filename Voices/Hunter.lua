@@ -45,9 +45,17 @@ local function terse(s, chance)
   return s
 end
 
+-- Terse trail-talk: direct questions, tight call-outs, proposals framed as plans.
+local sentenceStyles = {
+  question = { lead = { "What's the sign:", "Tell me," }, chance = 0.25 },
+  exclamation = { tail = { "Good hunting!", "Mark it!" }, chance = 0.2 },
+  suggestive = { lead = { "I say we", "Plan is, we" }, chance = 0.25 },
+}
+
 ns.RegisterVoice({
   key = "hunter", label = "Hunter", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("hunter"))
@@ -55,6 +63,7 @@ ns.RegisterVoice({
       s = E.Apply(s, thick)
       if ctx.extras then s = terse(s, 0.25) end
     end
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     return s
   end,

@@ -35,9 +35,17 @@ local thick = E.Compile({
   { "please", "" }, { "really", "" }, { "just", "" }, { "that is", "that's" }, { "it is", "it's" },
 })
 
+-- Hushed and dry: questions asked quietly, exclamations undercut, suggestions pitched as a job.
+local sentenceStyles = {
+  question = { lead = { "Keep it quiet:", "Quietly now," }, chance = 0.25 },
+  exclamation = { tail = { "Keep your voice down.", "Don't make a scene." }, chance = 0.2 },
+  suggestive = { lead = { "Here's the job:", "I say we" }, chance = 0.25 },
+}
+
 ns.RegisterVoice({
   key = "rogue", label = "Rogue", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("rogue"))
@@ -47,6 +55,7 @@ ns.RegisterVoice({
         s = s:gsub("[%.!%?]$", "...")
       end
     end
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     return s
   end,

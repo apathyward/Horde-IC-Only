@@ -38,9 +38,18 @@ local thick = E.Compile({
 
 local openers = { "Hah!", "Scars and all,", "By the blood," }
 
+-- Blunt commands, war-cry exclamations, and calls to arms instead of soft suggestions.
+local sentenceStyles = {
+  question = { lead = { "Speak your need:", "Say it plain:" }, chance = 0.25 },
+  exclamation = { tail = { "By my scars!", "To battle!" }, chance = 0.2 },
+  suggestive = { lead = { "I say we", "The line should" }, chance = 0.25 },
+  imperative = { tail = { "Now!" }, chance = 0.2 },
+}
+
 ns.RegisterVoice({
   key = "warrior", label = "Warrior", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("warrior"))
@@ -48,6 +57,7 @@ ns.RegisterVoice({
       s = E.Apply(s, thick)
       s = s:gsub("%.$", "!")
     end
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras and level == "thick" and math.random() < 0.15 then
       s = E.Pick(openers) .. " " .. s

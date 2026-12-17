@@ -60,15 +60,23 @@ local lines = {
   ["."] = { "Cluck.", "Bawk.", "*pecks the ground*", "*ruffles feathers*", "Buk-buk-bukaw." },
 }
 
+-- Jumpy and grain-minded: questions get an anxious ask, suggestions a cluck of a plan.
+local sentenceStyles = {
+  question = { lead = { "bawk, tell me," }, chance = 0.2 },
+  suggestive = { lead = { "cluck, I say we", "bawk, let's" }, chance = 0.2 },
+}
+
 ns.RegisterVoice({
   key = "chicken", label = "Chicken (travel form)", kind = "form", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
   translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
     local isThick = level == "thick"
     local s = E.Apply(text, words)
     s = E.Apply(s, E.Nicknames("chicken"))
     s = E.MapWords(s, peck(isThick and 0.3 or 0.07))
     -- panicked clucks replace some commas
     if isThick and ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.2 and ", cluck, " or ", " end) end
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     s = s:gsub("[Cc]luck%-cluck, cluck,", "Cluck-cluck,")
     if ctx.extras then

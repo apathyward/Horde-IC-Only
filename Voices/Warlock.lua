@@ -40,13 +40,22 @@ local thick = E.Compile({
 
 local chuckles = { "Heh heh.", "A pleasant arrangement.", "The pact is pleased." }
 
+-- Sly and transactional: questions probe for leverage, exclamations are relished, suggestions a bargain.
+local sentenceStyles = {
+  question = { lead = { "Name your query:", "Speak your bargain:" }, chance = 0.25 },
+  exclamation = { tail = { "How delicious.", "The pact is pleased." }, chance = 0.2 },
+  suggestive = { lead = { "I propose we", "Let us, by the pact," }, chance = 0.25 },
+}
+
 ns.RegisterVoice({
   key = "warlock", label = "Warlock", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("warlock"))
     if level == "thick" then s = E.Apply(s, thick) end
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras and level == "thick" and math.random() < 0.12 then
       s = s .. " " .. E.Pick(chuckles)

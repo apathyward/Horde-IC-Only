@@ -360,6 +360,15 @@ do
 
   check("list has 5 entries", #ns.ListCustomWords() == 5)
 
+  -- custom words must beat both the global lexicon and the voice's own word-swap tables, even
+  -- when the custom replacement text happens to collide with another trigger word downstream
+  local collideOk, collideId = ns.AddCustomWord("friend", "pal", "race")
+  check("accepts collision entry", collideOk == true)
+  local collide = E.Speak("orc", "normal", "friend", 255, { ic = true })
+  check("custom word survives orc's own friend->brother swap", collide:lower():find("pal") ~= nil, collide)
+  check("voice swap did not re-fire on custom output", not collide:lower():find("brother"), collide)
+  ns.RemoveCustomWord(collideId)
+
   -- race-category word only fires while speaking as a race voice
   check("race word fires for orc", E.Speak("orc", "normal", "gizmo", 255, { ic = false }):lower():find("sprocket"))
   check("race word silent for warrior", not E.Speak("warrior", "normal", "gizmo", 255, { ic = false }):lower():find("sprocket"))

@@ -91,12 +91,13 @@ end
 local kindCategory = { race = "race", class = "class", form = "nickname" }
 
 -- Applied to in-character text: "other" always, plus whichever of race/class/nickname
--- matches the active voice's kind.
-function ns.ApplyCustomByKind(text, voiceKey)
-  text = E.Apply(text, compiledFor("other"))
+-- matches the active voice's kind. `saved` stashes each match (see E.Apply) so later passes
+-- (global lexicon, the voice's own word-swap tables) cannot re-match or override it.
+function ns.ApplyCustomByKind(text, voiceKey, saved)
+  text = E.Apply(text, compiledFor("other"), saved)
   local kind = ns.VoiceKind and ns.VoiceKind(voiceKey)
   local cat = kind and kindCategory[kind]
-  if cat then text = E.Apply(text, compiledFor(cat)) end
+  if cat then text = E.Apply(text, compiledFor(cat), saved) end
   return text
 end
 

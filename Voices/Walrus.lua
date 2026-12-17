@@ -53,14 +53,22 @@ local lines = {
   ["."] = { "Orrk.", "*blubbers contentedly*", "*splash*", "Hoooorf.", "*rolls onto ice*" },
 }
 
+-- Slow and unhurried: questions asked without rush, suggestions floated as a lazy plan.
+local sentenceStyles = {
+  question = { lead = { "orrk, tell me," }, chance = 0.2 },
+  suggestive = { lead = { "orrk, I say we", "perhaps the pod should" }, chance = 0.2 },
+}
+
 ns.RegisterVoice({
   key = "walrus", label = "Walrus (aquatic form)", kind = "form", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
   translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
     local s = E.Apply(text, words)
     s = E.Apply(s, E.Nicknames("walrus"))
     if level == "thick" then s = E.MapWords(s, drawl) end
     -- walruses are in no hurry: a comma becomes a slow pause
     if ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.25 and "... " or ", " end) end
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras and math.random() < (level == "thick" and 0.35 or 0.15) then
       local mark = s:match("([%.!%?])[\"']?$") or "."

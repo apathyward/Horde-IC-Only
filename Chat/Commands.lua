@@ -115,6 +115,7 @@ f:SetScript("OnEvent", function(_, event)
       SLASH_HORDEICONLY2 = "/hordeic"
       SlashCmdList["HORDEICONLY"] = handle
       if ns.BuildMinimap then ns.BuildMinimap() end
+      ns.Say("Type /hic help for commands.")
     end
     ns.HookChatBoxes()
   end)

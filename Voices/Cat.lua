@@ -70,14 +70,22 @@ local lines = {
   ["."] = { "*purr*", "Mrrp.", "*flicks tail*", "Mew.", "*slow blink*" },
 }
 
+-- Haughty and curious: a question gets a sly ask, a suggestion a lofty proposal.
+local sentenceStyles = {
+  question = { lead = { "mrrow, tell me," }, chance = 0.2 },
+  suggestive = { lead = { "mrrp, I say we", "perhaps we should" }, chance = 0.2 },
+}
+
 ns.RegisterVoice({
   key = "cat", label = "Cat form", kind = "form", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
   translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
     local s = E.Apply(text, normal)
     s = E.Apply(s, E.Nicknames("cat"))
     local isThick = level == "thick"
     if isThick then s = E.Apply(s, thick) end
     s = E.MapWords(s, function(w) return (isThick and drag(w)) or roll(w, isThick and 0.4 or 0.05) end)
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras then
       if isThick and math.random() < 0.2 then s = E.Pick({ "Mrrow.", "Mrrp.", "Prrr." }) .. " " .. s end

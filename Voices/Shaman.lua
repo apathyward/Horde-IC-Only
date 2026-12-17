@@ -41,13 +41,22 @@ local thick = E.Compile({
 
 local preface = { "As the Earthen Ring teaches,", "By earth and fire,", "The ancestors whisper:" }
 
+-- Elemental and ancestral: questions put to the elements, exclamations elemental, suggestions guided.
+local sentenceStyles = {
+  question = { lead = { "The elements ask:", "Tell me," }, chance = 0.25 },
+  exclamation = { tail = { "By earth and fire!", "The elements stir!" }, chance = 0.2 },
+  suggestive = { lead = { "I say we", "Let the elements guide us: we should" }, chance = 0.25 },
+}
+
 ns.RegisterVoice({
   key = "shaman", label = "Shaman", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("shaman"))
     if level == "thick" then s = E.Apply(s, thick) end
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras and level == "thick" and math.random() < 0.15 then
       s = E.Pick(preface) .. " " .. s:sub(1, 1):lower() .. s:sub(2)

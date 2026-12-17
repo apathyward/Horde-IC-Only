@@ -40,13 +40,22 @@ local thick = E.Compile({
 
 local preface = { "By the Light,", "The Light wills it:", "In the Light's name,", "As the Sunwalkers teach," }
 
+-- Devout and formal: questions are asked gently, exclamations are blessed, suggestions are counsel.
+local sentenceStyles = {
+  question = { lead = { "Speak, and be heard:", "Tell me," }, chance = 0.25 },
+  exclamation = { tail = { "The Light be praised!", "By the Light's grace!" }, chance = 0.2 },
+  suggestive = { lead = { "I counsel that we", "Let us, in the Light," }, chance = 0.25 },
+}
+
 ns.RegisterVoice({
   key = "paladin", label = "Paladin", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("paladin"))
     if level == "thick" then s = E.Apply(s, thick) end
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras and level == "thick" and math.random() < 0.15 then
       s = E.Pick(preface) .. " " .. s:sub(1, 1):lower() .. s:sub(2)

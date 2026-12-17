@@ -44,9 +44,17 @@ local closers = {
 }
 local openers = { "The wind whispers.", "The spirits stir.", "The ancestors listen." }
 
+-- Spirit-touched: questions put to the wind, exclamations a howl, suggestions guided by the pack.
+local sentenceStyles = {
+  question = { lead = { "The spirits ask:", "Tell me, packmate," }, chance = 0.2 },
+  exclamation = { tail = { "The spirits howl!" }, chance = 0.15 },
+  suggestive = { lead = { "I say we", "Let the pack: we should" }, chance = 0.2 },
+}
+
 ns.RegisterVoice({
   key = "ghostwolf", label = "Ghost Wolf form", kind = "form", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
     local s = E.Apply(text, words)
     s = E.Apply(s, E.Nicknames("ghostwolf"))
     local isThick = level == "thick"
@@ -54,6 +62,7 @@ ns.RegisterVoice({
     if isThick and ctx.extras then
       s = s:gsub(",%s", function() return math.random() < 0.3 and "... " or ", " end)
     end
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras and isThick and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end
     if ctx.extras and math.random() < (isThick and 0.3 or 0.15) then

@@ -38,13 +38,23 @@ local thick = E.Compile({
   { "please", "if you would be so precise as to" }, { "going to", "intend to" }, { "want to", "desire to" },
 })
 
+-- Precise and clinical: questions demand clarification, exclamations read as findings,
+-- suggestions as logical proposals.
+local sentenceStyles = {
+  question = { lead = { "State the problem:", "Clarify:" }, chance = 0.25 },
+  exclamation = { tail = { "Fascinating.", "A noteworthy result." }, chance = 0.2 },
+  suggestive = { lead = { "I propose we", "Logically, we should" }, chance = 0.25 },
+}
+
 ns.RegisterVoice({
   key = "mage", label = "Mage", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("mage"))
     if level == "thick" then s = E.Apply(s, thick) end
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     return s
   end,

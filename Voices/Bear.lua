@@ -117,9 +117,16 @@ end
 local closers = { "Rawr.", "*growl*", "*huffs*", "*grunts*" }
 local openers = { "*grunts*", "Rawr.", "*huffs*" }
 
+-- Bear keeps third-person self-reference, so only tails (no name-dependent lead-ins) are added.
+local sentenceStyles = {
+  question = { tail = { "*tilts head*" }, chance = 0.2 },
+  exclamation = { tail = { "Rawr!" }, chance = 0.2 },
+}
+
 ns.RegisterVoice({
   key = "bear", label = "Bear form", kind = "form", raceTokens = {}, levels = { "normal" }, allLower = true,
   translate = function(text, _, ctx)
+    local kind = E.SentenceType(text)
     local name = myName()
     keep[name:lower()] = true
     local s = E.Apply(text, E.Uncontract)
@@ -127,6 +134,7 @@ ns.RegisterVoice({
     s = E.Apply(s, E.Nicknames("bear"))
     s = dropTo(s)
     s = E.MapWords(s, simple)
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras then
       if math.random() < 0.08 then s = E.Pick(openers) .. " " .. s end
