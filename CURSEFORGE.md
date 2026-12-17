@@ -41,11 +41,12 @@ An Orc might say: `Dabu, you go to the war band tonight?`
 - Every classic race has its own voice: Orc, Troll, Tauren, Skyborne (Blood) Elf, Undead (three accents)
 - Every classic class has its own voice too (Warrior, Paladin, Hunter, Rogue, Priest, Shaman, Mage, Warlock, Druid) — pick one per channel if you want
 - Druid shapeshift forms (Bear, Cat, aquatic form, travel form) and Shaman Ghost Wolf form automatically take over while you're shifted
+- Seven optional personality voices (Flirty, Aggressive, Cutesy, Hype Teammate, Gloomy, Chaotic, Paranoid) — swap in for a channel, or layer just the tone on top of your race/class/form voice
 - Modern slang becomes Azeroth-flavored speech ("logging off" → "retiring to the inn")
-- Add your own custom word/phrase replacements that always override the built-in voice
-- Settings window and minimap button; `(` or `//` sends a line untouched
+- Add your own custom word/phrase replacements, sorted by where they apply (race, class, form, personality, OOC, or always) — these always override the built-in voice
+- Settings window and round minimap button; `(` or `//` sends a line untouched
 - Fully local — no network access, nothing sent anywhere automatically
-- Optional, off-by-default word-count feedback you can export to help improve the dictionaries
+- Optional, off-by-default word-count feedback you can export (with a copyable submission link) to help improve the dictionaries
 
 **Commands**
 
