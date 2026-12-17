@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    name: Build and attach HordeICOnly.zip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stage addon files under a HordeICOnly/ folder
+        run: |
+          set -e
+          mkdir -p dist/HordeICOnly
+          # Only runtime addon files - skip dev-only tests/tools/CI config so the
+          # zip's top-level folder, once extracted, drops straight into AddOns/
+          # already named to match HordeICOnly.toc (no manual rename needed).
+          cp -r Chat Data Interface Lexicon Loom Voices HordeICOnly.toc README.md LICENSE dist/HordeICOnly/
+
+      - name: Zip with a stable, version-independent name
+        run: |
+          cd dist
+          zip -r HordeICOnly.zip HordeICOnly
+
+      - name: Attach to the GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/HordeICOnly.zip
