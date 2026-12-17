@@ -5,10 +5,13 @@ local E = ns.Loom
 
 local words = E.Compile({
   { "hello", { "bawk", "cluck-cluck" } }, { "hi", "bawk" }, { "hey", "bawk" }, { "greetings", "bawk-bawk" },
-  { "how are you", { "bawk? and you", "how's the scratching" } },
-  { "how are you today", "how's the scratching today" }, { "how are you doing", "how's the scratching" },
-  { "how's it going", "how's the scratching" }, { "what's up", { "what's the fuss", "bawk?" } },
-  { "nice to meet you", "cluck, new to the flock" }, { "pleased to meet you", "cluck, new to the flock" },
+  { "how are you", { "bawk? and you", "how's the scratching", "cluck, well enough", "fine grain today", "bawk-bawk, all good" } },
+  { "how are you today", { "how's the scratching today", "bawk? and you", "cluck, fine grain today", "bawk-bawk, all good today", "fine day for scratching" } },
+  { "how are you doing", { "how's the scratching", "cluck, well enough", "fine grain today", "bawk-bawk, all good", "bawk? and you" } },
+  { "how's it going", { "how's the scratching", "cluck, well enough", "fine grain today", "bawk-bawk, all good", "bawk? and you" } },
+  { "what's up", { "what's the fuss", "bawk?", "what's the ruckus", "cluck, what is it", "bawk-bawk?" } },
+  { "nice to meet you", { "cluck, new to the flock", "bawk, welcome", "a new beak in the coop", "cluck-cluck, welcome", "bawk! fresh feathers" } },
+  { "pleased to meet you", { "cluck, new to the flock", "bawk, welcome", "a new beak in the coop", "cluck-cluck, welcome", "bawk! fresh feathers" } },
   { "goodbye", "off to roost" }, { "farewell", "off to roost" }, { "bye", "off to roost" },
   { "yes", "cluck" }, { "aye", "cluck" }, { "ok", "cluck" }, { "okay", "cluck" }, { "very well", "cluck" },
   { "no", "bawk-bawk" }, { "no problem", "no flap" }, { "thank you", "cluck-cluck, thank you" }, { "thanks", "cluck-cluck, thanks" },
