@@ -10,12 +10,12 @@ SlashCmdList = {}
 
 -- Load in the order the .toc lists them (non-UI files only).
 local files = {}
-for line in io.lines("HordeICOnly.toc") do
+for line in io.lines("HighkeyRoleplay.toc") do
   if line:match("%.lua%s*$") and not line:find("Interface\\", 1, true) then
     files[#files + 1] = (line:gsub("\\", "/"):gsub("%s+$", ""))
   end
 end
-for _, f in ipairs(files) do assert(loadfile(f))("HordeICOnly", ns) end
+for _, f in ipairs(files) do assert(loadfile(f))("HighkeyRoleplay", ns) end
 
 local fails = 0
 local function check(name, cond, info)
@@ -318,7 +318,7 @@ end
 
 -- SavedVariables must survive an addon version upgrade: existing values are kept, new defaults are added
 do
-  HordeICOnlyCharDB = { enabled = false, level = "thick", channels = { SAY = false } }
+  HighkeyRoleplayCharDB = { enabled = false, level = "thick", channels = { SAY = false } }
   ns.db = nil -- force GetDB() to re-run fill() against this "stale" saved table
   local d = ns.GetDB()
   check("upgrade keeps existing enabled", d.enabled == false)
@@ -327,7 +327,7 @@ do
   check("upgrade backfills new channel default", d.channels.GUILD == false and d.channels.WHISPER == true)
   check("upgrade backfills channelVoice table", type(d.channelVoice) == "table")
 
-  HordeICOnlyDB = { minimap = { hide = true }, custom = { list = { { from = "x", to = "y" } } } }
+  HighkeyRoleplayDB = { minimap = { hide = true }, custom = { list = { { from = "x", to = "y" } } } }
   ns.accountDb = nil
   local a = ns.GetAccountDB()
   check("account upgrade keeps minimap hide", a.minimap.hide == true)
@@ -337,16 +337,16 @@ do
   check("account upgrade backfills feedback table", a.feedback ~= nil and a.feedback.enabled == false)
 end
 
--- Per-character vs account-wide split: voice/channel picks live only in HordeICOnlyCharDB, while
--- minimap, feedback and custom words live only in HordeICOnlyDB. Pre-1.14 per-character keys left
+-- Per-character vs account-wide split: voice/channel picks live only in HighkeyRoleplayCharDB, while
+-- minimap, feedback and custom words live only in HighkeyRoleplayDB. Pre-1.14 per-character keys left
 -- in the account table are pruned, and never seed the character table (each character starts fresh).
 do
-  HordeICOnlyDB = { enabled = false, race = "troll", level = "thick", channels = { SAY = false },
+  HighkeyRoleplayDB = { enabled = false, race = "troll", level = "thick", channels = { SAY = false },
     channelVoice = { SAY = "bear" }, minimap = { angle = 90 } }
-  HordeICOnlyCharDB = nil
+  HighkeyRoleplayCharDB = nil
   ns.db, ns.accountDb = nil, nil
   local d, a = ns.GetDB(), ns.GetAccountDB()
-  check("char db is its own table", d ~= a and d == HordeICOnlyCharDB and a == HordeICOnlyDB)
+  check("char db is its own table", d ~= a and d == HighkeyRoleplayCharDB and a == HighkeyRoleplayDB)
   check("char db starts from defaults, not old account values", d.enabled == true and d.race == "auto" and d.level == "normal" and d.channels.SAY == true)
   check("char db has no account-wide keys", d.minimap == nil and d.feedback == nil and d.custom == nil)
   check("account db keeps account-wide values", a.minimap.angle == 90)
@@ -354,7 +354,24 @@ do
     a.enabled == nil and a.race == nil and a.level == nil and a.channels == nil and a.channelVoice == nil)
   check("account db has all account-wide tables", a.minimap and a.feedback and a.custom)
   ns.db, ns.accountDb = nil, nil
-  HordeICOnlyDB, HordeICOnlyCharDB = nil, nil
+  HighkeyRoleplayDB, HighkeyRoleplayCharDB = nil, nil
+end
+-- Horde IC Only saved tables (pre-1.15) are adopted under the Highkey Roleplay names
+do
+  HordeICOnlyCharDB = { level = "thick", race = "troll" }
+  HordeICOnlyDB = { minimap = { angle = 12 } }
+  HighkeyRoleplayDB, HighkeyRoleplayCharDB = nil, nil
+  ns.db, ns.accountDb = nil, nil
+  local d, a = ns.GetDB(), ns.GetAccountDB()
+  check("migrates old char db", d.level == "thick" and d.race == "troll" and d == HighkeyRoleplayCharDB)
+  check("migrates old account db", a.minimap.angle == 12 and a == HighkeyRoleplayDB)
+  check("old tables cleared", HordeICOnlyDB == nil and HordeICOnlyCharDB == nil)
+  HighkeyRoleplayCharDB = { level = "normal" }
+  HordeICOnlyCharDB = { level = "thick" }
+  ns.db = nil
+  check("new db wins over old", ns.GetDB().level == "normal")
+  ns.db, ns.accountDb = nil, nil
+  HighkeyRoleplayDB, HighkeyRoleplayCharDB, HordeICOnlyDB, HordeICOnlyCharDB = nil, nil, nil, nil
 end
 local to = E.Speak("orc", "thick", "I don't know anything", 255, { ic = false }); check("orc runs", to ~= nil)
 local bd = E.Speak("bear", "normal", "i need to eat", 255, { ic = false }); check("bear drops to", bd:find("need eat"), bd)
@@ -535,7 +552,97 @@ do
   for _ = 1, 10 do
     local t = says("troll", "thanks", false); check("troll thanks keeps tanks: " .. t, t:lower():find("tank", 1, true) ~= nil)
   end
+  -- Alliance races have their own idiom too
+  for _ = 1, 10 do
+    local t = says("dwarf", "yes"); check("dwarf yes is aye: " .. t, t:lower():find("aye", 1, true) ~= nil)
+    t = says("dwarf", "brb"); check("dwarf brb: " .. t, t:lower():find("wee") or t:lower():find("horses") or t:lower():find("ale"))
+    t = says("human", "omg"); check("human omg is Light: " .. t, t:find("Light") or t:find("Heavens") or t:find("Remarkable"))
+    t = says("nightelf", "bye"); check("nightelf bye: " .. t, t:find("Elune") or t:find("Ande'thoras") or t:find("moonrise") or t:find("Farewell"))
+    t = says("gnome", "heal me"); check("gnome heal: " .. t, t:lower():find("integrity") or t:lower():find("repairs") or t:lower():find("ow,"))
+    t = says("dwarf", "I can't do that", false); check("dwarf cannae: " .. t, t:find("cannae"))
+    t = says("nightelf", "I can't do that", false); check("nightelf uncontracts: " .. t, t:find("cannot"))
+  end
+  check("human nickname orc", says("human", "the orc is here", false):lower():find("greenskin"))
+  check("nightelf keeps own race word", not says("nightelf", "the night elf spoke", false):lower():find("moon%-cousin"))
+  -- short questions get an answer in the voice too
+  for _ = 1, 10 do
+    local t = says("dwarf", "why?"); check("dwarf why: " .. t, t:lower():find("lad") or t:lower():find("reason") or t:lower():find("why"))
+    t = says("gnome", "how long?"); check("gnome how long: " .. t, t:lower():find("long") or t:lower():find("estimated"))
+  end
+  -- a layered personality supplies the everyday remark, then the base voice accents it
+  local seen = {}
+  for _ = 1, 30 do
+    local t = E.Speak("troll", "normal", "ok", 255, { ic = true, personality = "gloomy" })
+    seen[t] = true
+  end
+  local plain = {}
+  for _ = 1, 30 do plain[E.Speak("troll", "normal", "ok", 255, { ic = true })] = true end
+  local differs = false
+  for t in pairs(seen) do if not plain[t] then differs = true end end
+  check("gloomy overlay colours troll ok", differs)
+  local sentence = E.Speak("troll", "normal", "I think it is ok to wait here", 255, { ic = false, personality = "gloomy" })
+  check("gloomy overlay leaves mid-sentence ok alone: " .. sentence, sentence:lower():find("irie") or sentence:lower():find("ok") or sentence:lower():find("fine"))
 end
+
+-- Warm softens, Cold strips: both as a full voice and layered on a race voice
+do
+  local function say(voice, level, text, personality)
+    return E.Speak(voice, level, text, 255, { ic = false, personality = personality })
+  end
+  local out = say("cold", "normal", "that was really amazing! I love it so much!")
+  check("cold drops exclamation", not out:find("!"), out)
+  check("cold strips filler and warmth", not out:lower():find("really") and not out:lower():find("amazing") and not out:lower():find("love"), out)
+  local long = say("cold", "thick", "we should head over to the dungeon entrance before the others arrive there and start without us")
+  local n = 0
+  for _ in long:gmatch("%S+") do n = n + 1 end
+  check("cold thick truncates with ellipsis", n <= 11 and long:find("%.%.%.$"), long)
+  check("cold overlay strips exclamation", not say("orc", "normal", "for the horde!", "cold"):find("!"))
+  local w = say("warm", "normal", "shut up and give me the loot, idiot.")
+  check("warm softens orders and insults", w:lower():find("hush") and w:lower():find("could i have") and w:lower():find("silly goose"), w)
+  local wt = say("warm", "thick", "I need a heal, friend.")
+  check("warm thick dear heart", wt:lower():find("dear heart") and wt:lower():find("grateful"), wt)
+  for _, k in ipairs({ "warm", "cold" }) do
+    check(k .. " registered as personality", ns.voices[k].kind == "personality" and ns.voices[k].everyday ~= nil)
+  end
+end
+
+-- race voices of the other faction stay out of the menus; Skyborne shows for both
+do
+  local function listed(faction)
+    UnitFactionGroup = function() return faction end
+    local set = {}
+    for _, k in ipairs(ns.ListedVoices()) do set[k] = true end
+    return set
+  end
+  local h = listed("Horde")
+  check("horde sees orc", h.orc and h.troll and h.tauren and h.undead)
+  check("horde hides alliance", not h.human and not h.dwarf and not h.gnome and not h.nightelf)
+  check("horde sees skyborne and classes", h.skyborne and h.warrior and h.bear and h.gloomy)
+  local a = listed("Alliance")
+  check("alliance sees own races", a.human and a.dwarf and a.gnome and a.nightelf)
+  check("alliance hides horde", not a.orc and not a.troll and not a.tauren and not a.undead)
+  check("alliance sees skyborne", a.skyborne and a.chicken)
+  check("hidden voice still usable", ns.VoiceListed("orc") == false and ns.voices.orc ~= nil)
+  UnitFactionGroup = nil
+  check("no faction api lists all", #ns.ListedVoices() == #ns.voiceOrder)
+end
+
+-- doubled helper verbs collapse to one, preferring the dialect "be"
+check("tidy is be", E.Tidy("ya be is strong") == "Ya be strong")
+check("tidy be is", E.Tidy("dat is be good") == "Dat be good")
+check("tidy do does", E.Tidy("me do does it") == "Me do it")
+check("tidy has have", E.Tidy("he has have gone") == "He has gone")
+check("tidy keeps had had", E.Tidy("he had had enough") == "He had had enough")
+check("tidy keeps is being", E.Tidy("it is being done") == "It is being done")
+check("tidy keeps do have", E.Tidy("I do have it") == "I do have it")
+
+-- replies that carry their own mark never double up with the typed one
+check("tidy ??", E.Tidy("why, lad??") == "Why, lad?")
+check("tidy ?.", E.Tidy("why, lad?.") == "Why, lad?")
+check("tidy !.", E.Tidy("for the horde!.") == "For the horde!")
+check("tidy .?", E.Tidy("bear wait how long.?") == "Bear wait how long?")
+check("tidy keeps ellipsis", E.Tidy("well... maybe") == "Well... maybe")
+check("tidy keeps ?!", E.Tidy("what?!") == "What?!")
 
 -- E.Compile/E.Apply `whole` flag
 do

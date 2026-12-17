@@ -1,5 +1,5 @@
 -- Opt-in feedback. Off by default. Stores only word counts and lines you flag, all local.
--- Nothing is sent anywhere: /hic export shows text you can copy and paste into a GitHub issue.
+-- Nothing is sent anywhere: /hkrp export shows text you can copy and paste into a GitHub issue.
 local _, ns = ...
 
 local MAX_WORDS, MAX_FLAGS = 400, 40
@@ -30,7 +30,7 @@ function ns.CollectWords(text)
   end
 end
 
--- Remember the last translation so /hic flag can report it.
+-- Remember the last translation so /hkrp flag can report it.
 function ns.RememberLine(src, out, voice)
   ns.lastLine = { src = src, out = out, voice = voice }
 end
@@ -71,12 +71,12 @@ end
 
 -- WoW can't open a browser or make a line of text clickable, so "submit it" means: copy this
 -- URL (a direct link to the pre-filled issue form) into your browser's address bar yourself.
-local EXPORT_URL = "https://github.com/apathyward/Horde-IC-Only/issues/new?template=slang-submission.yml"
+local EXPORT_URL = "https://github.com/apathyward/Highkey-Roleplay/issues/new?template=slang-submission.yml"
 
 local box
 function ns.ShowExport()
   if not box then
-    box = CreateFrame("Frame", "HordeICOnlyExport", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+    box = CreateFrame("Frame", "HighkeyRoleplayExport", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
     box:SetSize(420, 350)
     box:SetPoint("CENTER")
     box:SetFrameStrata("DIALOG")
@@ -85,7 +85,7 @@ function ns.ShowExport()
       edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
       tile = true, tileSize = 32, edgeSize = 32, insets = { left = 11, right = 12, top = 12, bottom = 11 },
     })
-    tinsert(UISpecialFrames, "HordeICOnlyExport")
+    tinsert(UISpecialFrames, "HighkeyRoleplayExport")
     local t = box:CreateFontString(nil, "ARTWORK", "GameFontNormal")
     t:SetPoint("TOP", 0, -16)
     t:SetText("Select all (Ctrl+A), copy (Ctrl+C), paste into the box below")
@@ -111,7 +111,7 @@ function ns.ShowExport()
       if self:GetText() ~= EXPORT_URL then self:SetText(EXPORT_URL); self:HighlightText() end
     end)
 
-    local sf = CreateFrame("ScrollFrame", "HordeICOnlyExportScroll", box, "UIPanelScrollFrameTemplate")
+    local sf = CreateFrame("ScrollFrame", "HighkeyRoleplayExportScroll", box, "UIPanelScrollFrameTemplate")
     sf:SetPoint("TOPLEFT", 20, -84)
     sf:SetPoint("BOTTOMRIGHT", -36, 20)
     local eb = CreateFrame("EditBox", nil, sf)

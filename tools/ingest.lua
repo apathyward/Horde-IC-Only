@@ -1,4 +1,4 @@
--- Merge /hic export blocks into a review report.
+-- Merge /hkrp export blocks into a review report.
 -- Usage: lua5.1 tools/ingest.lua [--min N] export1.txt export2.txt ...
 -- Each file counts as one submitter. Words already in a lexicon or in tools/common_words.txt are dropped.
 -- Writes community/report.md (candidate slang plus flagged lines). A person then turns the useful ones into lexicon rules.

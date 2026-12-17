@@ -6,6 +6,7 @@ local E = ns.Loom
 -- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
 -- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
 local everyday = {
+  _tails = { ", mon", ", ya hear" },
   yes = { "Ya mon", "Yeah mon", "Dat be so, mon" },
   no = { "Nah mon", "No mon", "Not dis time" },
   ok = { "Alright mon", "Irie", "Ya, dat be fine" },
@@ -50,6 +51,11 @@ local everyday = {
   goodluck = { "Good luck mon", "Da loa be wit' ya" },
   gtg = { "Gotta go mon", "Me gotta run, mon" },
   fight = { "Let's fight, mon", "Taz'dingo" },
+  why = { "Why, mon?", "Why dat, mon?", "What for, mon?" },
+  what = { "Wha', mon?", "Wha' happen?", "Wha' now?" },
+  howlong = { "How long, mon?", "How much longer we waitin', mon?" },
+  who = { "Who dat?", "Who ya be, mon?" },
+  anyone = { "Anybody dere?", "Anyone out dere, mon?" },
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
@@ -58,6 +64,7 @@ local greetBye = { "Later, mon", "Stay irie, mon", "Walk wit' da loa, mon", "Cat
 local greetMorning, greetEvening, greetNight = { "Good mornin', mon", "Sun be up, mon" }, { "Good evenin', mon", "Evenin', mon" }, { "Night, mon", "Sleep easy, mon, da loa be watchin'" }
 local greetWhatNews = { "wha' happenin'", "wha's de word", "wha's good, mon", "wha' ya need", "wha's goin' on" }
 local normal = E.Compile(E.Everyday(everyday, {
+  { "you all", { "all ya", "all o' ya", "ya all" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
@@ -162,7 +169,7 @@ local function thWords(w)
 end
 
 ns.RegisterVoice({
-  key = "troll", label = "Troll", kind = "race", raceTokens = { "Troll" }, levels = { "normal", "thick" },
+  key = "troll", label = "Troll", kind = "race", raceTokens = { "Troll" }, faction = "Horde", levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = text

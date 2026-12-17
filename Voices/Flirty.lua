@@ -10,6 +10,7 @@ local E = ns.Loom
 -- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
 -- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
 local everyday = {
+  _tails = { ", darling", ", gorgeous" },
   yes = { "Yes, darling", "Mm, yes", "Anything for you" },
   no = { "No, sweetie", "Not tonight, darling", "Oh, no no" },
   ok = { "Fine, gorgeous", "Alright, cutie", "If you insist, darling" },
@@ -54,6 +55,11 @@ local everyday = {
   goodluck = { "Good luck, handsome", "Luck be with you, darling" },
   gtg = { "I have to go, darling", "Must dash, sweetie" },
   fight = { "Let's fight, gorgeous", "Show me, darling" },
+  why = { "Why, darling?", "Oh, why?", "Tell me why, sweetheart" },
+  what = { "What is it, love?", "What now, darling?", "Yes, sweetheart?" },
+  howlong = { "How long, darling?", "How much longer do I have to wait for you?" },
+  who = { "Who's that, handsome?", "And who might you be, gorgeous?" },
+  anyone = { "Anyone there, darling?", "Is anybody lonely out there?" },
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
@@ -62,6 +68,7 @@ local greetBye = { "until next time, darling", "until we meet again, gorgeous", 
 local greetMorning, greetEvening, greetNight = { "good morning, sunshine", "morning, gorgeous" }, { "good evening, darling" }, { "good night, sweet thing", "sweet dreams, cutie" }
 local greetWhatNews = { "just thinking about you", "nothing much, just admiring the view", "oh, just being irresistible", "what's on your mind, handsome", "just here looking fabulous" }
 local normal = E.Compile(E.Everyday(everyday, {
+  { "you all", { "all of you darlings", "my darlings", "you lovely lot" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
@@ -126,6 +133,7 @@ end
 
 ns.RegisterVoice({
   key = "flirty", label = "Flirty", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  everyday = E.Compile(E.Everyday(everyday)),
   disclaimer = "Flirty rewrites your message with heavy pet names and euphemism as your main voice - check the preview before sending anything serious. Layered on top of a race/class voice, it only adds pet names, leads/tails and the occasional wink.",
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)

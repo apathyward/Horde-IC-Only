@@ -6,6 +6,7 @@ local E = ns.Loom
 -- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
 -- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
 local everyday = {
+  _tails = { ", friend", ", walk with the Earth Mother" },
   yes = { "Yes", "It is so", "The Earth Mother agrees" },
   no = { "No", "It is not so" },
   ok = { "Very well", "It shall be so", "That is good" },
@@ -50,6 +51,11 @@ local everyday = {
   goodluck = { "May the Earth Mother watch you", "Walk with the ancestors" },
   gtg = { "I must walk on", "The plains call me" },
   fight = { "To battle", "Let us fight, friends" },
+  why = { "Why, friend?", "For what reason?", "Tell me why" },
+  what = { "What is it?", "What has happened?", "Speak, friend" },
+  howlong = { "How long?", "How many sunrises?" },
+  who = { "Who walks there?", "Who is that, friend?" },
+  anyone = { "Is anyone there?", "Does the herd hear me?" },
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
@@ -58,6 +64,7 @@ local greetBye = { "Walk with the Earth Mother", "May your path be gentle", "We 
 local greetMorning, greetEvening, greetNight = { "May the sun greet you", "An'she rises; good morning" }, { "The sun walks low; good evening" }, { "May the moon watch over you", "Rest beneath Mu'sha" }
 local greetWhatNews = { "what troubles you", "what weighs on you", "what brings you to me", "what do you seek", "what is on your mind" }
 local normal = E.Compile(E.Everyday(everyday, {
+  { "you all", { "all of you", "my friends", "the herd" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
@@ -166,7 +173,7 @@ local function pause(s)
 end
 
 ns.RegisterVoice({
-  key = "tauren", label = "Tauren", kind = "race", raceTokens = { "Tauren" }, levels = { "normal", "thick" },
+  key = "tauren", label = "Tauren", kind = "race", raceTokens = { "Tauren" }, faction = "Horde", levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)

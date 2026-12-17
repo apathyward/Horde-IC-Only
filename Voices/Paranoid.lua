@@ -7,6 +7,7 @@ local E = ns.Loom
 -- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
 -- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
 local everyday = {
+  _tails = { ", keep your voice down", ", they're listening" },
   yes = { "Yes... but why do you ask", "Yes, I think, who wants to know" },
   no = { "No", "No, and don't ask again", "Absolutely not, it's a trap" },
   ok = { "Fine, but I'm watching", "Alright, cautiously", "Very well, I suppose" },
@@ -51,6 +52,11 @@ local everyday = {
   goodluck = { "Good luck, watch your back", "Luck, you'll need it" },
   gtg = { "I have to go, they're watching", "Leaving, don't follow me" },
   fight = { "Fight, they're after us", "Let's fight, carefully" },
+  why = { "Why? Why do you want to know?", "Why? Who's asking?", "Why? That's suspicious" },
+  what = { "What? What did you hear?", "What now? They're watching", "What? Keep your voice down" },
+  howlong = { "How long? Too long, they'll find us", "How long? We can't stay here" },
+  who = { "Who's that? Don't trust them", "Who? Who sent them?" },
+  anyone = { "Anyone there? I know you're there", "Anyone? Show yourself" },
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
@@ -59,6 +65,7 @@ local greetBye = { "watch your back, bye", "stay vigilant, farewell", "bye, trus
 local greetMorning, greetEvening, greetNight = { "morning. did you check the locks" }, { "evening. they come out at dusk" }, { "good night. sleep with one eye open", "night. check under the bed" }
 local greetWhatNews = { "who wants to know", "the walls have ears, so, quiet", "something's off, I can feel it", "can't say, might be listening", "not much, allegedly" }
 local normal = E.Compile(E.Everyday(everyday, {
+  { "you all", { "all of you", "every one of you", "you people" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
@@ -120,6 +127,7 @@ end
 
 ns.RegisterVoice({
   key = "paranoid", label = "Paranoid", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  everyday = E.Compile(E.Everyday(everyday)),
   disclaimer = "Paranoid rewrites your message with suspicious, conspiracy-brained phrasing as your main voice - check the preview before sending anything important. Layered on top of a race/class voice, it only adds wary leads/tails and the odd glance over its shoulder.",
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)

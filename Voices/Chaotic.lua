@@ -7,6 +7,7 @@ local E = ns.Loom
 -- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
 -- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
 local everyday = {
+  _tails = { ", hehe", ", HAHAHA" },
   yes = { "Yes! Or no! Yes", "YES, probably", "Yep, maybe, yes" },
   no = { "No! Wait, no", "Nope, nuh uh, nope", "No, no, a thousand times, maybe" },
   ok = { "Okay, okay, okay", "Fine, sure, whatever", "Alrighty then" },
@@ -51,6 +52,11 @@ local everyday = {
   goodluck = { "Good luck, you'll need it, hehe", "Luck! Chaos! Both" },
   gtg = { "Gotta go, bye, bye, bye", "Poof, I'm gone" },
   fight = { "FIGHT, yay", "Let's fight, randomly" },
+  why = { "Why? Why not?", "WHY? Hahaha", "Why? Because, hehe" },
+  what = { "What? WHAT? Hehe", "What happened? Tell me everything", "What? Something exploded?" },
+  howlong = { "How long? Who cares, hehe", "How long? Forever and a day" },
+  who = { "Who's that? Ooh, new friend", "Who? WHO? Hehe" },
+  anyone = { "Anyone there? Hehe, hello", "Anybody? Hellooo? Hehe" },
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
@@ -59,6 +65,7 @@ local greetBye = { "ta-ta", "toodle-oo", "byyyee", "poof, gone" }
 local greetMorning, greetEvening, greetNight = { "GOOD morning, is it though", "mooorning, chaos awaits" }, { "good eeevening, the fun hour" }, { "nighty night, don't let the bedbugs win", "good night, sleep is optional" }
 local greetWhatNews = { "oh, just stirring the pot", "plotting something delightful", "nothing, yet", "the usual mayhem", "a little chaos, nothing major" }
 local normal = E.Compile(E.Everyday(everyday, {
+  { "you all", { "all of you", "you beautiful disasters", "the whole circus" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
@@ -126,6 +133,7 @@ end
 
 ns.RegisterVoice({
   key = "chaotic", label = "Chaotic", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  everyday = E.Compile(E.Everyday(everyday)),
   disclaimer = "Chaotic rewrites your message with manic glee and bursts of laughter as your main voice - check the preview, since it can come across as unhinged or threatening out of context, and group chat is not the place to find out the hard way. Layered on top of a race/class voice, it only adds the occasional laugh, lead/tail and giddy opener.",
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)

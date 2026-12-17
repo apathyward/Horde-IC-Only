@@ -7,6 +7,7 @@ local E = ns.Loom
 -- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
 -- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
 local everyday = {
+  _tails = { ", LET'S GO", ", team" },
   yes = { "YES", "Yes, let's go", "Absolutely" },
   no = { "No", "Nope, no way", "Nah" },
   ok = { "Okay, let's go", "Alright, alright", "Fine, let's do it" },
@@ -51,6 +52,11 @@ local everyday = {
   goodluck = { "Good luck", "You got this" },
   gtg = { "Gotta go", "I'm out, peace" },
   fight = { "LET'S FIGHT", "Fight, fight" },
+  why = { "WHY?", "Why though? Let's hear it", "Why? Tell me, tell me" },
+  what = { "WHAT?", "What happened? Let's go", "What's up, what's up?" },
+  howlong = { "How long? Let's GO", "How long? I'm ready now" },
+  who = { "Who's that? Welcome", "Who is THAT?" },
+  anyone = { "Anyone there? Let's go", "Anyone? I'm here" },
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
@@ -59,6 +65,7 @@ local greetBye = { "you've got this, bye", "stay awesome, bye", "later, champ" }
 local greetMorning, greetEvening, greetNight = { "GOOD MORNING TEAM", "rise and grind" }, { "good evening, let's finish strong" }, { "good night, champ, rest up", "sleep hard, win harder" }
 local greetWhatNews = { "ready to go, team", "what's the plan, let's do this", "just hyped for whatever's next", "locked in, what do we need", "let's make it happen" }
 local normal = E.Compile(E.Everyday(everyday, {
+  { "you all", { "the squad", "all of you legends", "team" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
@@ -119,6 +126,7 @@ end
 
 ns.RegisterVoice({
   key = "hype", label = "Hype Teammate", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  everyday = E.Compile(E.Everyday(everyday)),
   disclaimer = "Hype Teammate rewrites your message with relentless cheerleader energy as your main voice - check the preview before anything serious goes out. Layered on top of a race/class voice, it only adds hype leads/tails and exclamation points.",
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)

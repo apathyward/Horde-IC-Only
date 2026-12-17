@@ -45,6 +45,7 @@ local normalStyles = {
 -- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
 -- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
 local everyday = {
+  _tails = { ", living one", ", for what it is worth" },
   yes = { "yes", "yesss", "it is so" },
   no = { "no", "never", "the dead say no" },
   ok = { "very well", "as you wish", "so be it" },
@@ -89,6 +90,11 @@ local everyday = {
   goodluck = { "may the shadow keep you", "good fortune, you will need it" },
   gtg = { "i must go", "the dark lady calls" },
   fight = { "to battle", "let us fight" },
+  why = { "why?", "why indeed?", "and why would that be?" },
+  what = { "what?", "what now?", "what is it, living one?" },
+  howlong = { "how long?", "how long? i have all eternity, but still" },
+  who = { "who is that?", "who disturbs me?" },
+  anyone = { "anyone there?", "is anyone there, living or otherwise?" },
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
@@ -97,6 +103,7 @@ local normalBye = { "farewell, for now", "until we meet again... if you live", "
 local normalMorning, normalEvening, normalNight = { "morning. not that it matters to the dead", "good morning, such as it is" }, { "good evening. my favorite hour" }, { "good night. sleep is for the living", "rest, breather" }
 local normalWhatNews = { "what news from the grave", "what stirs the dust", "nngh, what is it", "what troubles the dead", "what brings you here" }
 local commonNormal = E.Compile(E.Everyday(everyday, {
+  { "you all", { "all of you", "you living", "the lot of you" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", normalHello }, { "hello", normalHello }, { "hi there", normalHello }, { "hi", normalHello }, { "hiya", normalHello }, { "hey there", normalHello }, { "hey", normalHello }, { "howdy", normalHello }, { "yo", normalHello }, { "greetings", normalHello }, { "hail", normalHello }, { "ho", normalHello }, { "well met", normalHello },
   { "goodbye", normalBye }, { "bye", normalBye }, { "farewell", normalBye }, { "see you later", normalBye }, { "see you", normalBye }, { "until next time", normalBye }, { "cya", normalBye },
   { "good morning", normalMorning }, { "good day", normalMorning }, { "good evening", normalEvening }, { "good afternoon", normalEvening }, { "good night", normalNight },
@@ -303,7 +310,7 @@ local function apothecarySpeech(text, ctx, kind)
 end
 
 ns.RegisterVoice({
-  key = "undead", label = "Undead", kind = "race", raceTokens = { "Scourge", "Undead" },
+  key = "undead", label = "Undead", kind = "race", raceTokens = { "Scourge", "Undead" }, faction = "Horde",
   levels = { "normal", "thick", "apothecary" },
   levelNotes = { normal = "Locked jaw", thick = "Gutterspeak (clicks and clacks)", apothecary = "Royal Apothecary Society" },
   translate = function(text, level, ctx)

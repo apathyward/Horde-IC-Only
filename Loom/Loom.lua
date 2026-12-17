@@ -33,9 +33,16 @@ local function squash(w)
   if out ~= w then return out end
 end
 
+-- "lookin'", "nothin'", "c'mon"-style dropped letters typed with the apostrophe: restore the
+-- full word so every voice starts from clean text (Troll and Dwarf drop the g again themselves).
+local function undrop(w)
+  local stem = w:match("^(%a%a+)in'$")
+  if stem then return stem .. "ing" end
+end
+
 function ns.Normalize(text)
   if not fixCompiled then fixCompiled = E.Compile(fixRules) end
-  return E.Apply(E.MapWords(text, squash), fixCompiled)
+  return E.Apply(E.MapWords(E.MapWords(text, squash), undrop), fixCompiled)
 end
 
 local concat, random = table.concat, math.random
@@ -140,7 +147,7 @@ E.EverydayGroups = {
   { "ofcourse", { "of course", "sure", "certainly" } },
   { "noway", { "no way" } },
   { "really", { "really", "seriously" } },
-  { "wow", { "wow", "whoa" } },
+  { "wow", { "wow", "whoa", "by the ancestors", "by the spirits", "great spirits" } },
   { "damn", { "damn", "dammit", "ugh", "crap" } },
   { "ohno", { "oh no", "uh oh" } },
   { "stop", { "stop", "halt" } },
@@ -165,13 +172,40 @@ E.EverydayGroups = {
   { "goodluck", { "good luck", "good fortune" } },
   { "gtg", { "i must be off", "i have to go", "gotta go", "i must go" } },
   { "fight", { "let's fight", "to battle", "fight" } },
+  -- short questions: these leak through as plain text in every voice otherwise
+  { "why", { "why", "why not", "but why" } },
+  { "what", { "what", "what now", "what happened", "what is it" } },
+  { "howlong", { "how long", "how much longer", "how long will this take" } },
+  { "who", { "who", "who is that", "who was that", "who are you" } },
+  { "anyone", { "anyone", "anybody", "anyone there", "anybody there" } },
 }
+
+-- replies._tails = { ", mon", ", ya hear" } multiplies every plain reply with the voice's own
+-- tag-ons so short remarks don't repeat themselves; replies that are emotes (*...*), end in a
+-- mark, or already end with the tag are left as they are.
+local function withTails(list, tails)
+  if not tails or #tails == 0 then return list end
+  local out = {}
+  for _, r in ipairs(list) do
+    out[#out + 1] = r
+    if not r:find("^%*") and not r:find("[%*%?!%.]$") then
+      local lr = r:lower()
+      for _, t in ipairs(tails) do
+        local word = t:lower():match("(%a[%a' ]*)%s*$") or ""
+        if word == "" or not lr:find(word .. "$") then out[#out + 1] = r .. t end
+      end
+    end
+  end
+  return out
+end
 
 function E.Everyday(replies, rules)
   rules = rules or {}
+  local tails = replies._tails
   for _, g in ipairs(E.EverydayGroups) do
     local r = replies[g[1]]
     if r then
+      if type(r) == "table" and g[1] ~= "friend" and g[1] ~= "friends" then r = withTails(r, tails) end
       for _, trigger in ipairs(g[2]) do rules[#rules + 1] = { trigger, r, whole = true } end
     end
   end
@@ -266,6 +300,18 @@ local function ci(p) return (p:gsub("%a", function(c) return "[" .. c:upper() ..
 local introPats = {}
 for i, p in ipairs(introPhrases) do introPats[i] = "%f[%a](" .. ci(p) .. ")%f[%A](%s+)([%a']+)" end
 
+-- helper verbs that must never appear side by side: "is be", "do does", "has have", "will would"
+local auxFamily = {}
+for fam, words in pairs({
+  be = "be been am is are was were",
+  ["do"] = "do does did",
+  have = "have has had",
+  will = "will would shall",
+  can = "can could",
+}) do
+  for w in words:gmatch("%S+") do auxFamily[w] = fam end
+end
+
 local vocatives = {}
 for w in ("friend friends cub cubs mon bruddah bruddahs brother brothers clanmate clanmates packmate packmates pod-mate pod-mates flockmate flockmates colleague colleagues"):gmatch("%S+") do vocatives[w] = true end
 
@@ -283,7 +329,8 @@ function E.Tidy(s)
       return prev .. "," .. sp .. that .. sp2 .. nxt
     end
   end)
-  -- collapse accidental repeats ("pod-mate pod-mate"), but keep legitimate "had had" / "that that"
+  -- collapse accidental repeats ("pod-mate pod-mate"), but keep legitimate "had had" / "that that",
+  -- and doubled helper verbs two rules produced together ("ya be is", "me do does")
   do
     local out, prev, pos = {}, nil, 1
     while true do
@@ -292,8 +339,15 @@ function E.Tidy(s)
       local word = s:sub(a, b)
       local gap = s:sub(pos, a - 1)
       local lw = word:lower()
+      local family = auxFamily[lw]
       if prev == lw and #lw > 3 and lw ~= "that" and gap:find("^%s+$") then
         -- drop the repeat and its gap
+      elseif family and prev and auxFamily[prev] == family and gap:find("^%s+$") then
+        -- "is be" / "be is" -> the dialect form if either is, else the first one
+        if lw == "be" or lw == "been" then
+          out[#out] = out[#out]:gsub("[%w'%-]+$", word)
+          prev = lw
+        end
       else
         out[#out + 1] = gap .. word
       end
@@ -305,6 +359,9 @@ function E.Tidy(s)
   s = s:gsub("^[%s,;:]+", "")
   s = s:gsub(",%s*,", ",")
   s = s:gsub("[,;:]%s*([%.!%?])", "%1")
+  -- a reply that carries its own "?" or "!" ("why?" -> "Why, lad?") must not double up with the
+  -- mark the player typed: "Why, lad??" / "Why, lad?." -> "Why, lad?"
+  s = s:gsub("%?%?+", "?"):gsub("([%?!])%.(%f[^%.])", "%1"):gsub("(%f[%.])%.%?", "?")
   s = s:gsub("([^%.%s])%.%.([^%.])", "%1.%2")
   s = s:gsub("%s+$", "")
   -- "a idle" -> "an idle" (words starting with a vowel sound; one/once/eu- stay "a")
@@ -423,11 +480,30 @@ E.Uncontract = E.Compile({
 ---------------------------------------------------------------------------
 -- Races
 -- ns.RegisterVoice{ key, label, raceTokens = {UnitRace tokens}, levels = {...}, translate = fn(text, level, ctx) }
+-- Personalities may also set overlay = fn(text, level, ctx) (tone-only pass over another voice's
+-- output) and everyday = E.Compile(E.Everyday(replies)) (their stand-alone remarks, applied before
+-- the base voice when layered).
 -- ctx.extras is false when the line must be kept short (openers, closers and sounds are skipped).
 ---------------------------------------------------------------------------
 function ns.RegisterVoice(def)
   ns.voices[def.key] = def
   ns.voiceOrder[#ns.voiceOrder + 1] = def.key
+end
+
+-- Race voices carry faction = "Horde" / "Alliance"; those of the other faction are hidden from
+-- the pick lists (still usable if typed). Skyborne Elves have no faction and show for both.
+function ns.VoiceListed(key)
+  local v = ns.voices[key]
+  if not v or not v.faction then return v ~= nil end
+  local mine = UnitFactionGroup and UnitFactionGroup("player")
+  return not mine or mine == v.faction
+end
+
+-- ns.voiceOrder filtered to the voices this character should see in menus.
+function ns.ListedVoices()
+  local out = {}
+  for _, k in ipairs(ns.voiceOrder) do if ns.VoiceListed(k) then out[#out + 1] = k end end
+  return out
 end
 
 -- "race", "class" or "form" (set on each voice's RegisterVoice call), or nil if unknown.
@@ -477,13 +553,20 @@ function E.Speak(raceKey, level, text, max, opts)
   -- neither the global lexicon nor the voice's own word-swap tables can override them.
   if ns.ApplyCustomByKind then base = ns.ApplyCustomByKind(base, raceKey, saved) end
   if opts.ic ~= false then base = ns.Azerothize(base) end
+  -- A layered personality gets a say in stand-alone everyday remarks ("ok", "brb", "lol") before
+  -- the race/class/form voice accents the result, so a gloomy Troll says "fine, me suppose"
+  -- rather than the same "irie" every other Troll does. Whole-clause rules only, so it never
+  -- rewrites words inside a sentence.
+  local personality = opts.personality and ns.voices[opts.personality]
+  if personality and personality.overlay and personality ~= race and personality.everyday then
+    base = E.Apply(base, personality.everyday)
+  end
 
   for _, extras in ipairs({ true, false }) do
     local out = E.Tidy(race.translate(base, level, { extras = extras }))
-    -- A global personality overlay (if picked, and not already the base voice itself) adds its
+    -- The personality overlay (if picked, and not already the base voice itself) then adds its
     -- tone - openers, sentence leads/tails, punctuation shifts - without touching vocabulary
     -- already settled by the race/class/form voice above.
-    local personality = opts.personality and ns.voices[opts.personality]
     if personality and personality.overlay and personality ~= race then
       local pLevel = E.LevelValid(opts.personality, level) and level or "normal"
       out = E.Tidy(personality.overlay(out, pLevel, { extras = extras }))

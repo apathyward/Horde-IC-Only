@@ -13,9 +13,9 @@ UnitRace = function() return "Undead", "Scourge" end
 UnitName = function() return "Barry" end
 geterrorhandler = function() return error end
 SlashCmdList = {}
-for line in io.lines("HordeICOnly.toc") do
+for line in io.lines("HighkeyRoleplay.toc") do
   if line:match("%.lua%s*$") and not line:find("Interface\\", 1, true) then
-    assert(loadfile((line:gsub("\\", "/"):gsub("%s+$", ""))))("HordeICOnly", ns)
+    assert(loadfile((line:gsub("\\", "/"):gsub("%s+$", ""))))("HighkeyRoleplay", ns)
   end
 end
 local E = ns.Loom
@@ -160,7 +160,7 @@ for _, c in ipairs(cases) do
         -- other voice must still start each line capitalised (or with "*" / a quote).
         if ns.voices[voice].allLower then
           if out:find("^%u") then flag(voice, level, src, out, "form voice should stay lowercase") end
-        elseif not out:find("^[%*\"%u]") then
+        elseif not out:find("^[%*\"%u]") and out ~= "..." then -- Cold may answer with silence
           flag(voice, level, src, out, "does not start capitalised")
         end
       end

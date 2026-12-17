@@ -11,6 +11,7 @@ local function phrasesFor(name)
   -- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
   -- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
   local everyday = {
+    _tails = { ", cub", ", rawr" },
     yes = { "yes", "rawr, yes", "*nods*" },
     no = { "no", "*grunts* no", "bear say no" },
     ok = { "okay", "fine", "*grunts* okay" },
@@ -55,8 +56,14 @@ local function phrasesFor(name)
     goodluck = { "good hunt cub", "luck, cub" },
     gtg = { "bear go now", "bear must go" },
     fight = { "fight", "rawr, fight" },
+    why = { "why?", "bear not understand why", "why, cub?" },
+    what = { "what?", "what happen?", "*tilts head* what?" },
+    howlong = { "how long?", "bear wait how long?" },
+    who = { "who dat?", "*sniffs* who?" },
+    anyone = { "anyone here?", "*sniffs around* anyone?" },
   }
   cache[name] = E.Compile(E.Everyday(everyday, {
+    { "you all", { "all cubs", "cubs", "all of you" } }, -- yall / y'all / you guys arrive here as "you all"
     -- Greetings in bear-speak, ahead of the lexicon's generic forms (greetings/ho/hail/farewell).
     { "hello there", { "rawr, hello", "hello cub", n .. " sniff cub, hello", "*grunts* hello" } }, { "hello", { "rawr, hello", "hello cub", n .. " sniff cub, hello", "*grunts* hello" } },
     { "hi there", { "rawr, hello", "hello cub" } }, { "hi", { "rawr, hello", "hello cub", "*grunts* hello" } }, { "hiya", { "rawr, hello", "hello cub" } },

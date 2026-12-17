@@ -7,6 +7,7 @@ local E = ns.Loom
 -- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
 -- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
 local everyday = {
+  _tails = { ", teehee", ", okie" },
   yes = { "Yesss", "Yep, yep", "Mhm" },
   no = { "Nooo", "Nope, nope", "No thank you" },
   ok = { "Okie", "Okie dokie", "Alrighty" },
@@ -51,6 +52,11 @@ local everyday = {
   goodluck = { "Good luck, hugs", "Luck, luck" },
   gtg = { "Gotta go, bye bye", "Off I go" },
   fight = { "Fight, fight", "Let's go, pew pew" },
+  why = { "Why?", "But why though?", "Why, why, why?" },
+  what = { "What?", "What is it?", "Whatcha got?" },
+  howlong = { "How long?", "How much longer, pretty please?" },
+  who = { "Who's that?", "Ooh, who's that?" },
+  anyone = { "Anyone there?", "Hello? Anyone? Yoo-hoo" },
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
@@ -59,6 +65,7 @@ local greetBye = { "byeee", "see ya~", "bye bye~" }
 local greetMorning, greetEvening, greetNight = { "good morning~", "morning sunshine~" }, { "good evening~" }, { "nini~", "good night~ sweet dreams" }
 local greetWhatNews = { "just vibing~", "nothing much, hehe", "just being cute, obviously", "what's good~", "just here being adorable" }
 local normal = E.Compile(E.Everyday(everyday, {
+  { "you all", { "all of you", "everybody", "you cuties" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
@@ -117,6 +124,7 @@ end
 
 ns.RegisterVoice({
   key = "cutesy", label = "Cutesy", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  everyday = E.Compile(E.Everyday(everyday)),
   allLower = true,
   disclaimer = "Cutesy rewrites your message with giggly baby-talk as your main voice - check the preview if you want to stay readable. Layered on top of a race/class voice, it only adds the odd giggle, tilde and soft tail.",
   translate = function(text, level, ctx)

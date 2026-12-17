@@ -8,6 +8,7 @@ local E = ns.Loom
 -- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
 -- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
 local everyday = {
+  _tails = { ", not that it matters", ", for all the good it does" },
   yes = { "Yes, I suppose", "If we must", "Yes... sigh" },
   no = { "No", "No, as expected", "Of course not" },
   ok = { "Fine", "Very well, whatever", "If it must be so" },
@@ -52,6 +53,11 @@ local everyday = {
   goodluck = { "Good luck, you'll need it", "Luck. Ha" },
   gtg = { "I have to go", "Leaving now, not that it matters" },
   fight = { "Fight, I suppose", "Let's get this over with" },
+  why = { "Why? Does it matter?", "Why indeed", "Why? It won't help" },
+  what = { "What now?", "What is it this time?", "What? More bad news?" },
+  howlong = { "How long? Forever, probably", "How much longer? Not that it matters" },
+  who = { "Who's that? Probably bad news", "Who? Oh. Someone" },
+  anyone = { "Anyone there? No, of course not", "Anyone? Didn't think so" },
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
@@ -60,6 +66,7 @@ local greetBye = { "goodbye, I guess", "farewell, not that it changes much", "by
 local greetMorning, greetEvening, greetNight = { "good morning. allegedly", "morning. another one" }, { "good evening. it got dark again" }, { "good night. not that I'll sleep", "night. whatever" }
 local greetWhatNews = { "nothing good, probably", "not much, as usual", "the sky, same as always, I suppose", "oh, nothing worth mentioning", "just getting through it" }
 local normal = E.Compile(E.Everyday(everyday, {
+  { "you all", { "all of you", "the rest of you" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
@@ -124,6 +131,7 @@ end
 
 ns.RegisterVoice({
   key = "gloomy", label = "Gloomy", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  everyday = E.Compile(E.Everyday(everyday)),
   disclaimer = "Gloomy rewrites your message with resigned, deflated phrasing as your main voice - check the preview if you want the point to still land. Layered on top of a race/class voice, it only adds sighing leads/tails and trailing punctuation.",
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)

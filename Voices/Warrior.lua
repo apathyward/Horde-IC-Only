@@ -7,6 +7,7 @@ local E = ns.Loom
 -- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
 -- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
 local everyday = {
+  _tails = { ", soldier", ", steel ready" },
   yes = { "Aye", "Yes, to battle", "Aye, that's right" },
   no = { "No", "Not a chance", "No, soldier" },
   ok = { "Fine", "Very well, soldier", "Understood" },
@@ -51,6 +52,11 @@ local everyday = {
   goodluck = { "Good luck", "Fight well" },
   gtg = { "I must go", "Duty calls" },
   fight = { "To battle", "Charge" },
+  why = { "Why?", "Speak plainly, why?", "For what reason?" },
+  what = { "What?", "What now?", "Report" },
+  howlong = { "How long?", "How long must we stand here?" },
+  who = { "Who goes there?", "Name yourself" },
+  anyone = { "Anyone there?", "Sound off, anyone?" },
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
@@ -59,6 +65,7 @@ local greetBye = { "To glory", "Keep your blade sharp", "Fight well", "To glory,
 local greetMorning, greetEvening, greetNight = { "A good morning to bleed for", "Up. The fight waits" }, { "Good evening. Rest your sword arm" }, { "Rest. The war is still there tomorrow", "Sleep with steel close" }
 local greetWhatNews = { "speak your business", "what's the fight", "name the enemy", "what needs breaking", "state it" }
 local normal = E.Compile(E.Everyday(everyday, {
+  { "you all", { "all of you", "soldiers" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
