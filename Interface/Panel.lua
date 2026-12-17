@@ -26,10 +26,15 @@ local function voiceChoices()
   return list
 end
 
+local function voiceLabel(key)
+  local v = ns.voices[key]
+  return v.label .. (v.disclaimer and " (dramatic rewrite)" or "")
+end
+
 local function voiceText(mode)
   if mode == "auto" then return "Auto (druid form, else race)" end
   if mode == "race" then return "Always my race" end
-  return "Always " .. ns.voices[mode].label
+  return "Always " .. voiceLabel(mode)
 end
 
 local function setChannel(key, on)
@@ -98,14 +103,17 @@ function ns.RefreshPanel()
     UIDropDownMenu_SetText(row.dd, voiceText(d.channelVoice[row.key] or "auto"))
   end
   for n = 1, 10 do numChecks[n]:SetChecked(d.channels["CHANNEL" .. n]) end
-  local label = d.race == "auto" and ("Auto (" .. (ns.RaceVoice() and ns.voices[ns.RaceVoice()].label or "none") .. ")")
-    or ns.voices[d.race].label
+  local label = d.race == "auto" and ("Auto (" .. (ns.RaceVoice() and voiceLabel(ns.RaceVoice()) or "none") .. ")")
+    or voiceLabel(d.race)
   UIDropDownMenu_SetText(raceDD, label)
   local lvl = ns.ActiveLevel(voice)
   local note = voice and ns.voices[voice].levelNotes and ns.voices[voice].levelNotes[lvl]
   -- A shapeshifted druid form takes priority over the race choice (see ActiveVoice), and some
   -- forms (Bear) only have one level, so clicking would otherwise look like it does nothing.
   local suffix = not voice and " (no voice detected)" or (#ns.voices[voice].levels <= 1 and " (only option)" or "")
+  -- A voice with a disclaimer (Flirty, Aggressive) dramatically rewrites tone, so the warning
+  -- is surfaced right here too, not just as a marker in the dropdown list itself.
+  if voice and ns.voices[voice].disclaimer then suffix = suffix .. " - check the preview, this voice rewrites heavily" end
   UIDropDownMenu_SetText(levelDD, lvl .. (note and (" - " .. note) or "") .. suffix)
   if voice and #ns.voices[voice].levels > 1 then
     UIDropDownMenu_EnableDropDown(levelDD)
@@ -203,7 +211,7 @@ local function build()
   raceLabel:SetPoint("TOPLEFT", 26, yy(-128))
   raceLabel:SetText("Race / accent")
   raceDD = dropdown(f, 24, yy(-146), 330, raceChoices, function(k)
-    return k == "auto" and "Auto (druid form, else race)" or ns.voices[k].label
+    return k == "auto" and "Auto (druid form, else race)" or voiceLabel(k)
   end, function(k) d.race = k; ns.RefreshPanel() end)
 
   local levelLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")

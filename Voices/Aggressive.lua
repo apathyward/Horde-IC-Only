@@ -1,0 +1,71 @@
+-- Aggressive: a personality voice, selectable instead of a race/class/form on any channel.
+-- Blunt, confrontational, short on patience. Normal: terse and a little sharp. Thick: dialed
+-- up to full confrontation, with softeners stripped and exclamation everywhere.
+-- DISCLAIMER (shown in the settings UI): this voice dramatically rewrites tone and can make a
+-- harmless line read like a threat or a challenge, so it is not picked by default for any
+-- channel and the UI nudges players to check the preview before using it.
+local _, ns = ...
+local E = ns.Loom
+
+local normal = E.Compile({
+  { "hello there", "what do you want" }, { "hello", "yeah" }, { "hi", "yeah" },
+  { "greetings", "what" }, { "goodbye", "get lost then" }, { "farewell", "whatever, I'm out" }, { "bye", "later" },
+  { "how are you", { "ready to fight, what about you", "fine, why do you care", "still standing, obviously", "never better, bring it on", "good enough to wreck something" } },
+  { "how are you today", { "ready to fight today, what about you", "fine today, why do you care", "still standing today, obviously", "never better today, bring it on", "good enough today to wreck something" } },
+  { "how are you doing", { "ready to fight, what about you", "fine, why do you care", "still standing, obviously", "never better, bring it on", "good enough to wreck something" } },
+  { "how's it going", { "ready to fight, what about you", "fine, why do you care", "still standing, obviously", "never better, bring it on", "good enough to wreck something" } },
+  { "what's up", { "what do you want", "spit it out", "say your piece", "what now", "talk fast" } },
+  { "what is up", { "what do you want", "spit it out", "say your piece", "what now", "talk fast" } },
+  { "nice to meet you", { "don't waste my time", "we'll see if you're worth it", "hmph, fine", "try not to disappoint me", "good, now prove it" } },
+  { "pleased to meet you", { "don't waste my time", "we'll see if you're worth it", "hmph, fine", "try not to disappoint me", "good, now prove it" } },
+  { "my name is", { "name's", "the name's", "remember it:", "they call me", "it's" } },
+  { "yes", "obviously" }, { "aye", "obviously" }, { "ok", "fine, whatever" }, { "okay", "fine, whatever" },
+  { "very well", "fine" }, { "alright", "fine" }, { "all right", "fine" }, { "sure", "fine" },
+  { "indeed", "obviously" }, { "no", "no, end of discussion" },
+  { "thank you", "yeah, whatever, thanks" }, { "thanks", "yeah, thanks" },
+  { "sorry", "tch, my bad" }, { "my apologies", "tch, my bad" },
+  { "good luck", "don't screw it up" }, { "see you later", "later" },
+  { "wow", "huh" }, { "ha", "ha" }, { "ha ha", "ha" }, { "heh", "heh" },
+  { "friend", "ally, don't push it" }, { "friends", "allies, don't push it" },
+  { "enemy", "target" }, { "enemies", "targets" }, { "everyone", "all of you" }, { "people", "lot of you" },
+  { "home", "base" }, { "house", "base" }, { "fast", "fast, obviously" }, { "quickly", "fast, obviously" },
+  { "run", "move" }, { "fight", "fight" }, { "kill", "crush" }, { "angry", "furious" }, { "mad", "furious" },
+  { "happy", "fired up" }, { "tired", "still standing" }, { "weary", "still standing" },
+  { "gold", "spoils" }, { "money", "spoils" }, { "hurry", "move it" }, { "afraid", "on edge, not scared" },
+  { "scared", "on edge" },
+})
+
+local thick = E.Compile({
+  { "please", "" }, { "kindly", "" }, { "i think", "" }, { "i believe", "" },
+  { "would you", "will you" }, { "could you", "can you" }, { "i am", "I" }, { "i would", "I" },
+})
+
+local openers = { "Tch.", "Hmph.", "Grr." }
+
+local sentenceStyles = {
+  question = { lead = { "Answer me:", "Spit it out:", "Cut to it:" }, chance = 0.3 },
+  exclamation = { tail = { "Don't test me!", "Deal with it!" }, chance = 0.25 },
+  suggestive = { lead = { "We're doing this:", "Here's the plan, like it or not:" }, chance = 0.3 },
+  imperative = { tail = { "Now!", "Move!" }, chance = 0.3 },
+}
+
+ns.RegisterVoice({
+  key = "aggressive", label = "Aggressive", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  disclaimer = "Aggressive rewrites your message with a sharp, confrontational edge - check the preview before sending anything you don't want to sound like a threat.",
+  translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
+    local s = E.Apply(text, E.Uncontract)
+    s = E.Apply(s, normal)
+    s = E.Apply(s, E.Nicknames("aggressive"))
+    if level == "thick" then
+      s = E.Apply(s, thick)
+      s = s:gsub("%.$", "!")
+    end
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
+    s = E.Tidy(s)
+    if ctx.extras and level == "thick" and math.random() < 0.15 then
+      s = E.Pick(openers) .. " " .. s
+    end
+    return s
+  end,
+})

@@ -3,20 +3,21 @@
 -- keys that are missing (see Data/Settings.lua's fill()).
 --
 -- The category controls *where* an entry fires, not just how it is labeled:
---   race     - only while the active voice is a race voice (Orc, Troll, Tauren, Undead, Skyborne)
---   class    - only while the active voice is a class voice (Warrior, Paladin, Hunter, ...)
---   nickname - only while the active voice is a form voice (Bear, Cat, Chicken, Walrus, Ghost Wolf)
---   ooc      - only on a line wrapped in parentheses, which the addon otherwise leaves untouched
---   other    - always, regardless of voice or in-/out-of-character state
+--   race        - only while the active voice is a race voice (Orc, Troll, Tauren, Undead, Skyborne)
+--   class       - only while the active voice is a class voice (Warrior, Paladin, Hunter, ...)
+--   nickname    - only while the active voice is a form voice (Bear, Cat, Chicken, Walrus, Ghost Wolf)
+--   personality - only while the active voice is a personality voice (Flirty, Aggressive, Cutesy, ...)
+--   ooc         - only on a line wrapped in parentheses, which the addon otherwise leaves untouched
+--   other       - always, regardless of voice or in-/out-of-character state
 local _, ns = ...
 local E = ns.Loom
 
 local MAX_CUSTOM = 100
 
-ns.CustomCategories = { "race", "class", "nickname", "ooc", "other" }
+ns.CustomCategories = { "race", "class", "nickname", "personality", "ooc", "other" }
 ns.CustomCategoryLabels = {
   race = "Race voice", class = "Class voice", nickname = "Form voice (nickname)",
-  ooc = "OOC only (in parentheses)", other = "Always, any voice",
+  personality = "Personality voice", ooc = "OOC only (in parentheses)", other = "Always, any voice",
 }
 
 local categorySet = {}
@@ -88,9 +89,9 @@ function ns.ListCustomWords()
 end
 
 -- A voice's kind maps to the matching custom-word category for in-character text.
-local kindCategory = { race = "race", class = "class", form = "nickname" }
+local kindCategory = { race = "race", class = "class", form = "nickname", personality = "personality" }
 
--- Applied to in-character text: "other" always, plus whichever of race/class/nickname
+-- Applied to in-character text: "other" always, plus whichever of race/class/nickname/personality
 -- matches the active voice's kind. `saved` stashes each match (see E.Apply) so later passes
 -- (global lexicon, the voice's own word-swap tables) cannot re-match or override it.
 function ns.ApplyCustomByKind(text, voiceKey, saved)

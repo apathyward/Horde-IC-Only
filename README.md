@@ -12,7 +12,7 @@ Your race is detected automatically, so there's nothing to set up — just talk.
 2. Unzip it into `_forever_/Interface/AddOns/`. The zip already contains a single `HordeICOnly/` folder, so you don't need to rename anything.
 3. Make sure the file ends up at `_forever_/Interface/AddOns/HordeICOnly/HordeICOnly.toc`, then restart the game.
 
-> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `Horde-IC-Only-1.9.3`) to exactly `HordeICOnly` — the folder name has to match the `.toc` file's name or WoW won't load it.
+> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `Horde-IC-Only-1.10.0`) to exactly `HordeICOnly` — the folder name has to match the `.toc` file's name or WoW won't load it.
 
 ## Voices
 
@@ -34,6 +34,17 @@ Warrior, Paladin, Hunter, Rogue, Priest, Shaman, Mage, Warlock, and Druid (out o
 
 The Thalassian (Skyborne) phrases are from memory and unchecked.
 
+**Personality voices** (pick one per chat channel, same as a race or class — these replace your race/class/form voice for that channel instead of combining with it):
+- **Flirty** ⚠️ — full of pet names and euphemisms; rewrites heavily
+- **Aggressive** ⚠️ — blunt and confrontational; rewrites heavily
+- **Cutesy** — giggly, lowercase, diminutive
+- **Hype Teammate** — relentlessly upbeat cheerleader
+- **Gloomy** — resigned and deflated, always expecting the worst (not a verbatim quote of any character, just that general vibe)
+- **Sarcastic** — dry, deadpan, "obviously"
+- **Paranoid** — convinced someone's always listening
+
+⚠️ Flirty and Aggressive dramatically change what you typed, not just the flavor text — the settings UI marks them "(dramatic rewrite)" wherever you pick a voice, as a reminder to check the preview before you send.
+
 ## Settings
 
 Click the bear on the minimap, or type `/hic`. Right-click the bear to turn the addon on or off.
@@ -44,7 +55,7 @@ Click the bear on the minimap, or type `/hic`. Right-click the bear to turn the 
 
 ### Custom words
 
-Type what you want replaced and what to replace it with, then pick where it applies: your race voice, your class voice, a form/nickname voice, out-of-character `(...)` lines only, or always. These run *before* any voice's own rules, so your replacement always wins — a voice can't quietly swap it back. Entries are listed with a remove button and are included in `/hic export`.
+Type what you want replaced and what to replace it with, then pick where it applies: your race voice, your class voice, a form/nickname voice, a personality voice, out-of-character `(...)` lines only, or always. These run *before* any voice's own rules, so your replacement always wins — a voice can't quietly swap it back. Entries are listed with a remove button and are included in `/hic export`.
 
 ## Commands
 
@@ -74,6 +85,7 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 ## Changelog
 
+- **1.10.0:** Seven personality voices, selectable per channel instead of a race/class/form: Flirty, Aggressive, Cutesy, Hype Teammate, Gloomy, Sarcastic, and Paranoid. Flirty and Aggressive dramatically rewrite your text, so the settings UI marks them "(dramatic rewrite)" in every voice dropdown and on the accent-level row. Custom word/phrase substitutions gained a matching "Personality voice" category.
 - **1.9.3:** Fixed two more cases of broken word order after a swap: Orc's hardcoded "let's go" -> "to battle" word swap was firing at the same time as the newer suggestive-sentence framework, producing doubled-up lines like "I say we to battle kill the champion now!" ("to battle" is now one of the possible sentence leads instead, so it never stacks with the others). Also fixed the global "interrupt" -> "break the spell" swap reading badly in front of a direct object ("break the spell the healer") — it's now "silence", which reads correctly and is also the lingo raiders already use.
 - **1.9.2:** README rewritten for readability (quick TL;DR up top, Commands/Layout as tables, Voices section now also documents all nine class voices, which were previously missing from the docs). Added `CURSEFORGE.md` with ready-to-paste CurseForge project page field values. Settings UI: the custom word/phrase section now explains what it does and that it always overrides a voice's own rules, with extra spacing added so the longer text doesn't crowd the fields below it. Fixed four voices where a "kill X" line read with broken word order after swapping (e.g. Priest's "end their suffering the boss", Troll's "send ta Bwonsamdi da boss", Druid's "return to the earth the boss", Ghost Wolf's "take as prey the boss") — all now read as correct sentences.
 - **1.9.1:** Custom word/phrase substitutions now always win: they're applied before the global lexicon and before a voice's own grammar, and are shielded (the same mechanism that protects item links and color codes) so a voice can no longer silently re-swap your override afterward. The sentence-type framework (question/exclamation/command/suggestion phrasing) is now wired into every remaining voice, not just Orc, Tauren and Troll — all races, all nine classic classes, and all forms (Bear, Cat, Chicken, Walrus, Ghost Wolf) react differently depending on how a line is phrased. Login now prints a one-line reminder: "Type /hic help for commands." Profiled `E.Speak`: ~0.2ms for a typical chat line and ~2.5ms worst case for a 250-character line across every voice, so there's no meaningful lag from this addon; a single dropped message is far more likely to be Blizzard's own chat flood throttle than anything in this addon, since the chat hook runs fully synchronously with no yield points.

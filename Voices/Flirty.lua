@@ -1,0 +1,75 @@
+-- Flirty: a personality voice, selectable instead of a race/class/form on any channel.
+-- Leans on pet names and euphemism rather than grammar changes. Normal: a light flirtatious
+-- touch. Thick: full-on, over-the-top flirting with more pet names and winks.
+-- DISCLAIMER (shown in the settings UI): this voice dramatically rewrites tone and can turn an
+-- ordinary line into something far more suggestive than intended, so it is not picked by
+-- default for any channel and the UI nudges players to check the preview before using it.
+local _, ns = ...
+local E = ns.Loom
+
+local normal = E.Compile({
+  { "hello there", "well hello there" }, { "hello", "well, hello" }, { "hi", "hey, you" },
+  { "greetings", "well hello there" }, { "goodbye", "until next time, darling" },
+  { "farewell", "until we meet again, gorgeous" }, { "bye", "bye for now, cutie" },
+  { "how are you", { "all the better now that you're here", "feeling quite charming, thanks for asking", "wonderful, especially now", "delightful, and you", "simply smitten today" } },
+  { "how are you today", { "all the better now that you're here today", "feeling quite charming today, thanks for asking", "wonderful today, especially now", "delightful today, and you", "simply smitten today" } },
+  { "how are you doing", { "all the better now that you're here", "feeling quite charming, thanks for asking", "wonderful, especially now", "delightful, and you", "simply smitten today" } },
+  { "how's it going", { "all the better now that you're here", "feeling quite charming, thanks for asking", "wonderful, especially now", "delightful, and you", "simply smitten today" } },
+  { "what's up", { "just thinking about you", "nothing much, just admiring the view", "oh, just being irresistible", "what's on your mind, handsome", "just here looking fabulous" } },
+  { "what is up", { "just thinking about you", "nothing much, just admiring the view", "oh, just being irresistible", "what's on your mind, handsome", "just here looking fabulous" } },
+  { "nice to meet you", { "the pleasure is all mine, darling", "well, aren't you a sight", "charmed, truly", "what a delight you are", "finally, someone worth meeting" } },
+  { "pleased to meet you", { "the pleasure is all mine, darling", "well, aren't you a sight", "charmed, truly", "what a delight you are", "finally, someone worth meeting" } },
+  { "my name is", { "you may call me", "they call me", "the name's", "if you must know, it's", "darling, it's" } },
+  { "yes", "of course, darling" }, { "aye", "of course, darling" }, { "ok", "anything for you" },
+  { "okay", "anything for you" }, { "very well", "anything for you" }, { "alright", "anything for you" },
+  { "all right", "anything for you" }, { "sure", "for you? always" }, { "indeed", "truly, darling" },
+  { "no", "not today, sorry darling" },
+  { "thank you", "you flatter me, darling" }, { "thanks", "much obliged, sweetheart" },
+  { "sorry", "forgive me, darling" }, { "my apologies", "forgive me, darling" },
+  { "good luck", "go get 'em, gorgeous" }, { "see you later", "until next time, darling" },
+  { "wow", "my, my" }, { "ha", "heh, you're charming" }, { "ha ha", "heh, you're charming" }, { "heh", "heh" },
+  { "friend", "darling" }, { "friends", "darlings" }, { "enemy", "rival (and not a very interesting one)" },
+  { "enemies", "rivals (none very interesting)" }, { "everyone", "all you lovely people" }, { "people", "lovely people" },
+  { "home", "my humble abode" }, { "house", "my humble abode" },
+  { "fast", "swift as a wink" }, { "quickly", "swift as a wink" }, { "run", "dash off" },
+  { "fight", "scuffle" }, { "kill", "dispatch, with style" }, { "angry", "a little hot-headed" },
+  { "mad", "a little hot-headed" }, { "happy", "positively glowing" },
+  { "tired", "worn out, but still radiant" }, { "weary", "worn out, but still radiant" },
+  { "gold", "a little something" }, { "money", "a little something" },
+  { "hurry", "quickly now, darling" }, { "afraid", "a little flustered" }, { "scared", "a bit weak in the knees" },
+})
+
+local thick = E.Compile({
+  { "i think", "if my heart serves me right" }, { "i believe", "call it a hunch, darling" },
+  { "i am", "I am, darling," }, { "i will", "I'll, just for you," }, { "please", "please, darling" },
+  { "you are", "you, darling, are" }, { "that is", "that, darling, is" },
+})
+
+local openers = { "Well hello there.", "*winks*", "Oh, hello darling." }
+
+-- Flirty keeps the sentence intact and adds the flavor as a lead/tail instead of mid-sentence
+-- word swaps, which keeps every line grammatical no matter what gets fed in.
+local sentenceStyles = {
+  question = { lead = { "Tell me, darling:", "Between us:", "Just curious, sweetheart:" }, chance = 0.3 },
+  exclamation = { tail = { "Swoon.", "*wink*" }, chance = 0.25 },
+  suggestive = { lead = { "How about you and I", "Why don't we" }, chance = 0.3 },
+  imperative = { tail = { "for me, darling?", "if you would, darling" }, chance = 0.25 },
+}
+
+ns.RegisterVoice({
+  key = "flirty", label = "Flirty", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  disclaimer = "Flirty rewrites your message with heavy pet names and euphemism - check the preview before sending anything serious.",
+  translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
+    local s = E.Apply(text, E.Uncontract)
+    s = E.Apply(s, normal)
+    s = E.Apply(s, E.Nicknames("flirty"))
+    if level == "thick" then s = E.Apply(s, thick) end
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
+    s = E.Tidy(s)
+    if ctx.extras and level == "thick" and math.random() < 0.15 then
+      s = E.Pick(openers) .. " " .. s
+    end
+    return s
+  end,
+})
