@@ -272,6 +272,20 @@ function ns.Azerothize(text)
   return E.Apply(text, lexiconCompiled)
 end
 
+-- Nicknames a voice uses for the other playable races, cute instead of cruel.
+-- ns.nicknames[voiceKey] = { ["orc"] = "Toofman", ["blood elf"] = "Lost elf", ... }, set by Lexicon/Nicknames.lua.
+local nicknameCache = {}
+function E.Nicknames(voiceKey)
+  if nicknameCache[voiceKey] then return nicknameCache[voiceKey] end
+  local map = ns.nicknames and ns.nicknames[voiceKey]
+  local list = {}
+  if map then
+    for word, to in pairs(map) do list[#list + 1] = { word, to } end
+  end
+  nicknameCache[voiceKey] = E.Compile(list)
+  return nicknameCache[voiceKey]
+end
+
 function E.LevelValid(raceKey, level)
   local r = ns.voices[raceKey]
   if not r then return false end
@@ -294,6 +308,8 @@ function E.Speak(raceKey, level, text, max, opts)
 
   for _, extras in ipairs({ true, false }) do
     local out = E.Tidy(race.translate(base, level, { extras = extras }))
+    -- Druid forms don't capitalize: a bear or a chicken never learned its letters.
+    if race.allLower then out = out:lower() end
     out = E.Restore(out, saved)
     if not max or #out <= max then return out end
   end

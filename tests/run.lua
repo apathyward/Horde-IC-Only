@@ -87,14 +87,14 @@ local function bearHas(s, pat)
   for _ = 1, 40 do if bear(s):find(pat) then return true end end
   return false
 end
-check("bear uses first name", bearHas("I want the honey", "Barry want honey"), bear("I want the honey"))
-check("bear need heal", bearHas("I need heal", "Barry need heal"))
-check("bear magic friend and blue juice", bearHas("I wait for the healer to get mana", "Barry wait for magic friend to get blue juice"),
+check("bear uses first name", bearHas("I want the honey", "barry want honey"), bear("I want the honey"))
+check("bear need heal", bearHas("I need heal", "barry need heal"))
+check("bear magic friend and blue juice", bearHas("I wait for the healer to get mana", "barry wait for magic friend to get blue juice"),
   bear("I wait for the healer to get mana"))
 UnitName = function() return "Charles" end
-check("bear keeps names ending in s", bearHas("I run", "Charles run"))
+check("bear keeps names ending in s", bearHas("I run", "charles run"))
 UnitName = function() return "Barry" end
-check("bear is/are dropped", bearHas("you are a friend", "^Cub cub"), bear("you are a friend"))
+check("bear is/are dropped", bearHas("you are a friend", "^cub cub"), bear("you are a friend"))
 check("bear everybear", bearHas("hello everyone", "everybear"))
 check("bear nobear", bearHas("nothing and no one", "[Nn]obear and nobear"))
 check("bear singular nouns", bearHas("the wolves and berries", "[Ww]olve.* berry") or bearHas("the cats", "[Cc]at"))
@@ -156,7 +156,7 @@ dbx.channelVoice.GUILD = nil
 GetShapeshiftFormID = function() return nil end
 dbx.channelVoice.WHISPER = "bear"
 check("whisper always bear", ns.ActiveVoice("WHISPER") == "bear")
-local po = ns.ProcessInput("/w Bob I need heal", "SAY"); check("process uses override", po:find("^/w Bob .*Barry need heal"), po)
+local po = ns.ProcessInput("/w Bob I need heal", "SAY"); check("process uses override", po:find("^/w Bob .*barry need heal"), po)
 dbx.channelVoice.WHISPER = nil
 GetShapeshiftFormID = nil
 
@@ -214,6 +214,22 @@ check("walrus orca", E.Speak("walrus", "normal", "the enemy is here", 255, { ic 
 local cg = E.Speak("cat", "normal", "good luck", 255, { ic = false }); check("cat good hunting", cg:lower():find("hunting"), cg)
 local ch = E.Speak("chicken", "thick", "that is excellent", 255, { ic = false }); check("chicken no stutter in egg-cellent", not ch:find("e%-egg"), ch)
 local bt = E.Speak("bear", "normal", "thank you", 255, { ic = false }); check("bear thank", bt:find("thank cub"), bt)
+-- nicknames: a voice names the other playable races, never its own
+check("bear nickname orc", E.Speak("bear", "normal", "the orc is here", 255, { ic = false }):lower():find("toofman"))
+check("bear nickname undead", E.Speak("bear", "normal", "the undead walk", 255, { ic = false }):lower():find("boneman"))
+check("bear nickname blood elf", E.Speak("bear", "normal", "the blood elf ran", 255, { ic = false }):lower():find("lost elf"))
+check("orc nickname troll", E.Speak("orc", "normal", "the troll laughed", 255, { ic = false }):lower():find("juju%-boy"))
+check("walrus nickname tauren", E.Speak("walrus", "normal", "that tauren waved", 255, { ic = false }):lower():find("landwhale"))
+check("tauren keeps own race word", not E.Speak("tauren", "normal", "the tauren spoke", 255, { ic = false }):lower():find("bone%-walker"))
+-- druid forms never capitalize
+local lb = E.Speak("bear", "normal", "Hello Friend", 255, { ic = true }); check("bear all lowercase", lb == lb:lower(), lb)
+local lc = E.Speak("cat", "thick", "Hello Friend", 255, { ic = true }); check("cat all lowercase", lc == lc:lower(), lc)
+local lw = E.Speak("walrus", "thick", "Hello Friend", 255, { ic = true }); check("walrus all lowercase", lw == lw:lower(), lw)
+local lh = E.Speak("chicken", "thick", "Hello Friend", 255, { ic = true }); check("chicken all lowercase", lh == lh:lower(), lh)
+check("race voice keeps capitals", E.Speak("orc", "normal", "Hello friend", 255, { ic = true }):find("^[A-Z]"))
+-- "how are you today" style greetings get a voice-flavored answer, not a literal translation
+check("bear how are you today", E.Speak("bear", "normal", "how are you today", 255, { ic = false }):lower():find("how cub feel"))
+check("undead how are you", many("undead", "normal", "how are you", "standing") or many("undead", "normal", "how are you", "upright"))
 local dd = E.Tidy("thanks pod-mate pod-mate, orrk orrk"); check("dedupe repeats", dd == "Thanks pod-mate, orrk", dd)
 check("clause comma", E.Tidy("my apologies I am late"):find("apologies,"))
 local vc = E.Tidy("well fought friends that was mighty"); check("vocative comma", vc:find("friends, that was"), vc)

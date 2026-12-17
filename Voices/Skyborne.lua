@@ -6,6 +6,11 @@ local E = ns.Loom
 
 local normal = E.Compile({
   { "hello there", "greetings" }, { "hello", "greetings" }, { "hi", "greetings" }, { "hey", "greetings" },
+  { "how are you", { "how do you fare", "I trust you are well" } },
+  { "how are you today", "how do you fare this day" }, { "how are you doing", "how do you fare" },
+  { "how's it going", "how do you fare" }, { "what's up", "what occupies you" },
+  { "nice to meet you", "a pleasure to make your acquaintance" },
+  { "pleased to meet you", "a pleasure to make your acquaintance" }, { "my name is", "I am called" },
   { "goodbye", "until we meet again" }, { "farewell", "until we meet again" }, { "bye", "until we meet again" },
   { "thank you", { "my thanks", "I am obliged" } }, { "thanks", { "my thanks", "I am obliged" } },
   { "sorry", "my apologies" }, { "please", "if you would", chance = 0.5 },
@@ -83,6 +88,7 @@ ns.RegisterVoice({
   translate = function(text, level, ctx)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
+    s = E.Apply(s, E.Nicknames("skyborne"))
     if level == "thick" then s = E.Apply(s, thick) end
     s = E.Tidy(s)
     if ctx.extras and level == "thick" and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end

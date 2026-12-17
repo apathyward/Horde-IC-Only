@@ -5,6 +5,12 @@ local E = ns.Loom
 
 local normal = E.Compile({
   { "hello", { "mrrp", "mrrow" } }, { "hi", { "mrrp", "mrrow" } }, { "hey", "mrrp" }, { "greetings", "mrrow" },
+  { "how are you", { "mrrow, and you", "how goes the hunting" } },
+  { "how are you today", { "how goes the hunting today", "mrrow, and you" } },
+  { "how are you doing", "how goes the hunting" }, { "how's it going", "how goes the hunting" },
+  { "what's up", { "what's the catch", "mrrp?" } },
+  { "nice to meet you", { "mrrp, a new packmate", "pleasure, mrrow" } },
+  { "pleased to meet you", { "mrrp, a new packmate", "pleasure, mrrow" } },
   { "goodbye", "off to a sunbeam" }, { "farewell", "off to a sunbeam" }, { "bye", "off to a sunbeam" },
   { "thank you", "mrrp, thank you" }, { "thanks", "mrrp, thanks" },
   { "good luck", "good hunting" }, { "see you later", "until our paths cross again" },
@@ -64,9 +70,10 @@ local lines = {
 }
 
 ns.RegisterVoice({
-  key = "cat", label = "Cat form", raceTokens = {}, levels = { "normal", "thick" },
+  key = "cat", label = "Cat form", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
   translate = function(text, level, ctx)
     local s = E.Apply(text, normal)
+    s = E.Apply(s, E.Nicknames("cat"))
     local isThick = level == "thick"
     if isThick then s = E.Apply(s, thick) end
     s = E.MapWords(s, function(w) return (isThick and drag(w)) or roll(w, isThick and 0.4 or 0.05) end)

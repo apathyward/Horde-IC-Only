@@ -46,6 +46,9 @@ local normal = E.Compile({
   { "job", "task" }, { "gift", "blessin'" }, { "blessing", "blessin'" }, { "prayer", "chant" }, { "pray", "chant" },
   { "dance", "dance" }, { "song", "chant" }, { "sing", "chant" }, { "drum", "drum" }, { "welcome", "welcome, mon" },
   { "how are you", "how ya be" }, { "what's up", "wha' happenin'" }, { "probably", "prolly" },
+  { "how are you today", "how ya be dis day" }, { "how are you doing", "how ya be" },
+  { "how's it going", "how ya be" }, { "nice to meet you", "good to know ya, mon" },
+  { "pleased to meet you", "good to know ya, mon" }, { "my name is", "dey call me" },
   { "i think", "me tink" }, { "i love", "me love" }, { "believe", "trust" }, { "cool", "smooth" },
   { "nice", "smooth" }, { "great", "strong" }, { "amazing", "powerful" }, { "hurt", "wounded" },
   { "pain", "pain" }, { "ghost", "spirit" }, { "god", "loa" }, { "gods", "loa" }, { "luckily", "wit' juju" },
@@ -91,6 +94,7 @@ ns.RegisterVoice({
     local s = text
     if level == "thick" then s = E.Apply(s, thick) end
     s = E.Apply(s, normal)
+    s = E.Apply(s, E.Nicknames("troll"))
     s = E.MapWords(s, function(w) return dropGs(w) or thWords(w) end)
     s = E.Tidy(s)
     if ctx.extras and level == "thick" and math.random() < 0.2 then s = E.Pick(openers) .. " " .. s end

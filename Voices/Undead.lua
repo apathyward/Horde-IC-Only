@@ -34,6 +34,15 @@ end
 
 local strains = { "Nngh.", "Mmf.", "Hkk.", "Tss.", "Hmmf.", "Grrk.", "Nngh-nngh.", "Kkh." }
 
+-- A few common sayings get swapped whole before the jaw mangles them further.
+local commonNormal = E.Compile({
+  { "how are you", { "still standing, and you", "nngh, still upright" } },
+  { "how are you today", "still standing today" }, { "how are you doing", "still standing" },
+  { "how's it going", "still standing" }, { "what's up", "what news from the grave" },
+  { "nice to meet you", "welcome to the ranks of the dead" },
+  { "pleased to meet you", "welcome to the ranks of the dead" }, { "my name is", "they used to call me" },
+})
+
 local function stutter(s)
   local words = {}
   for pos, w in s:gmatch("()(%a%a%a+)") do
@@ -48,8 +57,10 @@ local function stutter(s)
 end
 
 local function normalSpeech(text, ctx)
+  local t = E.Apply(text, commonNormal)
+  t = E.Apply(t, E.Nicknames("undead"))
   -- only some longer words get squeezed, so the line stays easy to read
-  local s = E.MapWords(text, function(w)
+  local s = E.MapWords(t, function(w)
     if #w >= 4 and math.random() < 0.22 then return jaw(w) end
   end)
   if ctx.extras then
@@ -69,6 +80,10 @@ end
 ---------------------------------------------------------------------------
 local clipped = E.Compile({
   { "hello", "tk, hello" }, { "hi", "tk, hi" }, { "goodbye", "farewell, tk" },
+  { "how are you", "still standing" }, { "how are you today", "still standing" },
+  { "how are you doing", "still standing" }, { "how's it going", "still standing" },
+  { "what's up", "what news" }, { "nice to meet you", "welcome, tk" }, { "pleased to meet you", "welcome, tk" },
+  { "my name is", "they called me" },
   { "i am", "me" }, { "i'm", "me" }, { "i", "me" }, { "my", "me" }, { "we are", "we" },
   { "the", "" }, { "a", "" }, { "an", "" }, { "is", "" }, { "are", "" }, { "am", "" }, { "was", "" },
   { "were", "" }, { "to", "" }, { "of", "" },
@@ -109,6 +124,7 @@ end
 
 local function thickSpeech(text, ctx)
   local s = E.Apply(E.Apply(text, E.Uncontract), clipped)
+  s = E.Apply(s, E.Nicknames("undead"))
   -- no lips or tongue: the vowels flatten on longer words as well as the clicks
   s = E.MapWords(s, function(w)
     if #w >= 5 and #w <= 7 and math.random() < 0.3 then return jaw(w) end
@@ -140,6 +156,11 @@ local apothecary = E.Compile({
   { "goodbye", "do try not to expire before we meet again" }, { "farewell", "until our next consultation" },
   { "yes", "yesss" }, { "no problem", "no trouble at all" }, { "no", "I think not" }, { "thank you", "most kind" }, { "thanks", "most kind" },
   { "please", "if you would be so kind" }, { "sorry", "my regrets" },
+  { "how are you", { "and how are your humors today", "I trust you are in good health" } },
+  { "how are you today", "I trust you are in good health today" }, { "how are you doing", "how fare your humors" },
+  { "how's it going", "how fare your humors" }, { "what's up", "what experiments occupy you" },
+  { "nice to meet you", "a pleasure, colleague" }, { "pleased to meet you", "a pleasure, colleague" },
+  { "my name is", "I go by the name" },
   { "friend", "colleague" }, { "friends", "colleagues" }, { "enemy", "test subject" }, { "enemies", "test subjects" },
   { "people", "subjects", chance = 0.5 }, { "kill", "dispatch" }, { "die", "expire" }, { "dies", "expires" },
   { "dead", "deceased" }, { "sick", "afflicted" }, { "medicine", "remedy" }, { "poison", "tincture" },
@@ -160,6 +181,7 @@ local closers = { "How fascinating.", "For science.", "Marvelous.", "The Dark La
 local function apothecarySpeech(text, ctx)
   local s = E.Apply(text, E.Uncontract)
   s = E.Apply(s, apothecary)
+  s = E.Apply(s, E.Nicknames("undead"))
   s = E.MapWords(s, hissWords)
   if ctx.extras then
     if math.random() < 0.3 and not s:lower():find("^ah") then s = E.Pick(openers) .. " " .. s end
