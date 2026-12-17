@@ -1,58 +1,80 @@
 # Horde IC Only
 
-A WoW **Forever** (Interface 16001) addon. Type normally in chat and it comes out in your Horde race's accent. Modern words become Azeroth words ("in game" → "in Azeroth", "server" → "realm", "logging off" → "retiring to the inn", "glhf" → "good fortune and good fighting"). Typing shortcuts are repaired first ("im" → "I'm", "dont", "cuz", "hellooo"), so each race or form says them its own way.
+A WoW **Forever** (Interface 16001) addon that puts your chat in character.
+
+**What it does:** type normally, and your message comes out sounding like your Horde race (or class, or druid/shaman form). Modern-sounding words get swapped for Azeroth-flavored ones too — "in game" becomes "in Azeroth", "server" becomes "realm", "logging off" becomes "retiring to the inn", "glhf" becomes "good fortune and good fighting". Common typing shortcuts are fixed first ("im" → "I'm", "dont", "cuz", "hellooo"), so every voice gets clean text to work with.
+
+Your race is detected automatically, so there's nothing to set up — just talk.
 
 ## Install
 
-1. From the [latest release](https://github.com/apathyward/Horde-IC-Only/releases/latest), download **`HordeICOnly.zip`** (not the "Source code" zip).
-2. Extract it into WoW Forever's `_forever_/Interface/AddOns/` folder. The zip already contains a single `HordeICOnly/` folder, so no renaming is needed.
-3. Check that the manifest is at `_forever_/Interface/AddOns/HordeICOnly/HordeICOnly.toc`, then restart the game.
+1. Go to the [latest release](https://github.com/apathyward/Horde-IC-Only/releases/latest) and download **`HordeICOnly.zip`** (not "Source code").
+2. Unzip it into `_forever_/Interface/AddOns/`. The zip already contains a single `HordeICOnly/` folder, so you don't need to rename anything.
+3. Make sure the file ends up at `_forever_/Interface/AddOns/HordeICOnly/HordeICOnly.toc`, then restart the game.
 
-If you instead grab GitHub's auto-generated "Source code (zip)", you'll need to rename the extracted folder (e.g. `Horde-IC-Only-1.6.2`) to exactly `HordeICOnly` yourself — the folder name must match the `.toc` file's name for WoW to recognize it.
+> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `Horde-IC-Only-1.9.2`) to exactly `HordeICOnly` — the folder name has to match the `.toc` file's name or WoW won't load it.
 
 ## Voices
 
-- **Orc, Troll, Tauren, Skyborne Elf:** normal and thick. Each swaps words for its own (orc "okay" → "dabu", troll "luck" → "juju", tauren "tomorrow" → "when the sun rises again", skyborne "annoying" → "tiresome") and has its own grammar (orc "me" speech, troll "be", tauren "shall" and long pauses, skyborne no contractions).
-- **Undead:** normal (locked jaw), thick (Gutterspeak, with clicks and clacks) and apothecary (Royal Apothecary Society).
-- **Druid forms:** bear, cat, walrus (aquatic), and travel form (cat, or chicken for Skyborne Elves). Bear talks in third person using your character's name: "Barry need heal".
+Every voice has its own vocabulary and grammar, and reacts differently depending on whether you asked a question, gave a command, made a suggestion, or shouted something.
 
-Your race is detected automatically. Gutterspeak is invented. The Thalassian phrases are from memory and unchecked.
+**Races** (normal and thick accent, picked automatically from your character):
+- **Orc** — "me" speech, clipped commands. "okay" → "dabu"
+- **Troll** — patois, double negatives ("don't know nuttin'"). "luck" → "juju"
+- **Tauren** — formal, long pauses. "tomorrow" → "when the sun rises again"
+- **Skyborne Elf** — no contractions, dramatic phrasing. "annoying" → "tiresome"
+- **Undead** — three accents: normal (locked jaw), thick ("Gutterspeak", clicks and clacks — invented for this addon, not real lore), and apothecary (Royal Apothecary Society)
+
+**Classes** (available to any race; pick one per chat channel in settings):
+Warrior, Paladin, Hunter, Rogue, Priest, Shaman, Mage, Warlock, and Druid (out of form).
+
+**Forms** (only shown for classes that have them; override the race voice automatically while shapeshifted):
+- **Druid:** Bear (speaks in third person using your character's name, e.g. "Barry need heal"), Cat, aquatic Walrus, and travel form (Cat, or Chicken if you're a Skyborne Elf)
+- **Shaman:** Ghost Wolf
+
+The Thalassian (Skyborne) phrases are from memory and unchecked.
 
 ## Settings
 
 Click the bear on the minimap, or type `/hic`. Right-click the bear to turn the addon on or off.
 
-For each channel you can turn the accent on or off and pick a voice: **Auto** (druid form, else race), **Always my race**, or a fixed voice. Guild chat is off by default. Numbered channels `/1`–`/3` are on and `/4`–`/10` (such as an OOC channel on `/6`) are off; toggle them in the settings window.
+- **Per channel:** turn the accent on/off and pick a voice — **Auto** (your form if shapeshifted, else your race), **Always my race**, or any fixed voice (including classes). Guild chat is off by default. `/1`–`/3` are on, `/4`–`/10` (e.g. an OOC channel on `/6`) are off — toggle any of them here.
+- **Out of character:** start a message with `(` or `//` to send it untouched.
+- **Custom words:** add your own word/phrase replacements — see below.
 
-Start a message with `(` or `//` to send it as is.
+### Custom words
 
-You can add your own word/phrase substitutions in the settings window ("Custom words"): enter what to replace and what to replace it with, and choose where it applies — your race voice, your class voice, a form/nickname voice, only out-of-character `(...)` lines, or always. Entries are listed with a remove button and are included in `/hic export`.
+Type what you want replaced and what to replace it with, then pick where it applies: your race voice, your class voice, a form/nickname voice, out-of-character `(...)` lines only, or always. These run *before* any voice's own rules, so your replacement always wins — a voice can't quietly swap it back. Entries are listed with a remove button and are included in `/hic export`.
 
 ## Commands
 
-- `/hic on|off`, `/hic status`, `/hic help`
-- `/hic race <auto|orc|troll|tauren|undead|skyborne|bear|cat|walrus|chicken>`
-- `/hic level <normal|thick|apothecary>`
-- `/hic channel <say|yell|party|raid|guild|officer|whisper|instance|emote|1-10> [on|off]`
-- `/hic voice <channel> <auto|race|voice>` (channel `1`–`10` works too)
-- `/hic forms [on|off]`, `/hic guild [on|off]`, `/hic ic [on|off]`
-- `/hic test <text>`
-- `/hic feedback [on|off]`, `/hic flag [note]`, `/hic export`, `/hic clear`
+| Command | Does |
+|---|---|
+| `/hic on` / `off` / `status` / `help` | Turn the addon on/off, or check status |
+| `/hic race <auto\|orc\|troll\|tauren\|undead\|skyborne\|bear\|cat\|walrus\|chicken>` | Set your race/form accent |
+| `/hic level <normal\|thick\|apothecary>` | Set accent strength |
+| `/hic channel <say\|yell\|party\|raid\|guild\|officer\|whisper\|instance\|emote\|1-10> [on\|off]` | Toggle a channel |
+| `/hic voice <channel> <auto\|race\|voice>` | Set a channel's voice (channel `1`–`10` also works) |
+| `/hic forms [on\|off]` | Toggle automatic form voices |
+| `/hic guild [on\|off]`, `/hic ic [on\|off]` | Toggle guild chat, Azeroth-word conversion |
+| `/hic test <text>` | Preview a translation without sending it |
+| `/hic feedback [on\|off]`, `/hic flag [note]`, `/hic export`, `/hic clear` | See "Help improve the addon" below |
 
 ## Help improve the addon (optional, off by default)
 
-Turn on "Help improve the addon" in settings. While on, the addon saves **word counts only** to your own saved variables: words you type, plus words in public say, yell and channel chat. It never saves sentences, player names, whispers, party, raid or guild chat.
+Turn on "Help improve the addon" in settings. While on, it saves **word counts only** to your own saved variables — words you type in public say/yell/channel chat. It never saves full sentences, player names, whispers, party, raid, or guild chat.
 
 - `/hic flag` marks your last line as a bad translation.
-- `/hic export` shows a block to copy. Paste it into a "Slang submission" issue on GitHub. Nothing is sent automatically; WoW addons cannot use the network.
+- `/hic export` shows a block to copy into a "Slang submission" issue on GitHub. Nothing is sent automatically — WoW addons can't use the network.
 - `/hic clear` deletes everything saved.
 
-Maintainers run `tools/propose.sh <issue numbers>`. It builds a report, runs the tests and opens a PR for review. Nothing merges on its own.
+Maintainers run `tools/propose.sh <issue numbers>` to turn submissions into a tested PR; nothing merges on its own.
 
 Check your game's addon rules before turning this on. The beta client may not load saved variables (bug 34 on ClassicWoWCommunity/forever-bugs), so settings and saved feedback can reset on relog.
 
 ## Changelog
 
+- **1.9.2:** README rewritten for readability (quick TL;DR up top, Commands/Layout as tables, Voices section now also documents all nine class voices, which were previously missing from the docs). Added `CURSEFORGE.md` with ready-to-paste CurseForge project page field values. Settings UI: the custom word/phrase section now explains what it does and that it always overrides a voice's own rules, with extra spacing added so the longer text doesn't crowd the fields below it. Fixed four voices where a "kill X" line read with broken word order after swapping (e.g. Priest's "end their suffering the boss", Troll's "send ta Bwonsamdi da boss", Druid's "return to the earth the boss", Ghost Wolf's "take as prey the boss") — all now read as correct sentences.
 - **1.9.1:** Custom word/phrase substitutions now always win: they're applied before the global lexicon and before a voice's own grammar, and are shielded (the same mechanism that protects item links and color codes) so a voice can no longer silently re-swap your override afterward. The sentence-type framework (question/exclamation/command/suggestion phrasing) is now wired into every remaining voice, not just Orc, Tauren and Troll — all races, all nine classic classes, and all forms (Bear, Cat, Chicken, Walrus, Ghost Wolf) react differently depending on how a line is phrased. Login now prints a one-line reminder: "Type /hic help for commands." Profiled `E.Speak`: ~0.2ms for a typical chat line and ~2.5ms worst case for a 250-character line across every voice, so there's no meaningful lag from this addon; a single dropped message is far more likely to be Blizzard's own chat flood throttle than anything in this addon, since the chat hook runs fully synchronously with no yield points.
 - **1.9.0:** Golden-corpus regression test (`tests/samples.lua`, now run in CI) covers every race/class/form voice against 70 realistic chat lines and checks for empty output, bad spacing, broken `|c`/`|H` escape sequences, repeated words, and "a"/"an" mistakes. New sentence-type framework in the Loom engine (`E.SentenceType`, `E.ApplySentenceStyle`): Orc, Tauren and Troll now react differently to a question, an exclamation, a command, or a suggestion ("Let's go" -> Orc "To battle"), instead of only ever doing word-for-word swaps.
 - **1.8.1:** Minimap button icon is now masked circular (it was showing as a square).
@@ -72,8 +94,16 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 ## Layout
 
-`Loom/` engine, `Lexicon/` word lists, `Voices/` one file per voice, `Data/` settings and feedback, `Chat/` chat hook and commands, `Interface/` window and minimap button, `tools/` community report scripts.
+| Folder | What's in it |
+|---|---|
+| `Loom/` | The engine — tokenizing, dictionary lookups, grammar rules, sentence-type styling |
+| `Lexicon/` | Shared word lists (modern → Azeroth terms) |
+| `Voices/` | One file per voice (race, class, or form) |
+| `Data/` | Settings, custom words, feedback storage |
+| `Chat/` | Chat box hook and slash commands |
+| `Interface/` | Settings window and minimap button |
+| `tools/` | Scripts maintainers use to turn community reports into PRs |
 
-Tests: `lua5.1 tests/run.lua`
+Tests: `lua5.1 tests/run.lua` (unit/regression) and `lua5.1 tests/samples.lua` (golden-corpus audit).
 
 All code is original. EzAccent, TrollChat and SpeakDaTroll inspired the idea only.

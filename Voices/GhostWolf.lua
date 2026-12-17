@@ -31,7 +31,7 @@ local words = E.Compile({
   { "everyone", "the whole pack" }, { "people", "pack" }, { "guys", "pack" }, { "group", "pack" },
   { "home", "the spirit plains" }, { "house", "the spirit plains" }, { "fast", "swift as the wind" },
   { "quickly", "swift as the wind" }, { "run", "race the wind" }, { "walk", "pace the wind" },
-  { "fight", "howl for battle" }, { "kill", "take as prey" }, { "angry", "snarling" }, { "mad", "snarling" },
+  { "fight", "howl for battle" }, { "kill", "prey upon" }, { "angry", "snarling" }, { "mad", "snarling" },
   { "happy", "howling with joy" }, { "tired", "spirit-worn" }, { "weary", "spirit-worn" },
   { "gold", "trinkets" }, { "coin", "trinkets" }, { "money", "trinkets" },
   { "hurry", "run with the wind" }, { "afraid", "spirit-shaken" }, { "scared", "spirit-shaken" },

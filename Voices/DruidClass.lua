@@ -28,7 +28,7 @@ local normal = E.Compile({
   { "friend", "kin of the wild" }, { "friends", "kin of the wild" }, { "enemy", "the blighted" }, { "enemies", "the blighted" },
   { "everyone", "all the grove" }, { "people", "kin" }, { "home", "the grove" }, { "house", "the grove" },
   { "fast", "swift as the wind through leaves" }, { "quickly", "swift as the wind through leaves" },
-  { "run", "race the wind" }, { "fight", "defend the balance" }, { "kill", "return to the earth" },
+  { "run", "race the wind" }, { "fight", "defend the balance" }, { "kill", "fell" },
   { "angry", "stormy" }, { "mad", "stormy" }, { "happy", "in full bloom" }, { "tired", "wilted" }, { "weary", "wilted" },
   { "gold", "offerings" }, { "money", "offerings" }, { "hurry", "swiftly, kin" }, { "afraid", "unsettled" }, { "scared", "unsettled" },
 })

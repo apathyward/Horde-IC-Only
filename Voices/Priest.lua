@@ -26,7 +26,7 @@ local normal = E.Compile({
   { "friend", "kindred spirit" }, { "friends", "kindred spirits" }, { "enemy", "the troubled soul" }, { "enemies", "the troubled souls" },
   { "everyone", "all souls here" }, { "people", "the faithful" }, { "home", "the sanctuary" }, { "house", "the sanctuary" },
   { "fast", "swift" }, { "quickly", "swiftly" }, { "run", "hasten" }, { "fight", "stand firm" },
-  { "kill", "end their suffering" }, { "angry", "troubled" }, { "mad", "troubled" }, { "happy", "at peace" },
+  { "kill", "grant peace to" }, { "angry", "troubled" }, { "mad", "troubled" }, { "happy", "at peace" },
   { "tired", "weary in spirit" }, { "weary", "weary in spirit" }, { "gold", "offerings" }, { "money", "offerings" },
   { "hurry", "swiftly, now" }, { "afraid", "uneasy" }, { "scared", "uneasy" },
 })

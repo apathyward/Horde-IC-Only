@@ -77,7 +77,7 @@ local thick = E.Compile({
   { "humans", "pinkskins" }, { "human", "pinkskin" },
   { "magic", "juju" }, { "spell", "juju" }, { "spells", "juju" }, { "curse", "hex" }, { "ghost", "spirit" },
   { "god", "loa" }, { "gods", "loa" }, { "die", "meet Bwonsamdi" }, { "died", "met Bwonsamdi" },
-  { "dead", "wit' Bwonsamdi" }, { "kill", "send ta Bwonsamdi" }, { "stupid", "dumb as a murloc" },
+  { "dead", "wit' Bwonsamdi" }, { "kill", "waste" }, { "stupid", "dumb as a murloc" },
   { "idiot", "murloc-brain" }, { "soon", "soon come" }, { "strong", "mighty" }, { "tomorrow", "next sun" },
   { "enemy", "enemy o' da tribe" }, { "afraid", "fearin'" }, { "scared", "fearin'" },
 })

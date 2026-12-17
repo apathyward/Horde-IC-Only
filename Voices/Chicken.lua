@@ -32,7 +32,7 @@ local words = E.Compile({
   { "scared", "in a flap" }, { "afraid", "in a flap" }, { "nervous", "in a flap" }, { "angry", "ruffled" },
   { "mad", "ruffled" }, { "crazy", "scatterbrained" }, { "stupid", "bird-brained" }, { "foolish", "bird-brained" },
   { "idiot", "bird-brain" }, { "fox", "fox!" }, { "enemy", "fox" }, { "enemies", "foxes" }, { "danger", "hawk overhead" },
-  { "dangerous", "hawk-infested" }, { "kill", "peck to bits" }, { "fight", "scrap" },
+  { "dangerous", "hawk-infested" }, { "kill", "peck apart" }, { "fight", "scrap" },
   { "home", "coop" }, { "house", "coop" }, { "hut", "coop" }, { "bed", "nest" }, { "sleep", "roost" },
   { "tired", "ready to roost" }, { "weary bones", "tired bones" }, { "weary", "ready to roost" },
   { "mom", "mother hen" }, { "dad", "rooster" }, { "boss", "rooster" }, { "leader", "rooster" },
