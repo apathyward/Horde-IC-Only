@@ -38,7 +38,7 @@ local thick = E.Compile({
   { "going to", "shall" }, { "want to", "wish to" },
 })
 
-local preface = { "By the Light,", "The Light wills it:", "In the Light's name," }
+local preface = { "By the Light,", "The Light wills it:", "In the Light's name,", "As the Sunwalkers teach," }
 
 ns.RegisterVoice({
   key = "paladin", label = "Paladin", raceTokens = {}, levels = { "normal", "thick" },

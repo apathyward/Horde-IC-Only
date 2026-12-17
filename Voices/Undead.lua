@@ -68,7 +68,7 @@ local function normalSpeech(text, ctx)
   end)
   if ctx.extras then
     if math.random() < 0.3 then s = stutter(s) end
-    if math.random() < 0.7 then
+    if math.random() < 0.3 then
       if not E.EndsWithMark(s) then s = s .. "." end
       s = s .. " " .. E.Pick(strains)
     end

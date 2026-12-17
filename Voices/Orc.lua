@@ -101,7 +101,7 @@ local function terse(s, chance)
   return s
 end
 
-local openers = { "Hrm.", "Hmph.", "Bah." }
+local openers = { "Tch.", "Hmph.", "Bah." }
 
 ns.RegisterVoice({
   key = "orc", label = "Orc", raceTokens = { "Orc" }, levels = { "normal", "thick" },

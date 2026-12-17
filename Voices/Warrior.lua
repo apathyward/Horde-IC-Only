@@ -36,7 +36,7 @@ local thick = E.Compile({
   { "going to", "gonna" }, { "want to", "wanna" }, { "that is", "that's" }, { "it is", "it's" },
 })
 
-local openers = { "Hrgh.", "Hah!", "Scars and all," }
+local openers = { "Hah!", "Scars and all,", "By the blood," }
 
 ns.RegisterVoice({
   key = "warrior", label = "Warrior", raceTokens = {}, levels = { "normal", "thick" },

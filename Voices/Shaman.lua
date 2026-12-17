@@ -39,6 +39,8 @@ local thick = E.Compile({
   { "going to", "shall" }, { "want to", "wish to" },
 })
 
+local preface = { "As the Earthen Ring teaches,", "By earth and fire,", "The ancestors whisper:" }
+
 ns.RegisterVoice({
   key = "shaman", label = "Shaman", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
@@ -47,6 +49,9 @@ ns.RegisterVoice({
     s = E.Apply(s, E.Nicknames("shaman"))
     if level == "thick" then s = E.Apply(s, thick) end
     s = E.Tidy(s)
+    if ctx.extras and level == "thick" and math.random() < 0.15 then
+      s = E.Pick(preface) .. " " .. s:sub(1, 1):lower() .. s:sub(2)
+    end
     return s
   end,
 })

@@ -40,9 +40,9 @@ local words = E.Compile({
 local closers = {
   ["!"] = { "*howls*", "Aooooo!", "*bares teeth to the wind*" },
   ["?"] = { "*ears perk to the wind*", "*tilts head*" },
-  ["."] = { "The wind sighs.", "Hrrr.", "*ghostly howl*", "The spirits stir." },
+  ["."] = { "The wind sighs.", "*ghostly howl*", "The spirits stir." },
 }
-local openers = { "Hrrr.", "The wind whispers.", "The spirits stir." }
+local openers = { "The wind whispers.", "The spirits stir.", "The ancestors listen." }
 
 ns.RegisterVoice({
   key = "ghostwolf", label = "Ghost Wolf form", raceTokens = {}, levels = { "normal", "thick" },

@@ -38,6 +38,8 @@ local thick = E.Compile({
   { "please", "if the balance allows" }, { "going to", "shall" }, { "want to", "wish to" },
 })
 
+local preface = { "As the Druids of the Claw teach,", "As the seasons turn,", "The Wilds remember:" }
+
 ns.RegisterVoice({
   key = "druidclass", label = "Druid (out of form)", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
@@ -46,6 +48,9 @@ ns.RegisterVoice({
     s = E.Apply(s, E.Nicknames("druidclass"))
     if level == "thick" then s = E.Apply(s, thick) end
     s = E.Tidy(s)
+    if ctx.extras and level == "thick" and math.random() < 0.15 then
+      s = E.Pick(preface) .. " " .. s:sub(1, 1):lower() .. s:sub(2)
+    end
     return s
   end,
 })
