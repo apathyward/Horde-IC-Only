@@ -12,6 +12,7 @@ local defaults = {
   minimap = { hide = false, angle = 215 },
   channelVoice = {},
   feedback = { enabled = false, words = {}, flags = {}, count = 0 },
+  custom = { list = {}, nextId = 1 },
 }
 
 local function fill(dst, src)

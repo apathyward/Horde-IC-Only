@@ -41,7 +41,7 @@ local thick = E.Compile({
 local preface = { "By the Light,", "The Light wills it:", "In the Light's name,", "As the Sunwalkers teach," }
 
 ns.RegisterVoice({
-  key = "paladin", label = "Paladin", raceTokens = {}, levels = { "normal", "thick" },
+  key = "paladin", label = "Paladin", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)

@@ -206,7 +206,7 @@ local function apothecarySpeech(text, ctx)
 end
 
 ns.RegisterVoice({
-  key = "undead", label = "Undead", raceTokens = { "Scourge", "Undead" },
+  key = "undead", label = "Undead", kind = "race", raceTokens = { "Scourge", "Undead" },
   levels = { "normal", "thick", "apothecary" },
   levelNotes = { normal = "Locked jaw", thick = "Gutterspeak (clicks and clacks)", apothecary = "Royal Apothecary Society" },
   translate = function(text, level, ctx)

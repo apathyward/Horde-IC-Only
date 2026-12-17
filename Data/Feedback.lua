@@ -56,6 +56,11 @@ function ns.BuildExport()
   for _, fl in ipairs(f.flags) do
     lines[#lines + 1] = ("f %s | %s | %s | %s"):format(clean(fl.voice or "?"), clean(fl.src), clean(fl.out), clean(fl.note or ""))
   end
+  if ns.ListCustomWords then
+    for _, e in ipairs(ns.ListCustomWords()) do
+      lines[#lines + 1] = ("c %s | %s | %s"):format(clean(e.category), clean(e.from), clean(e.to))
+    end
+  end
   return table.concat(lines, "\n")
 end
 

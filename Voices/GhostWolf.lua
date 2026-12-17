@@ -45,7 +45,7 @@ local closers = {
 local openers = { "The wind whispers.", "The spirits stir.", "The ancestors listen." }
 
 ns.RegisterVoice({
-  key = "ghostwolf", label = "Ghost Wolf form", raceTokens = {}, levels = { "normal", "thick" },
+  key = "ghostwolf", label = "Ghost Wolf form", kind = "form", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local s = E.Apply(text, words)
     s = E.Apply(s, E.Nicknames("ghostwolf"))

@@ -39,7 +39,7 @@ local thick = E.Compile({
 })
 
 ns.RegisterVoice({
-  key = "mage", label = "Mage", raceTokens = {}, levels = { "normal", "thick" },
+  key = "mage", label = "Mage", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)

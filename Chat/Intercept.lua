@@ -39,7 +39,12 @@ function ns.ProcessInput(raw, chatType, channelNum)
     end
   end
   if not ctype or not d.channels[ctype] then return raw end
-  if body == "" or body:sub(1, 1) == "(" or body:sub(1, 2) == "//" then return raw end
+  if body == "" or body:sub(1, 2) == "//" then return raw end
+  if body:sub(1, 1) == "(" then
+    local out = ns.ApplyCustomOoc and ns.ApplyCustomOoc(body) or body
+    if out == body then return raw end
+    return prefix .. out
+  end
   local voice = ns.ActiveVoice(ctype)
   if not voice then return raw end
 

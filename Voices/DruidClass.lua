@@ -41,7 +41,7 @@ local thick = E.Compile({
 local preface = { "As the Druids of the Claw teach,", "As the seasons turn,", "The Wilds remember:" }
 
 ns.RegisterVoice({
-  key = "druidclass", label = "Druid (out of form)", raceTokens = {}, levels = { "normal", "thick" },
+  key = "druidclass", label = "Druid (out of form)", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)

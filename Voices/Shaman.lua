@@ -42,7 +42,7 @@ local thick = E.Compile({
 local preface = { "As the Earthen Ring teaches,", "By earth and fire,", "The ancestors whisper:" }
 
 ns.RegisterVoice({
-  key = "shaman", label = "Shaman", raceTokens = {}, levels = { "normal", "thick" },
+  key = "shaman", label = "Shaman", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)

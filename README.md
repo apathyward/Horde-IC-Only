@@ -26,6 +26,8 @@ For each channel you can turn the accent on or off and pick a voice: **Auto** (d
 
 Start a message with `(` or `//` to send it as is.
 
+You can add your own word/phrase substitutions in the settings window ("Custom words"): enter what to replace and what to replace it with, and choose where it applies — your race voice, your class voice, a form/nickname voice, only out-of-character `(...)` lines, or always. Entries are listed with a remove button and are included in `/hic export`.
+
 ## Commands
 
 - `/hic on|off`, `/hic status`, `/hic help`
@@ -51,6 +53,7 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 ## Changelog
 
+- **1.8.0:** Custom word/phrase substitutions: add your own replacements in settings, gated by category (race, class, form/nickname, out-of-character only, or always) so they apply exactly where you'd expect; listed with removal and included in `/hic export`. Race, accent level and per-channel voice pickers are now proper dropdown menus instead of click-to-cycle buttons.
 - **1.6.1:** Deeper form voices. Bear drops "to" in infinitives ("need to eat" -> "need eat") and drops "will"/"shall". Cat, Walrus and Chicken get haughty/laid-back/jumpy hedging phrases. Fixed a long-standing bug: "sure" was always rewritten to "indeed", breaking "I'm not sure" into "I'm not indeed" in every voice; "not sure"/"I'm sure" are now handled correctly.
 - **1.6.0:** Deeper race voices. Orc thick occasionally drops a leading subject for clipped commands ("Me need help" -> "Need help"). Troll gets patois double negatives ("don't know nuttin'"). Tauren gets more formal/subjunctive phrasing ("were I in your place"). Skyborne gets a few dramatic-fronted phrases ("scarcely can I credit"). Fixed a bug where Skyborne's "wait" swap broke sentences like "I would wait".
 - **1.5.5:** Small fixes: Bear greetings and "how are you", Troll "going to the", Chicken "weary bones".

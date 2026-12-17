@@ -46,7 +46,7 @@ local function terse(s, chance)
 end
 
 ns.RegisterVoice({
-  key = "hunter", label = "Hunter", raceTokens = {}, levels = { "normal", "thick" },
+  key = "hunter", label = "Hunter", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)

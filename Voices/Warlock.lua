@@ -41,7 +41,7 @@ local thick = E.Compile({
 local chuckles = { "Heh heh.", "A pleasant arrangement.", "The pact is pleased." }
 
 ns.RegisterVoice({
-  key = "warlock", label = "Warlock", raceTokens = {}, levels = { "normal", "thick" },
+  key = "warlock", label = "Warlock", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)

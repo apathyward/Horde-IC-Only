@@ -61,7 +61,7 @@ local lines = {
 }
 
 ns.RegisterVoice({
-  key = "chicken", label = "Chicken (travel form)", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
+  key = "chicken", label = "Chicken (travel form)", kind = "form", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
   translate = function(text, level, ctx)
     local isThick = level == "thick"
     local s = E.Apply(text, words)

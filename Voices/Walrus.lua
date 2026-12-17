@@ -54,7 +54,7 @@ local lines = {
 }
 
 ns.RegisterVoice({
-  key = "walrus", label = "Walrus (aquatic form)", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
+  key = "walrus", label = "Walrus (aquatic form)", kind = "form", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
   translate = function(text, level, ctx)
     local s = E.Apply(text, words)
     s = E.Apply(s, E.Nicknames("walrus"))

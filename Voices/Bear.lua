@@ -118,7 +118,7 @@ local closers = { "Rawr.", "*growl*", "*huffs*", "*grunts*" }
 local openers = { "*grunts*", "Rawr.", "*huffs*" }
 
 ns.RegisterVoice({
-  key = "bear", label = "Bear form", raceTokens = {}, levels = { "normal" }, allLower = true,
+  key = "bear", label = "Bear form", kind = "form", raceTokens = {}, levels = { "normal" }, allLower = true,
   translate = function(text, _, ctx)
     local name = myName()
     keep[name:lower()] = true

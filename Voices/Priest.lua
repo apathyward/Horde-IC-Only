@@ -39,7 +39,7 @@ local thick = E.Compile({
 local blessings = { "Peace be with you.", "May the spirits watch over you.", "Blessed be." }
 
 ns.RegisterVoice({
-  key = "priest", label = "Priest", raceTokens = {}, levels = { "normal", "thick" },
+  key = "priest", label = "Priest", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)

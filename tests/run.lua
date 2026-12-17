@@ -331,4 +331,73 @@ local bd = E.Speak("bear", "normal", "i need to eat", 255, { ic = false }); chec
 local ns2 = E.Speak("undead", "normal", "i'm not sure", 255, { ic = false }); check("not sure stays sensible", not ns2:find("not indeed"), ns2)
 local ct = E.Speak("cat", "thick", "i will go", 255, { ic = false }); check("cat i will reads", ct:find("deign to go"), ct)
 
+-- custom word/phrase substitutions: validation, functional category gating, export
+do
+  check("orc is a race voice", ns.VoiceKind("orc") == "race")
+  check("warrior is a class voice", ns.VoiceKind("warrior") == "class")
+  check("bear is a form voice", ns.VoiceKind("bear") == "form")
+
+  local ok, id = ns.AddCustomWord("", "something", "other")
+  check("rejects empty from", ok == false, id)
+  ok, id = ns.AddCustomWord("something", "", "other")
+  check("rejects empty to", ok == false, id)
+  ok, id = ns.AddCustomWord("gizmo", "trinket", "nosuchcategory")
+  check("rejects unknown category", ok == false, id)
+
+  ok = ns.AddCustomWord("gizmo", "sprocket-bit", "race")
+  check("accepts race entry", ok == true)
+  ok = ns.AddCustomWord("gizmo", "sprocket-bit", "race")
+  check("rejects duplicate in same category", ok == false)
+  ok = ns.AddCustomWord("gizmo", "trinket", "class")
+  check("same word, different category is fine", ok == true)
+  ok = ns.AddCustomWord("stormtalon", "windrider", "nickname")
+  check("accepts nickname entry", ok == true)
+  ok = ns.AddCustomWord("thingamajig", "contraption", "other")
+  check("accepts other entry", ok == true)
+  local oocId
+  ok, oocId = ns.AddCustomWord("floob", "glorp", "ooc")
+  check("accepts ooc entry", ok == true)
+
+  check("list has 5 entries", #ns.ListCustomWords() == 5)
+
+  -- race-category word only fires while speaking as a race voice
+  check("race word fires for orc", E.Speak("orc", "normal", "gizmo", 255, { ic = false }):lower():find("sprocket"))
+  check("race word silent for warrior", not E.Speak("warrior", "normal", "gizmo", 255, { ic = false }):lower():find("sprocket"))
+  -- class-category word only fires while speaking as a class voice
+  check("class word fires for warrior", E.Speak("warrior", "normal", "gizmo", 255, { ic = false }):lower():find("trinket"))
+  check("class word silent for orc", not E.Speak("orc", "normal", "gizmo", 255, { ic = false }):lower():find("trinket"))
+  -- nickname-category word only fires while speaking as a form voice
+  check("nickname word fires for bear", E.Speak("bear", "normal", "stormtalon", 255, { ic = false }):lower():find("windrider"))
+  check("nickname word silent for orc", not E.Speak("orc", "normal", "stormtalon", 255, { ic = false }):lower():find("windrider"))
+  -- other-category word fires regardless of voice
+  check("other word fires for orc", E.Speak("orc", "normal", "thingamajig", 255, { ic = false }):lower():find("contraption"))
+  check("other word fires for bear", E.Speak("bear", "normal", "thingamajig", 255, { ic = false }):lower():find("contraption"))
+
+  -- ooc-category word only fires on a parenthetical line, which otherwise bypasses translation
+  ns.GetDB().enabled = true
+  ns.GetDB().channels.SAY = true
+  local poo = ns.ProcessInput("(floob is here)", "SAY")
+  check("ooc word fires in parens", poo:lower():find("glorp"), poo)
+  local poo2 = ns.ProcessInput("(gizmo is here)", "SAY")
+  check("race word silent in parens", poo2 == "(gizmo is here)", poo2)
+  local poo3 = ns.ProcessInput("floob the dead walk", "SAY")
+  check("ooc word silent outside parens", not poo3:lower():find("glorp"), poo3)
+
+  -- removal
+  check("remove existing id", ns.RemoveCustomWord(oocId) == true)
+  check("remove unknown id is a no-op", ns.RemoveCustomWord(999999) == false)
+  check("list shrank by one", #ns.ListCustomWords() == 4)
+  check("removed word no longer fires", not E.Speak("orc", "normal", "floob", 255, { ic = false }):lower():find("glorp"))
+
+  local exp = ns.BuildExport()
+  check("export includes custom words", exp:find("\nc race | gizmo | sprocket%-bit"), exp)
+
+  -- clean up so later test runs (and other test files, if any) start fresh
+  local remaining = ns.ListCustomWords()
+  while #remaining > 0 do
+    ns.RemoveCustomWord(remaining[1].id)
+  end
+  check("list cleared", #ns.ListCustomWords() == 0)
+end
+
 if fails == 0 then print("All tests passed") else os.exit(1) end
