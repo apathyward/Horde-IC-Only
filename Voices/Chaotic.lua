@@ -1,0 +1,85 @@
+-- Chaotic: a personality voice, selectable instead of a race/class/form on any channel.
+-- Gleeful, unhinged, treats everything like a joke it's dying to tell you the punchline of.
+-- Normal: a giggle here and there. Thick: cackles everywhere, nothing is taken seriously.
+local _, ns = ...
+local E = ns.Loom
+
+local normal = E.Compile({
+  { "hello there", "well helloooo there" }, { "hello", "well helloooo" }, { "hi", "heyyy" },
+  { "greetings", "oh look who it is" }, { "goodbye", "ta-ta" }, { "farewell", "toodle-oo" }, { "bye", "byyyee" },
+  { "how are you", { "oh, I'm a riot", "never better, truly", "feeling delightfully unhinged", "fantastic, chaos agrees with me", "wonderful, who's laughing now" } },
+  { "how are you today", { "oh, I'm a riot today", "never better today, truly", "feeling delightfully unhinged today", "fantastic today, chaos agrees with me", "wonderful today, who's laughing now" } },
+  { "how are you doing", { "oh, I'm a riot", "never better, truly", "feeling delightfully unhinged", "fantastic, chaos agrees with me", "wonderful, who's laughing now" } },
+  { "how's it going", { "oh, I'm a riot", "never better, truly", "feeling delightfully unhinged", "fantastic, chaos agrees with me", "wonderful, who's laughing now" } },
+  { "what's up", { "oh, just stirring the pot", "plotting something delightful", "nothing, yet", "the usual mayhem", "a little chaos, nothing major" } },
+  { "what is up", { "oh, just stirring the pot", "plotting something delightful", "nothing, yet", "the usual mayhem", "a little chaos, nothing major" } },
+  { "nice to meet you", { "ooh, fresh blood", "a new playmate, how fun", "delighted, truly", "oh, this'll be good", "wonderful, a new audience" } },
+  { "pleased to meet you", { "ooh, fresh blood", "a new playmate, how fun", "delighted, truly", "oh, this'll be good", "wonderful, a new audience" } },
+  { "my name is", { "they call me", "the name's", "you can call me", "folks know me as", "it's" } },
+  { "yes", "ohhh yes" }, { "aye", "ohhh yes" }, { "ok", "sure, why not, let's go" }, { "okay", "sure, why not, let's go" },
+  { "very well", "oh, very well then" }, { "alright", "alright, alright" }, { "all right", "alright, alright" },
+  { "sure", "but of course" }, { "indeed", "but of course" }, { "no", "no? wrong answer" },
+  { "thank you", "oh, you flatter me" }, { "thanks", "much obliged" },
+  { "sorry", "oops, my mistake, truly" }, { "my apologies", "oops, my mistake, truly" },
+  { "good luck", "you'll need it" }, { "see you later", "until next time" },
+  { "wow", "oh, delightful" }, { "ha", "ha" }, { "ha ha", "ha ha" }, { "heh", "heh" },
+  { "friend", "partner in crime" }, { "friends", "partners in crime" },
+  { "enemy", "the best part of the joke" }, { "enemies", "the best parts of the joke" },
+  { "everyone", "the whole audience" }, { "people", "the audience" },
+  { "home", "my little hideout" }, { "house", "my little hideout" },
+  { "fast", "faster than the punchline" }, { "quickly", "faster than the punchline" },
+  { "run", "scramble" }, { "fight", "the fun part" }, { "kill", "finish the bit" },
+  { "angry", "delightfully cross" }, { "mad", "delightfully cross" }, { "happy", "giddy" },
+  { "tired", "worn out from all the fun" }, { "weary", "worn out from all the fun" },
+  { "gold", "chips for the game" }, { "money", "chips for the game" }, { "hurry", "chop chop, show's starting" },
+  { "afraid", "deliciously on edge" }, { "scared", "deliciously on edge" },
+  { "plan", "little scheme" }, { "plans", "little schemes" }, { "boss", "punchline" }, { "champion", "punchline" },
+})
+
+local thick = E.Compile({
+  { "i am", "oh, I am," }, { "i will", "oh, I will," }, { "that is", "that is, truly," },
+  { "serious", "hilarious" }, { "important", "hilarious, frankly" },
+})
+
+local laughs = { "HAHAHA", "hehehe", "ahahaha", "*cackles*" }
+local openers = { "Oh, this is good.", "Ladies and gentlemen.", "*giggles*" }
+
+local sentenceStyles = {
+  question = { tail = { "hehehe?", "isn't that funny?" }, chance = 0.3 },
+  exclamation = { tail = { "HAHAHA!", "best joke all day!" }, chance = 0.3 },
+  suggestive = { lead = { "Ooh, here's an idea, let's", "Why not, let's" }, chance = 0.3 },
+  imperative = { tail = { "or else it's not funny anymore.", "HAHA, go on!" }, chance = 0.25 },
+}
+
+-- Tone only: no word swaps, just the lead/tail/opener flavor plus the occasional laugh dropped
+-- in. Used both at the end of a full Chaotic translation and, layered on top of another voice,
+-- on its already-translated text.
+local function applyTone(s, kind, level, ctx)
+  if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
+  if ctx.extras and math.random() < (level == "thick" and 0.35 or 0.15) then
+    if not E.EndsWithMark(s) then s = s .. "." end
+    s = s .. " " .. E.Pick(laughs) .. "!"
+  end
+  if ctx.extras and level == "thick" and math.random() < 0.15 then
+    s = E.Pick(openers) .. " " .. s
+  end
+  return s
+end
+
+ns.RegisterVoice({
+  key = "chaotic", label = "Chaotic", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  disclaimer = "Chaotic rewrites your message with manic glee and bursts of laughter as your main voice - check the preview, since it can come across as unhinged or threatening out of context, and group chat is not the place to find out the hard way. Layered on top of a race/class voice, it only adds the occasional laugh, lead/tail and giddy opener.",
+  translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
+    local s = E.Apply(text, E.Uncontract)
+    s = E.Apply(s, normal)
+    s = E.Apply(s, E.Nicknames("chaotic"))
+    if level == "thick" then s = E.Apply(s, thick) end
+    s = applyTone(s, kind, level, ctx)
+    return E.Tidy(s)
+  end,
+  overlay = function(s, level, ctx)
+    local kind = E.SentenceType(s)
+    return E.Tidy(applyTone(s, kind, level, ctx))
+  end,
+})

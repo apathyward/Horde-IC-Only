@@ -69,11 +69,15 @@ function ns.ClearFeedback()
   f.words, f.flags, f.count = {}, {}, 0
 end
 
+-- WoW can't open a browser or make a line of text clickable, so "submit it" means: copy this
+-- URL (a direct link to the pre-filled issue form) into your browser's address bar yourself.
+local EXPORT_URL = "https://github.com/apathyward/Horde-IC-Only/issues/new?template=slang-submission.yml"
+
 local box
 function ns.ShowExport()
   if not box then
     box = CreateFrame("Frame", "HordeICOnlyExport", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-    box:SetSize(420, 300)
+    box:SetSize(420, 350)
     box:SetPoint("CENTER")
     box:SetFrameStrata("DIALOG")
     box:SetBackdrop({
@@ -84,11 +88,31 @@ function ns.ShowExport()
     tinsert(UISpecialFrames, "HordeICOnlyExport")
     local t = box:CreateFontString(nil, "ARTWORK", "GameFontNormal")
     t:SetPoint("TOP", 0, -16)
-    t:SetText("Select all (Ctrl+A), copy (Ctrl+C), paste into a GitHub issue")
+    t:SetText("Select all (Ctrl+A), copy (Ctrl+C), paste into the box below")
     local close = CreateFrame("Button", nil, box, "UIPanelCloseButton")
     close:SetPoint("TOPRIGHT", -4, -4)
+
+    -- Submission link: a single-line, click-to-select-all box, since WoW's chat frame is the
+    -- only place a real hyperlink can be clicked, and this window isn't one.
+    local linkLabel = box:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    linkLabel:SetPoint("TOPLEFT", 20, -36)
+    linkLabel:SetText("Submit here - copy this link into your browser:")
+    local linkBox = CreateFrame("EditBox", nil, box, "InputBoxTemplate")
+    linkBox:SetSize(380, 20)
+    linkBox:SetPoint("TOPLEFT", 24, -52)
+    linkBox:SetAutoFocus(false)
+    linkBox:SetText(EXPORT_URL)
+    linkBox:SetCursorPosition(0)
+    linkBox:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    linkBox:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
+    linkBox:SetScript("OnMouseUp", function(self) self:HighlightText() end)
+    linkBox:SetScript("OnTextChanged", function(self)
+      -- Read-only in effect: typing in it would only break the link, so put it straight back.
+      if self:GetText() ~= EXPORT_URL then self:SetText(EXPORT_URL); self:HighlightText() end
+    end)
+
     local sf = CreateFrame("ScrollFrame", "HordeICOnlyExportScroll", box, "UIPanelScrollFrameTemplate")
-    sf:SetPoint("TOPLEFT", 20, -40)
+    sf:SetPoint("TOPLEFT", 20, -84)
     sf:SetPoint("BOTTOMRIGHT", -36, 20)
     local eb = CreateFrame("EditBox", nil, sf)
     eb:SetMultiLine(true)

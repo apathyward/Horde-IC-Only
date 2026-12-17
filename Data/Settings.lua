@@ -24,10 +24,23 @@ local function fill(dst, src)
   end
 end
 
+-- One-time rename of a voice key in saved settings (e.g. when a voice is replaced/renamed).
+-- Only touches the three places a voice key is ever stored: the global race/personality pick
+-- and each channel's per-channel override.
+local function renameVoiceKey(db, from, to)
+  if db.race == from then db.race = to end
+  if db.personality == from then db.personality = to end
+  for ch, v in pairs(db.channelVoice) do
+    if v == from then db.channelVoice[ch] = to end
+  end
+end
+
 function ns.GetDB()
   if not ns.db then
     HordeICOnlyDB = HordeICOnlyDB or {}
     fill(HordeICOnlyDB, defaults)
+    -- Sarcastic was replaced by Chaotic (1.12.0): carry over anyone's existing pick.
+    renameVoiceKey(HordeICOnlyDB, "sarcastic", "chaotic")
     ns.db = HordeICOnlyDB
   end
   return ns.db

@@ -12,7 +12,7 @@ Your race is detected automatically, so there's nothing to set up — just talk.
 2. Unzip it into `_forever_/Interface/AddOns/`. The zip already contains a single `HordeICOnly/` folder, so you don't need to rename anything.
 3. Make sure the file ends up at `_forever_/Interface/AddOns/HordeICOnly/HordeICOnly.toc`, then restart the game.
 
-> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `Horde-IC-Only-1.11.0`) to exactly `HordeICOnly` — the folder name has to match the `.toc` file's name or WoW won't load it.
+> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `Horde-IC-Only-1.12.0`) to exactly `HordeICOnly` — the folder name has to match the `.toc` file's name or WoW won't load it.
 
 ## Voices
 
@@ -40,7 +40,7 @@ The Thalassian (Skyborne) phrases are from memory and unchecked.
 - **Cutesy** ⚠️ — giggly, lowercase, diminutive; rewrites heavily
 - **Hype Teammate** ⚠️ — relentlessly upbeat cheerleader; rewrites heavily
 - **Gloomy** ⚠️ — resigned and deflated, always expecting the worst (not a verbatim quote of any character, just that general vibe); rewrites heavily
-- **Sarcastic** ⚠️ — dry, deadpan, "obviously"; rewrites heavily
+- **Chaotic** ⚠️ — manic glee, bursts of laughter, treats everything like a joke; rewrites heavily
 - **Paranoid** ⚠️ — convinced someone's always listening; rewrites heavily
 
 ⚠️ Every personality dramatically changes what you typed, not just the flavor text — the settings UI marks them "(dramatic rewrite)" wherever you pick a voice, as a reminder to check the preview before you send. Picked as the global **Personality overlay** instead (layered on a race/class/form), the effect is much lighter: it only adds openers, leads/tails and punctuation shifts, never its own vocabulary, so the race/class/form voice's words stay intact.
@@ -77,7 +77,7 @@ Type what you want replaced and what to replace it with, then pick where it appl
 Turn on "Help improve the addon" in settings. While on, it saves **word counts only** to your own saved variables — words you type in public say/yell/channel chat. It never saves full sentences, player names, whispers, party, raid, or guild chat.
 
 - `/hic flag` marks your last line as a bad translation.
-- `/hic export` shows a block to copy into a "Slang submission" issue on GitHub. Nothing is sent automatically — WoW addons can't use the network.
+- `/hic export` shows a copyable submission link (`github.com/apathyward/Horde-IC-Only/issues/new?template=slang-submission.yml`) plus a block to paste into it. Nothing is sent automatically — WoW addons can't use the network.
 - `/hic clear` deletes everything saved.
 
 Maintainers run `tools/propose.sh <issue numbers>` to turn submissions into a tested PR; nothing merges on its own.
@@ -86,6 +86,7 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 ## Changelog
 
+- **1.12.0:** Replaced the Sarcastic personality with **Chaotic** — manic glee and bursts of laughter instead of dry deadpan, since sarcasm in a group's chat can land as genuinely hostile; anyone with Sarcastic picked is switched over automatically. `/hic export` now shows a copyable link straight to the GitHub "Slang submission" issue template, above the export-data box, so it's obvious where the data actually goes.
 - **1.11.0:** Personality voices can now *layer* on top of a race/class/form instead of only replacing it: a new global "Personality overlay" setting adds just the tone (openers, leads/tails, punctuation) without touching the base voice's vocabulary. All seven personalities now carry a disclaimer, since even the lighter overlay mode noticeably changes tone. Every voice (race, class and form) now has nicknames for the Alliance races too (human, dwarf, gnome, night elf), matching the style it already uses for Horde races. Fixed a word-order bug this surfaced: several voices (Bear, Cat, Chicken, Walrus, Tauren) have their own single-word swap for "night" ("dark time", "prowling hour", and so on) that ran before the race-name lookup, breaking "night elf" apart before it could be recognized as one phrase — nicknames now always run first.
 - **1.10.0:** Seven personality voices, selectable per channel instead of a race/class/form: Flirty, Aggressive, Cutesy, Hype Teammate, Gloomy, Sarcastic, and Paranoid. Flirty and Aggressive dramatically rewrite your text, so the settings UI marks them "(dramatic rewrite)" in every voice dropdown and on the accent-level row. Custom word/phrase substitutions gained a matching "Personality voice" category.
 - **1.9.3:** Fixed two more cases of broken word order after a swap: Orc's hardcoded "let's go" -> "to battle" word swap was firing at the same time as the newer suggestive-sentence framework, producing doubled-up lines like "I say we to battle kill the champion now!" ("to battle" is now one of the possible sentence leads instead, so it never stacks with the others). Also fixed the global "interrupt" -> "break the spell" swap reading badly in front of a direct object ("break the spell the healer") — it's now "silence", which reads correctly and is also the lingo raiders already use.
