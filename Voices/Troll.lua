@@ -84,6 +84,13 @@ local thick = E.Compile({
 
 local openers = { "Ey!", "Ooh!", "Heh." }
 
+-- Caribbean cadence: questions and suggestions get patois lead-ins, exclamations a juju tail.
+local sentenceStyles = {
+  question = { lead = { "Tell me dis,", "Answer me dis," }, chance = 0.25 },
+  exclamation = { tail = { "Fire in da belly!", "Dat be de truth, mon!" }, chance = 0.2 },
+  suggestive = { lead = { "How 'bout we", "Mon, I tink we should" }, chance = 0.25 },
+}
+
 local function dropGs(w)
   local stem, plural = w:match("^(%a-)ing(s?)$")
   if stem and plural == "" and stem:find("[aeiouyAEIOUY]") and w:lower() ~= "taing" then return stem .. "in'" end
@@ -99,11 +106,13 @@ end
 ns.RegisterVoice({
   key = "troll", label = "Troll", kind = "race", raceTokens = { "Troll" }, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
     local s = text
     if level == "thick" then s = E.Apply(s, thick) end
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("troll"))
     s = E.MapWords(s, function(w) return dropGs(w) or thWords(w) end)
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras and level == "thick" and math.random() < 0.2 then s = E.Pick(openers) .. " " .. s end
     return s

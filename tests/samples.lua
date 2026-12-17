@@ -1,6 +1,11 @@
--- Audit run: lua5.1 tests/samples.lua [show]
--- Runs 50 situations through every voice and level, checks the output for defects, and
--- prints five example lines per voice ("show" prints them; defects are always printed).
+-- Golden corpus / regression audit: lua5.1 tests/samples.lua [show]
+-- Runs every line in the corpus through every registered voice and level (race, class and
+-- form voices alike - the voice/level list is built from ns.voiceOrder, so new voices are
+-- covered automatically), and fails (exit 1) on any output with a defect: double periods/commas/
+-- spaces, bad punctuation spacing, repeated adjacent words, "a <vowel word>" instead of "an",
+-- broken |c/|r color codes or |H/|h hyperlinks, a mangled item link, text over 255 bytes, a
+-- line that doesn't start capitalised, or a modern/slang word that should have been translated
+-- but wasn't. "show" also prints five example lines per voice/level.
 local ns = {}
 local frame = { RegisterEvent = function() end, SetScript = function() end }
 CreateFrame = function() return frame end
@@ -67,14 +72,33 @@ local lines = {
   "I think we should rest, we've been grinding all night",
   "thanks everyone, that was fun, see you in the morning",
   "hellooooo, is anybody there? helloooo",
+  -- added for regression coverage: negations, item links, raid callouts, typos, disconnects
+  "I'm not sure, let me check the map",
+  "I would wait here if you want backup",
+  "he's a idle oathbreaker and a one-trick pony",
+  "check |cff1eff00|Hitem:19019|h[Thunderfury, Blessed Blade of the Windseeker]|h|r before we pull",
+  "grab the |cffffffff|Hitem:2092|h[Worn Shortsword]|h|r off the vendor",
+  "tank pops cooldowns on pull, healer tops everyone off, interrupt the cast at 50%",
+  "kite the adds to the pillar, dps switch to the add on the left",
+  "ress at the graveyard and run back, we wipe if we pull two packs",
+  "i dont think thats gonna werk, lemme chek again",
+  "wat r we doin for the next pull, i forgor the strat",
+  "dc'd again, lost connection right before the boss, reconnecting now",
+  "sry i disconnected, had to log off and reconnect",
+  "brb, phasing out for a sec, drifting away from my router",
+  "not sure if i should tank or heal tonight",
+  "i'm sure that's not the right instance portal",
+  "we are not winning this fight without more healers",
+  "that pod-mate pod-mate thing was weird to see twice",
+  "an idle crafter waits by a one true anvil",
 }
 
-local cases = {
-  { "orc", "normal" }, { "orc", "thick" }, { "troll", "normal" }, { "troll", "thick" },
-  { "tauren", "normal" }, { "tauren", "thick" }, { "undead", "normal" }, { "undead", "thick" },
-  { "undead", "apothecary" }, { "skyborne", "normal" }, { "skyborne", "thick" },
-  { "bear", "normal" }, { "cat", "normal" }, { "cat", "thick" }, { "walrus", "normal" }, { "chicken", "normal" },
-}
+local cases = {}
+for _, key in ipairs(ns.voiceOrder) do
+  for _, lvl in ipairs(ns.voices[key].levels) do
+    cases[#cases + 1] = { key, lvl }
+  end
+end
 
 -- modern words that must never survive translation when the source had them
 local mustChange = { "gg", "glhf", "brb", "lol", "omg", "tbh", "afk", "dps", "cuz", "noob", "phone", "server",
@@ -87,7 +111,9 @@ local function flag(voice, level, src, out, why)
   print(("PROBLEM [%s/%s] %s\n    in:  %s\n    out: %s"):format(voice, level, why, src, tostring(out)))
 end
 
-local okRepeat = { ha = true, no = true, me = true, zug = true, mew = true, buk = true, that = true, had = true }
+local okRepeat = { ha = true, heh = true, no = true, me = true, zug = true, mew = true, buk = true, that = true, had = true }
+-- "a one", "a university"-style exceptions where "a" (not "an") is correct before a vowel letter
+local aExceptions = { one = true, once = true }
 
 for _, c in ipairs(cases) do
   local voice, level = c[1], c[2]
@@ -100,9 +126,25 @@ for _, c in ipairs(cases) do
         if #out > 255 then flag(voice, level, src, out, "over 255 bytes") end
         if out:find("[^%.]%.%.[^%.]") or out:find("[^%.]%.%.$") then flag(voice, level, src, out, "double period") end
         if out:find(",%s*,") or out:find("%s[,%.!%?]") then flag(voice, level, src, out, "bad spacing") end
+        if out:find("  ") then flag(voice, level, src, out, "double space") end
         local lower = out:lower()
         for w1, w2 in lower:gmatch("(%a+) (%a+)") do
           if w1 == w2 and #w1 > 1 and not okRepeat[w1] then flag(voice, level, src, out, "repeated word '" .. w1 .. "'") end
+        end
+        for art, word in lower:gmatch("%f[%a](a)%s+([aeiou]%a*)") do
+          if not aExceptions[word] and not word:find("^eu") then
+            flag(voice, level, src, out, ("'a %s' should be 'an %s'"):format(word, word))
+          end
+        end
+        -- WoW escape sequences must stay balanced: every |c...color has a |r, every |H has 2 |h
+        local nc = select(2, out:gsub("|c%x%x%x%x%x%x%x%x", ""))
+        local nr = select(2, out:gsub("|r", ""))
+        if nc ~= nr then flag(voice, level, src, out, "broken |c/|r color code") end
+        local nH = select(2, out:gsub("|H", ""))
+        local nh = select(2, out:gsub("|h", ""))
+        if nH > 0 and nh < nH * 2 then flag(voice, level, src, out, "broken |H/|h hyperlink") end
+        if src:find("|Hitem:19019|h", 1, true) and not out:find("|Hitem:19019|h[Thunderfury, Blessed Blade of the Windseeker]|h", 1, true) then
+          flag(voice, level, src, out, "item link mangled")
         end
         if not exempt[voice .. "_" .. level] then
           for _, word in ipairs(mustChange) do
@@ -111,12 +153,18 @@ for _, c in ipairs(cases) do
             end
           end
         end
-        if not out:find("^[%*\"%u]") then flag(voice, level, src, out, "does not start capitalised") end
+        -- Form voices (Bear, Cat, Chicken, Walrus) deliberately type all-lowercase; every
+        -- other voice must still start each line capitalised (or with "*" / a quote).
+        if ns.voices[voice].allLower then
+          if out:find("^%u") then flag(voice, level, src, out, "form voice should stay lowercase") end
+        elseif not out:find("^[%*\"%u]") then
+          flag(voice, level, src, out, "does not start capitalised")
+        end
       end
     end
   end
 end
-print(("checked %d lines, %d problems"):format(total, problems))
+print(("checked %d lines across %d voice/level pairs, %d problems"):format(total, #cases, problems))
 
 if arg and arg[1] == "show" then
   math.randomseed(3)

@@ -103,17 +103,33 @@ end
 
 local openers = { "Tch.", "Hmph.", "Bah." }
 
+-- Blunt and martial: questions get demanded answers, exclamations get a war cry, suggestions
+-- become a call to arms. Imperative lines lean on the existing terse() stripping instead.
+local sentenceStyles = {
+  question = { lead = { "Speak plainly:", "Tell me:", "Answer true:" }, chance = 0.25 },
+  exclamation = { tail = { "Lok'tar ogar!", "For the Horde!" }, chance = 0.2 },
+  suggestive = { lead = { "I say we", "The war band should" }, chance = 0.25 },
+}
+
 ns.RegisterVoice({
   key = "orc", label = "Orc", kind = "race", raceTokens = { "Orc" }, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("orc"))
     if level == "thick" then
       s = E.Apply(s, thick)
       s = s:gsub(",", ".")
-      if ctx.extras then s = terse(s, 0.18) end
+      if ctx.extras then
+        if kind == "imperative" then
+          s = terse(s, 0.4)
+        else
+          s = terse(s, 0.18)
+        end
+      end
     end
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras and level == "thick" and math.random() < 0.12 and not s:find("^Throm") then
       s = E.Pick(openers) .. " " .. s

@@ -90,6 +90,14 @@ local thick = E.Compile({
 
 local openers = { "Hmm.", "Ah.", "Hm." }
 
+-- Calm and measured: questions get a gentle lead-in, exclamations are softened rather than
+-- amplified, and suggestions are framed as counsel rather than command.
+local sentenceStyles = {
+  question = { lead = { "Tell me, young one,", "The Earth Mother asks:" }, chance = 0.25 },
+  exclamation = { tail = { "The spirits hear you.", "So the Earth Mother wills it." }, chance = 0.2 },
+  suggestive = { lead = { "Perhaps the herd should", "I counsel that we" }, chance = 0.25 },
+}
+
 -- Thick elders pause often: one comma or the gap after a short first clause becomes "...".
 local function pause(s)
   local spots = {}
@@ -102,11 +110,13 @@ end
 ns.RegisterVoice({
   key = "tauren", label = "Tauren", kind = "race", raceTokens = { "Tauren" }, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
+    local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     if level == "thick" then s = E.Apply(s, thick) end
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("tauren"))
     if level == "thick" and ctx.extras and math.random() < 0.6 then s = pause(s) end
+    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if level == "thick" and ctx.extras and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end
     return s

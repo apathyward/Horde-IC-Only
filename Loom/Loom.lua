@@ -240,6 +240,81 @@ end
 function E.Pick(list) return list[random(#list)] end
 
 ---------------------------------------------------------------------------
+-- Sentence type: a light heuristic classifier, not full NLP. Lets a voice react
+-- differently to a question, a command, a suggestion, or an exclamation instead
+-- of only ever doing word-for-word swaps. Classified on the line as typed (before
+-- translation swaps run), so punctuation and word order are still the player's own.
+---------------------------------------------------------------------------
+local whWords = { who = true, what = true, when = true, where = true, why = true, how = true, which = true }
+local auxWords = {
+  is = true, are = true, am = true, was = true, were = true, do_ = true, does = true, did = true,
+  can = true, could = true, will = true, would = true, should = true, shall = true, has = true,
+  have = true, had = true,
+}
+auxWords["do"] = true
+local subjectWords = { i = true, you = true, we = true, he = true, she = true, they = true, it = true }
+local imperativeVerbs = {}
+for w in ("wait stop go come help follow kill attack run move heal interrupt pull watch look listen hold "
+  .. "check use cast switch focus grab take bring tell give push hurry retreat spread stack avoid dodge "
+  .. "block taunt trap kite nuke burn save pop res rez invite follow heal"):gmatch("%a+") do
+  imperativeVerbs[w] = true
+end
+
+function E.SentenceType(text)
+  local t = (text:gsub("^%s+", ""):gsub("%s+$", ""))
+  if t == "" then return "statement" end
+  local firstWord = t:match("^(%a+)")
+  local fw = firstWord and firstWord:lower() or ""
+  if fw == "lets" or t:find("^[Ll]et's") or t:find("^[Ll]et us%f[%A]") or t:find("[Ss]hall we")
+    or t:find("[Hh]ow about") or t:find("[Ww]hy don'?t we") or t:find("[Ww]hy not")
+    or t:find("[Mm]aybe we") or t:find("[Ww]hat if we") then
+    return "suggestive"
+  end
+  if t:find("%?%s*$") then return "question" end
+  if whWords[fw] then return "question" end
+  local second = t:match("^%a+%s+(%a+)")
+  if auxWords[fw] and second and subjectWords[second:lower()] then return "question" end
+  if t:find("!%s*$") then return "exclamation" end
+  if imperativeVerbs[fw] then return "imperative" end
+  return "statement"
+end
+
+-- styles = { question = { lead = {...}, tail = {...}, chance = 0..1 }, imperative = {...}, ... }
+-- Declarative per-voice table of lore-flavored lead-ins/tails for each sentence type. Purely
+-- data: a voice supplies the phrase choices, this function does the (chance-gated) picking
+-- and splicing so the random logic itself lives in one place, not copy-pasted per voice.
+-- Suggestive openers a lead-in already implies ("I say we" already means "let's"), so they are
+-- stripped from the front of the line before the new lead is spliced on, to avoid doubling up
+-- ("The war band should let's go" -> "The war band should go"). The pronoun is matched loosely
+-- (%a+) because an earlier translate pass may already have swapped "we" for "us" and similar.
+local suggestiveStrip = {
+  "^[Ll]et's%s+", "^[Ll]et %a+%s+", "^[Hh]ow about %a+%s+", "^[Ss]hall %a+%s+",
+  "^[Ww]hy don'?t %a+%s+", "^[Mm]aybe %a+ should%s+", "^[Mm]aybe %a+%s+", "^[Ww]hat if %a+%s+",
+}
+
+function E.ApplySentenceStyle(s, kind, styles)
+  local style = styles and styles[kind]
+  if not style then return s end
+  if random() >= (style.chance or 0.25) then return s end
+  if style.lead then
+    if kind == "suggestive" then
+      for _, pat in ipairs(suggestiveStrip) do
+        local stripped = s:gsub(pat, "")
+        if stripped ~= s then s = stripped; break end
+      end
+      s = s:gsub("%?%s*$", ".")
+    end
+    s = s:gsub("^(%u)", function(c) return c:lower() end)
+    s = E.Pick(style.lead) .. " " .. s
+  end
+  if style.tail then
+    local bare, mark = s:match("^(.-)([%.!%?]*)$")
+    s = bare .. mark .. " " .. E.Pick(style.tail)
+  end
+  return s
+end
+
+---------------------------------------------------------------------------
 -- Shared: spoken-style contractions written out (races that speak in full sentences)
 ---------------------------------------------------------------------------
 E.Uncontract = E.Compile({

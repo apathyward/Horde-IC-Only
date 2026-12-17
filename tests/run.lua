@@ -400,4 +400,30 @@ do
   check("list cleared", #ns.ListCustomWords() == 0)
 end
 
+-- Sentence-type classifier: question/exclamation/imperative/suggestive/statement
+do
+  check("type: question mark", E.SentenceType("Are you ready?") == "question")
+  check("type: wh-word no mark", E.SentenceType("how are you today") == "question")
+  check("type: aux inversion", E.SentenceType("Can you help me") == "question")
+  check("type: exclamation", E.SentenceType("We won the fight!") == "exclamation")
+  check("type: let's suggestive", E.SentenceType("Let's go to Orgrimmar.") == "suggestive")
+  check("type: how about suggestive", E.SentenceType("How about we take the long road?") == "suggestive")
+  check("type: imperative", E.SentenceType("Wait here for me.") == "imperative")
+  check("type: statement fallback", E.SentenceType("The weather is cold today.") == "statement")
+  check("type: empty is statement", E.SentenceType("") == "statement")
+end
+
+-- ApplySentenceStyle: lead-ins lower-case the joined clause and strip redundant suggestive openers
+do
+  math.randomseed(1)
+  local styles = { suggestive = { lead = { "I say we" }, chance = 1 } }
+  local out = E.ApplySentenceStyle("How about we take the long road?", "suggestive", styles)
+  check("style strips redundant opener", out == "I say we take the long road.", out)
+  local out2 = E.ApplySentenceStyle("Statement here.", "statement", styles)
+  check("style no-op for unmapped kind", out2 == "Statement here.", out2)
+  local zero = { question = { lead = { "Speak:" }, chance = 0 } }
+  local out3 = E.ApplySentenceStyle("Are you ready?", "question", zero)
+  check("style respects zero chance", out3 == "Are you ready?", out3)
+end
+
 if fails == 0 then print("All tests passed") else os.exit(1) end
