@@ -99,7 +99,7 @@ function E.Compile(list)
   for idx, r in ipairs(list) do
     local words = {}
     for w in r[1]:lower():gmatch("[%a']+") do words[#words + 1] = w end
-    local rule = { words = words, n = #words, to = r[2], chance = r.chance or 1, idx = idx }
+    local rule = { words = words, n = #words, to = r[2], chance = r.chance or 1, idx = idx, whole = r.whole }
     local bucket = c.by[words[1]]
     if not bucket then bucket = {}; c.by[words[1]] = bucket end
     bucket[#bucket + 1] = rule
@@ -111,6 +111,71 @@ function E.Compile(list)
     end)
   end
   return c
+end
+
+-- Everyday speech: the short things players actually type (yes/no, thanks, wait, heal me, lol,
+-- gg...). Each voice supplies one reply list per group below and E.Everyday expands it into
+-- rules for every trigger in that group, including the neutral forms the lexicon normalizes
+-- to (ty -> thanks, brb -> back shortly, gg -> well fought), so nothing generic leaks through
+-- a voice. Appended after a voice's own rules, so hand-written rules for the same phrase
+-- still win ties in E.Compile.
+E.EverydayGroups = {
+  { "yes", { "yes", "yeah", "yep", "yup", "aye", "indeed" } },
+  { "no", { "no", "nope", "nah" } },
+  { "ok", { "okay", "ok", "alright", "very well" } },
+  { "nice", { "nice", "cool", "awesome", "great", "amazing", "sweet", "neat" } },
+  { "laugh", { "lol", "haha", "ha", "hehe", "lmao", "ha ha", "hah", "heh" } },
+  { "careful", { "careful", "watch out", "be careful", "look out" } },
+  { "behind", { "behind you" } },
+  { "heal", { "heal me", "need healing", "need heals", "need a heal" } },
+  { "mana", { "need mana", "out of mana", "oom", "low on mana" } },
+  { "back", { "i'm back", "i am back", "back now" } },
+  { "brb", { "back shortly", "back in a moment", "be right back", "i will return shortly" } },
+  { "afk", { "away for a moment", "stepping away a moment", "stepping away", "away from my post" } },
+  { "wp", { "well fought", "well done", "good work", "fine work", "nice work", "good job", "well earned", "a fine fight", "good fight" } },
+  { "yw", { "you are welcome", "you're welcome", "no trouble", "no problem", "no worries" } },
+  { "idk", { "i do not know", "i don't know", "no idea", "not sure" } },
+  { "agree", { "i agree", "agreed", "me too", "same", "same here" } },
+  { "maybe", { "maybe", "perhaps" } },
+  { "ofcourse", { "of course", "sure", "certainly" } },
+  { "noway", { "no way" } },
+  { "really", { "really", "seriously" } },
+  { "wow", { "wow", "whoa" } },
+  { "damn", { "damn", "dammit", "ugh", "crap" } },
+  { "ohno", { "oh no", "uh oh" } },
+  { "stop", { "stop", "halt" } },
+  { "go", { "let's go", "let us go", "come on", "hurry", "hurry up", "move out", "let's move" } },
+  { "attack", { "attack", "kill it", "get them" } },
+  { "run", { "run", "flee", "run away", "get out" } },
+  { "whatever", { "whatever", "i don't care", "i do not care" } },
+  { "friend", { "friend" } },
+  { "friends", { "friends", "everyone", "all of you" } },
+  { "please", { "please", "i beg you" } },
+  { "wait", { "wait", "hold on", "one moment", "hang on", "wait for me" } },
+  { "help", { "help", "help me" } },
+  { "ready", { "ready", "i'm ready", "i am ready", "are we ready" } },
+  { "where", { "where are you", "where is everyone", "where are you all" } },
+  { "follow", { "follow me" } },
+  { "omw", { "on my way", "on the way" } },
+  { "inc", { "incoming" } },
+  { "sorry", { "sorry", "my bad", "i'm sorry", "i am sorry", "apologies" } },
+  { "wb", { "welcome back" } },
+  { "welcome", { "welcome" } },
+  { "thanks", { "thanks", "thank you", "many thanks" } },
+  { "goodluck", { "good luck", "good fortune" } },
+  { "gtg", { "i must be off", "i have to go", "gotta go", "i must go" } },
+  { "fight", { "let's fight", "to battle", "fight" } },
+}
+
+function E.Everyday(replies, rules)
+  rules = rules or {}
+  for _, g in ipairs(E.EverydayGroups) do
+    local r = replies[g[1]]
+    if r then
+      for _, trigger in ipairs(g[2]) do rules[#rules + 1] = { trigger, r, whole = true } end
+    end
+  end
+  return rules
 end
 
 -- `saved` is optional: when given (the same stash array E.Protect/E.Restore use), each
@@ -133,6 +198,13 @@ function E.Apply(text, compiled, saved)
           end
           j = j + 2
         end
+        -- `whole` rules stand in for a complete remark ("sure" -> "Obviously"), so they only
+        -- fire when the phrase is a whole clause: nothing but punctuation on either side.
+        if ok and r.whole then
+          local before, after = toks[i - 1], toks[j + 1]
+          if before and (before.w or not before.t:find("[,%.!%?;:%-]")) then ok = false end
+          if after and (after.w or not after.t:find("[,%.!%?;:%-]")) then ok = false end
+        end
         if ok then
           local parts = {}
           for k = i, j do parts[#parts + 1] = toks[k].t end
@@ -142,6 +214,11 @@ function E.Apply(text, compiled, saved)
             if type(to) == "table" then to = to[random(#to)] end
             if type(to) == "function" then to = to(src) end
             local cased = matchCase(src, to)
+            -- a whole-remark reply dropped mid-message ("ok, on my way" -> "dabu, i march")
+            -- should not keep its sentence-initial capital, except for "I"
+            if r.whole and toks[i - 1] and not src:find("^%u") and not cased:find("^I%f[%A]") then
+              cased = cased:gsub("^%u", string.lower)
+            end
             if saved then
               local n = #saved + 1
               saved[n] = cased

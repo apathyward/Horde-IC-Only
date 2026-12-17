@@ -111,7 +111,10 @@ local function flag(voice, level, src, out, why)
   print(("PROBLEM [%s/%s] %s\n    in:  %s\n    out: %s"):format(voice, level, why, src, tostring(out)))
 end
 
-local okRepeat = { ha = true, heh = true, no = true, me = true, zug = true, mew = true, buk = true, that = true, had = true }
+-- deliberate doublings: laughs, animal noises and cutesy "pew pew"/"bye bye" are not defects
+local okRepeat = { ha = true, heh = true, no = true, me = true, zug = true, mew = true, buk = true, that = true, had = true,
+  huff = true, mrrp = true, cluck = true, peck = true, har = true, ho = true, horf = true, hrr = true,
+  pew = true, hi = true, bye = true, boo = true }
 -- "a one", "a university"-style exceptions where "a" (not "an") is correct before a vowel letter
 local aExceptions = { one = true, once = true }
 

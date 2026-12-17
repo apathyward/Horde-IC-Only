@@ -4,13 +4,61 @@
 local _, ns = ...
 local E = ns.Loom
 
+-- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
+-- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+local everyday = {
+  yes = { "Yes! Or no! Yes", "YES, probably", "Yep, maybe, yes" },
+  no = { "No! Wait, no", "Nope, nuh uh, nope", "No, no, a thousand times, maybe" },
+  ok = { "Okay, okay, okay", "Fine, sure, whatever", "Alrighty then" },
+  nice = { "OOH shiny", "Nice, nice, nice", "Wheee", "Spicy" },
+  laugh = { "AHAHAHA", "Hehehehe", "*cackles*" },
+  careful = { "Careful! Or don't", "Watch out, or do, surprise", "Eyes everywhere" },
+  behind = { "BEHIND YOU, or in front, who knows" },
+  heal = { "Heal me, I'm leaking", "Ouch, ouch, heal, heal", "Fix me, please, fast" },
+  mana = { "Out of sparkly juice", "No mana, tragic" },
+  back = { "I'M BACK, did you miss the chaos", "Back, what did I miss, everything?" },
+  brb = { "Back in a flash, or a bang", "Be right back, don't touch the explosives" },
+  afk = { "Away a sec, don't blow anything up without me", "Stepping away, chaos pauses" },
+  wp = { "Nicely chaotic", "Well done, surprisingly", "Good job, nobody died, right?" },
+  yw = { "Welcome, welcome, welcome", "Any time, any place, any dimension" },
+  idk = { "No idea, isn't it great", "Who knows! Not me" },
+  agree = { "Same, same, same", "Agreed, chaotically", "Yes, exactly, probably" },
+  maybe = { "Maybe, maybe not, maybe both", "Perhaps, flip a coin" },
+  ofcourse = { "Of course, obviously, duh", "Sure, why not" },
+  noway = { "No way, way, no way", "Never, unless" },
+  really = { "Really? REALLY?", "Wait, what, really?" },
+  wow = { "WOW", "Whoa, whoa, whoa" },
+  damn = { "Oops", "Well, THAT happened", "Drat" },
+  ohno = { "Oh no, oh yes, oh no", "Uh oh, fun" },
+  stop = { "Stop! Or go! Stop", "Halt, maybe" },
+  go = { "GO, GO, GO", "Let's gooo, this way, no that way", "Hurry, chaos waits for no one" },
+  attack = { "ATTACK EVERYTHING", "Get them, get them all", "Charge, randomly" },
+  run = { "RUN, scatter, run", "Flee! In all directions" },
+  whatever = { "Whatever, wheee", "Eh, chaos" },
+  friend = { "friend-o" },
+  friends = { "everyone, everyone, everyone", "you wonderful chaos" },
+  please = { "Please, please, please", "Pretty please with chaos on top" },
+  wait = { "Wait, wait, no, wait", "Hold on, hold on", "One sec, or two, or ten" },
+  help = { "HELP, fun kind", "Help me, help me, help" },
+  ready = { "Ready, so ready, too ready", "Ready! Probably" },
+  where = { "Where are you? Where am I?", "Where did everyone go? Hide and seek?" },
+  follow = { "Follow me, I have no plan", "This way, trust me, don't" },
+  omw = { "On my way, somehow", "Coming, zig zag style" },
+  inc = { "INCOMING, surprise", "Here they come, party time" },
+  sorry = { "Oops, sorry, not sorry, sorry", "My bad, probably" },
+  wb = { "Welcome back to the chaos", "You're back, things got weird" },
+  welcome = { "Welcome to the madness", "Welcome, welcome" },
+  goodluck = { "Good luck, you'll need it, hehe", "Luck! Chaos! Both" },
+  gtg = { "Gotta go, bye, bye, bye", "Poof, I'm gone" },
+  fight = { "FIGHT, yay", "Let's fight, randomly" },
+}
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
 local greetHello = { "well helloooo", "heyyy", "oh look who it is", "HELLO hello hello" }
 local greetBye = { "ta-ta", "toodle-oo", "byyyee", "poof, gone" }
 local greetMorning, greetEvening, greetNight = { "GOOD morning, is it though", "mooorning, chaos awaits" }, { "good eeevening, the fun hour" }, { "nighty night, don't let the bedbugs win", "good night, sleep is optional" }
 local greetWhatNews = { "oh, just stirring the pot", "plotting something delightful", "nothing, yet", "the usual mayhem", "a little chaos, nothing major" }
-local normal = E.Compile({
+local normal = E.Compile(E.Everyday(everyday, {
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
@@ -44,7 +92,7 @@ local normal = E.Compile({
   { "gold", "chips for the game" }, { "money", "chips for the game" }, { "hurry", "chop chop, show's starting" },
   { "afraid", "deliciously on edge" }, { "scared", "deliciously on edge" },
   { "plan", "little scheme" }, { "plans", "little schemes" }, { "boss", "punchline" }, { "champion", "punchline" },
-})
+}))
 
 local thick = E.Compile({
   { "i am", "oh, I am," }, { "i will", "oh, I will," }, { "that is", "that is, truly," },

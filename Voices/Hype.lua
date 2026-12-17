@@ -4,13 +4,61 @@
 local _, ns = ...
 local E = ns.Loom
 
+-- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
+-- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+local everyday = {
+  yes = { "YES", "Yes, let's go", "Absolutely" },
+  no = { "No", "Nope, no way", "Nah" },
+  ok = { "Okay, let's go", "Alright, alright", "Fine, let's do it" },
+  nice = { "LET'S GO", "Huge", "That's insane", "Sick" },
+  laugh = { "HAHA", "Hahaha, no way", "*loses it*" },
+  careful = { "Watch out", "Careful, careful", "Heads up" },
+  behind = { "Behind you, GO" },
+  heal = { "Heals, heals", "Heal me, let's go", "Need healing, come on" },
+  mana = { "Out of mana, hold up", "Need mana, one sec" },
+  back = { "I'm BACK", "Back, let's go" },
+  brb = { "Back in a sec", "Be right back, hold the hype" },
+  afk = { "Away a sec", "Stepping away, keep the energy up" },
+  wp = { "LET'S GO", "Huge, well done", "Massive" },
+  yw = { "Any time", "You got it" },
+  idk = { "No idea", "Who knows, let's find out" },
+  agree = { "Same", "Exactly", "Hundred percent" },
+  maybe = { "Maybe", "Could be, could be" },
+  ofcourse = { "Of course", "Obviously" },
+  noway = { "No way", "NO WAY" },
+  really = { "Really?", "Wait, really?" },
+  wow = { "WOW", "Oh my gosh" },
+  damn = { "Ugh", "Dang", "Come on" },
+  ohno = { "Oh no", "Oh no no no" },
+  stop = { "Stop", "Hold up" },
+  go = { "LET'S GO", "Come on, come on", "Move, move" },
+  attack = { "GET THEM", "Attack, go, go", "Hit it" },
+  run = { "RUN", "Go, go, go, out" },
+  whatever = { "Whatever", "Eh" },
+  friend = { "friend" },
+  friends = { "everyone", "squad" },
+  please = { "Please", "Come on, please" },
+  wait = { "Wait", "Hold up", "One sec" },
+  help = { "Help", "Help, help", "Need help here" },
+  ready = { "READY", "Ready, let's go", "So ready" },
+  where = { "Where are you?", "Where's everyone?" },
+  follow = { "Follow me", "On me, go" },
+  omw = { "On my way", "Coming, coming" },
+  inc = { "INCOMING", "Here they come" },
+  sorry = { "My bad", "Sorry, sorry" },
+  wb = { "WELCOME BACK", "You're back, let's go" },
+  welcome = { "Welcome", "Welcome, let's go" },
+  goodluck = { "Good luck", "You got this" },
+  gtg = { "Gotta go", "I'm out, peace" },
+  fight = { "LET'S FIGHT", "Fight, fight" },
+}
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
 local greetHello = { "hey team", "hey hey", "hey everyone", "LET'S GO, hello" }
 local greetBye = { "you've got this, bye", "stay awesome, bye", "later, champ" }
 local greetMorning, greetEvening, greetNight = { "GOOD MORNING TEAM", "rise and grind" }, { "good evening, let's finish strong" }, { "good night, champ, rest up", "sleep hard, win harder" }
 local greetWhatNews = { "ready to go, team", "what's the plan, let's do this", "just hyped for whatever's next", "locked in, what do we need", "let's make it happen" }
-local normal = E.Compile({
+local normal = E.Compile(E.Everyday(everyday, {
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
@@ -41,7 +89,7 @@ local normal = E.Compile({
   { "tired", "worn out, but worth it" }, { "weary", "worn out, but worth it" },
   { "gold", "rewards" }, { "money", "rewards" }, { "hurry", "let's go, let's go" },
   { "afraid", "a little nervous, but ready" }, { "scared", "nervous, but we've got this" },
-})
+}))
 
 local thick = E.Compile({
   { "i am", "I am, totally," }, { "i will", "I'll, no doubt," }, { "good", "amazing" }, { "nice", "awesome" },

@@ -3,13 +3,61 @@
 local _, ns = ...
 local E = ns.Loom
 
+-- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
+-- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+local everyday = {
+  yes = { "mrrp", "*nods* mrow", "yes, mrrp" },
+  no = { "hss", "*flattens ears* no", "mrow, no" },
+  ok = { "mrrp, fine", "*flicks tail* fine", "okay, mrow" },
+  nice = { "purrrr", "*purrs*", "mrrow, nice", "*kneads happily*" },
+  laugh = { "*chitters*", "mrrp mrrp", "*purrs amused*" },
+  careful = { "*ears back* careful", "hss, careful", "watch out, mrow" },
+  behind = { "*hisses* behind you" },
+  heal = { "*mewls* heal me", "mrrow, hurt", "*licks wound* heal me" },
+  mana = { "*pants* no mana", "mana low, mrow" },
+  back = { "*pads back* here", "mrrp, back" },
+  brb = { "*slips off* back soon", "back soon, mrow" },
+  afk = { "*curls up* away a moment", "napping a moment" },
+  wp = { "*purrs* good hunt", "mrrow, well done", "good pounce" },
+  yw = { "*purrs*", "mrrp, welcome" },
+  idk = { "*tilts head*", "mrow? don't know" },
+  agree = { "mrrp, same", "*nods* mrow" },
+  maybe = { "maybe, mrrp", "*swishes tail* maybe" },
+  ofcourse = { "mrrp, of course", "*purrs* of course" },
+  noway = { "hss, no way", "*hisses* never" },
+  really = { "mrow? really?", "*ears perk* really?" },
+  wow = { "mrrrrow", "*wide eyes* mrow" },
+  damn = { "hss", "*hisses*", "*growls*" },
+  ohno = { "*ears flat* oh no", "hss, oh no" },
+  stop = { "*growls* stop", "stop, hss" },
+  go = { "*pounces* let's go", "mrow, come on", "*darts ahead* hurry" },
+  attack = { "*pounces*", "claws out", "*hisses* attack" },
+  run = { "*bolts* run", "run, mrow", "*scatters*" },
+  whatever = { "*licks paw* whatever", "mrow, whatever" },
+  friend = { "friend", "packmate" },
+  friends = { "friends", "the pride" },
+  please = { "*mewls* please", "mrrp, please" },
+  wait = { "*sits* wait", "mrow, wait", "*tail twitch* hold on" },
+  help = { "*yowls* help", "help, mrow" },
+  ready = { "*crouches* ready", "ready, mrrp", "*tail lashes* ready" },
+  where = { "*sniffs* where are you?", "mrow? where is everyone?" },
+  follow = { "*flicks tail* follow", "follow, mrrp" },
+  omw = { "*padding over*", "on my way, mrow" },
+  inc = { "*hisses* incoming", "*ears back* incoming" },
+  sorry = { "*ears droop* sorry", "mrow... sorry" },
+  wb = { "*purrs* welcome back", "mrrp, back?" },
+  welcome = { "mrrp, welcome", "*purrs* welcome" },
+  goodluck = { "good hunting", "*purrs* good luck" },
+  gtg = { "*stretches* must go", "gotta prowl, mrow" },
+  fight = { "*hisses* fight", "claws out" },
+}
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
 local greetHello = { "mrrp", "mrrow", "*flicks tail* hello", "prrt" }
 local greetBye = { "off to a sunbeam", "*tail flick* later", "mrrow, bye" }
 local greetMorning, greetEvening, greetNight = { "mrrp, the sun is warm", "good morning, *stretches*" }, { "mrrow, dusk. hunting time" }, { "*curls up* good night", "mrrow, sleep time" }
 local greetWhatNews = { "what's the catch", "mrrp?", "what stirs the dust", "what's worth chasing", "mrrow?" }
-local normal = E.Compile({
+local normal = E.Compile(E.Everyday(everyday, {
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
@@ -49,7 +97,7 @@ local normal = E.Compile({
   { "boss", "alpha" }, { "champion", "big cat" }, { "people", "two-legs" }, { "everyone", "all two-legs" },
   { "bath", "torment" }, { "wait", "crouch" }, { "hurry", "dash" }, { "danger", "a rustle in the grass" },
   { "tomorrow", "after the next nap" }, { "morning", "first sunbeam" }, { "night", "prowling hour" },
-})
+}))
 
 local thick = E.Compile({
   { "yes", "yesss" }, { "so", "sooo" }, { "please", "pleeease" }, { "no", "nooo" }, { "mine", "mine, all mine" },

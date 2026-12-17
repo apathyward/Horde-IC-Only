@@ -5,13 +5,61 @@
 local _, ns = ...
 local E = ns.Loom
 
+-- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
+-- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+local everyday = {
+  yes = { "Yes", "The spirits say yes", "Indeed" },
+  no = { "No", "The spirits say no", "It is not so" },
+  ok = { "Very well", "The elements allow it", "So be it" },
+  nice = { "The spirits are pleased", "Good, good", "The elements favor that" },
+  laugh = { "Ha", "*laughs like thunder*", "Heh" },
+  careful = { "Careful", "The winds warn you, careful", "Mind the elements" },
+  behind = { "Behind you, the spirits warn" },
+  heal = { "My spirit wanes, heal me", "I need mending", "Waters, mend me" },
+  mana = { "My mana runs dry", "The elements tire, low on mana" },
+  back = { "I have returned", "Back, the spirits guided me" },
+  brb = { "Back shortly", "A moment with the spirits" },
+  afk = { "Away a moment", "Communing a moment" },
+  wp = { "Well done", "The elements are pleased", "The spirits honor you" },
+  yw = { "You are welcome", "The spirits provide" },
+  idk = { "I do not know", "The spirits are silent on that" },
+  agree = { "Agreed", "The spirits agree", "Indeed, same" },
+  maybe = { "Perhaps", "If the winds allow" },
+  ofcourse = { "Of course", "Certainly" },
+  noway = { "Never", "The elements forbid it" },
+  really = { "Truly?", "Is that so?" },
+  wow = { "By the elements", "Spirits above" },
+  damn = { "Spirits curse it", "Blast", "Bah" },
+  ohno = { "Spirits preserve us", "Oh no" },
+  stop = { "Hold", "Still the storm, stop" },
+  go = { "Let us go", "Come, like the wind", "Onward" },
+  attack = { "Strike like lightning", "Attack", "Let the storm fall on them" },
+  run = { "Fall back", "Flow away like water", "Retreat" },
+  whatever = { "As the winds will", "It matters little" },
+  friend = { "friend" },
+  friends = { "friends", "everyone" },
+  please = { "Please", "I ask you, friend" },
+  wait = { "Wait", "A moment", "Patience, like stone" },
+  help = { "Help", "Aid me", "Spirits, help" },
+  ready = { "Ready", "Totems are set, ready", "The elements are ready" },
+  where = { "Where are you?", "Where has everyone gone?" },
+  follow = { "Follow me", "Walk with the wind, follow" },
+  omw = { "On my way", "I come like the wind" },
+  inc = { "Incoming", "The spirits warn, incoming" },
+  sorry = { "Forgive me", "I am sorry", "My apologies" },
+  wb = { "Welcome back", "You return, good" },
+  welcome = { "Welcome", "The spirits welcome you" },
+  goodluck = { "Spirits guide you", "Good fortune" },
+  gtg = { "I must go", "The elements call me" },
+  fight = { "To battle", "Let the storm break" },
+}
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
 local greetHello = { "The elements greet you", "Well met", "The spirits are with you", "The winds bring you well" }
 local greetBye = { "Walk with the elements", "The earth hold you", "May the winds guide you" }
 local greetMorning, greetEvening, greetNight = { "Good morning. The fire spirit wakes" }, { "Good evening. The earth settles" }, { "Good night. The ancestors watch", "Rest. The spirits keep the fire" }
 local greetWhatNews = { "what do the elements say", "what troubles the spirits", "speak, what is wrong", "what do you need of me", "what stirs" }
-local normal = E.Compile({
+local normal = E.Compile(E.Everyday(everyday, {
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
@@ -41,7 +89,7 @@ local normal = E.Compile({
   { "fight", "call upon the elements" }, { "kill", "lay to rest" }, { "angry", "turbulent" }, { "mad", "turbulent" },
   { "happy", "balanced and glad" }, { "tired", "spirit-worn" }, { "weary", "spirit-worn" },
   { "gold", "trinkets" }, { "money", "trinkets" }, { "hurry", "swiftly, kin" }, { "afraid", "unsettled" }, { "scared", "unsettled" },
-})
+}))
 
 local thick = E.Compile({
   { "i am", "I am, by earth and sky," }, { "i will", "I shall" }, { "i would", "I shall" },

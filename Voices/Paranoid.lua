@@ -4,13 +4,61 @@
 local _, ns = ...
 local E = ns.Loom
 
+-- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
+-- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+local everyday = {
+  yes = { "Yes... but why do you ask", "Yes, I think, who wants to know" },
+  no = { "No", "No, and don't ask again", "Absolutely not, it's a trap" },
+  ok = { "Fine, but I'm watching", "Alright, cautiously", "Very well, I suppose" },
+  nice = { "Nice... too nice", "Good, suspiciously good", "Hm, that's fine, I guess" },
+  laugh = { "Heh, nervously", "Ha... was that a joke?", "*laughs, looking around*" },
+  careful = { "Careful, they're watching", "Watch out, it's a trap", "Be careful, trust no one" },
+  behind = { "Behind you, I knew it" },
+  heal = { "Heal me, quickly, before they notice", "I'm hurt, don't tell anyone, heal me", "Need healing, discreetly" },
+  mana = { "Out of mana, don't tell them", "Low on mana, they'll know" },
+  back = { "I'm back, did anyone follow me", "Back, was anyone watching" },
+  brb = { "Back shortly, don't let anyone in", "Stepping away, watch my back" },
+  afk = { "Away a moment, trust no one", "Gone a second, stay alert" },
+  wp = { "Well done... too easy", "Good work, but something's off", "Well played, I suppose, hm" },
+  yw = { "You're welcome, I think", "Don't mention it, to anyone" },
+  idk = { "I don't know, and that worries me", "No idea, which is suspicious" },
+  agree = { "Agreed, cautiously", "Same, but keep it quiet", "I suppose, hm" },
+  maybe = { "Maybe, it's hard to say", "Perhaps, but who's asking" },
+  ofcourse = { "Of course... wait, why?", "Sure, I guess" },
+  noway = { "No way, it's a trap", "Never, they'd know" },
+  really = { "Really? Who told you?", "Is that so? How do you know?" },
+  wow = { "Whoa, did you see that", "Hm, that's... unsettling" },
+  damn = { "I knew it", "They're onto us", "Ugh, of course" },
+  ohno = { "Oh no, they found us", "I knew this would happen" },
+  stop = { "Stop, listen", "Stop, did you hear that" },
+  go = { "Let's go, quietly", "Move, before they notice", "Hurry, stay low" },
+  attack = { "Get them before they get us", "Attack, carefully", "Strike first" },
+  run = { "Run, they're coming", "Flee, don't look back", "Get out, now" },
+  whatever = { "Whatever, I don't trust it", "Fine, suspicious as it is" },
+  friend = { "friend... I think" },
+  friends = { "everyone, if we can trust them", "all of you, allegedly" },
+  please = { "Please, quietly", "Please, before it's too late" },
+  wait = { "Wait, did you hear that", "Hold on, something's wrong", "One moment, let me check" },
+  help = { "Help, they're here", "Help me, quietly", "I need help, trust me" },
+  ready = { "Ready, I guess, are we sure", "Ready, stay alert", "I'm ready, watch the shadows" },
+  where = { "Where are you? Were you followed?", "Where did everyone go? Too quiet" },
+  follow = { "Follow me, stay low", "This way, quietly" },
+  omw = { "On my way, carefully", "Coming, keeping to the shadows" },
+  inc = { "Incoming, I told you", "They're here, I knew it" },
+  sorry = { "Sorry, I was distracted, watching", "My bad, I thought I saw something" },
+  wb = { "Welcome back, were you followed?", "You're back, anyone see you?" },
+  welcome = { "Welcome, we don't get many visitors", "Welcome, cautiously" },
+  goodluck = { "Good luck, watch your back", "Luck, you'll need it" },
+  gtg = { "I have to go, they're watching", "Leaving, don't follow me" },
+  fight = { "Fight, they're after us", "Let's fight, carefully" },
+}
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
 local greetHello = { "who's asking", "keep your voice down, hi", "careful what you say, greetings", "were you followed" }
 local greetBye = { "watch your back, bye", "stay vigilant, farewell", "bye, trust no one" }
 local greetMorning, greetEvening, greetNight = { "morning. did you check the locks" }, { "evening. they come out at dusk" }, { "good night. sleep with one eye open", "night. check under the bed" }
 local greetWhatNews = { "who wants to know", "the walls have ears, so, quiet", "something's off, I can feel it", "can't say, might be listening", "not much, allegedly" }
-local normal = E.Compile({
+local normal = E.Compile(E.Everyday(everyday, {
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
@@ -44,7 +92,7 @@ local normal = E.Compile({
   { "tired", "tired of watching my back" }, { "weary", "tired of watching my back" },
   { "gold", "resources (don't flaunt it)" }, { "money", "resources (don't flaunt it)" },
   { "hurry", "hurry, before they catch on" }, { "afraid", "on alert" }, { "scared", "rightfully cautious" },
-})
+}))
 
 local thick = E.Compile({
   { "i am", "I am, allegedly," }, { "i will", "I will, quietly," }, { "that is", "that is, suspiciously," },

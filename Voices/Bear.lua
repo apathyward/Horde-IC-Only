@@ -8,7 +8,55 @@ local cache = {}
 local function phrasesFor(name)
   if cache[name] then return cache[name] end
   local n = name
-  cache[name] = E.Compile({
+  -- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
+  -- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+  local everyday = {
+    yes = { "yes", "rawr, yes", "*nods*" },
+    no = { "no", "*grunts* no", "bear say no" },
+    ok = { "okay", "fine", "*grunts* okay" },
+    nice = { "good", "*happy rumble*", "good, good", "shiny" },
+    laugh = { "huff huff", "*snorts*", "rawr ha" },
+    careful = { "careful cub", "*sniffs* danger", "watch out cub" },
+    behind = { "behind cub" },
+    heal = { "bear hurt. heal", "ow. heal bear", "heal bear now" },
+    mana = { "bear tired", "bear no magic" },
+    back = { "bear back", "bear here again" },
+    brb = { "bear go, come back soon", "bear back soon" },
+    afk = { "bear go nap", "bear away bit" },
+    wp = { "good hunt", "cub did good", "*approving grunt*" },
+    yw = { "*grunts*", "cub welcome" },
+    idk = { "bear not know", "*tilts head*" },
+    agree = { "same", "bear agree", "*nods*" },
+    maybe = { "maybe", "*shrugs*" },
+    ofcourse = { "of course", "yes, yes" },
+    noway = { "no way", "never" },
+    really = { "really?", "*tilts head* really?" },
+    wow = { "rawr", "*wide eyes*" },
+    damn = { "grr", "*growls*" },
+    ohno = { "oh no", "*whines*" },
+    stop = { "stop", "*growls* stop" },
+    go = { "go now", "come cub", "hurry cub" },
+    attack = { "bear smash", "rawr, attack", "*charges*" },
+    run = { "run cub", "run, run" },
+    whatever = { "*shrugs*", "bear not care" },
+    friend = { "cub" },
+    friends = { "cubs", "all cubs" },
+    please = { "please", "please cub" },
+    wait = { "wait", "wait cub", "*sits* wait" },
+    help = { "help bear", "help, cub" },
+    ready = { "bear ready", "ready, rawr" },
+    where = { "where cub?", "where all cubs?" },
+    follow = { "follow bear", "this way cub" },
+    omw = { "bear coming", "bear come now" },
+    inc = { "danger come", "*growls* incoming" },
+    sorry = { "sorry cub", "*ears droop* sorry" },
+    wb = { "cub back, good", "welcome back cub" },
+    welcome = { "welcome cub", "welcome to cave" },
+    goodluck = { "good hunt cub", "luck, cub" },
+    gtg = { "bear go now", "bear must go" },
+    fight = { "fight", "rawr, fight" },
+  }
+  cache[name] = E.Compile(E.Everyday(everyday, {
     -- Greetings in bear-speak, ahead of the lexicon's generic forms (greetings/ho/hail/farewell).
     { "hello there", { "rawr, hello", "hello cub", n .. " sniff cub, hello", "*grunts* hello" } }, { "hello", { "rawr, hello", "hello cub", n .. " sniff cub, hello", "*grunts* hello" } },
     { "hi there", { "rawr, hello", "hello cub" } }, { "hi", { "rawr, hello", "hello cub", "*grunts* hello" } }, { "hiya", { "rawr, hello", "hello cub" } },
@@ -80,7 +128,7 @@ local function phrasesFor(name)
     { "lol", n .. " laugh" }, { "ha", n .. " laugh" }, { "wow", "rawr" }, { "ok", "ok" }, { "very well", "ok" },
     { "mighty", "strong" }, { "great", "strong" }, { "awesome", "strong" }, { "dangerous", "danger" },
     { "mender", "magic friend" },
-  })
+  }))
   return cache[name]
 end
 

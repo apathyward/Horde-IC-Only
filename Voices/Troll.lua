@@ -3,13 +3,61 @@
 local _, ns = ...
 local E = ns.Loom
 
+-- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
+-- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+local everyday = {
+  yes = { "Ya mon", "Yeah mon", "Dat be so, mon" },
+  no = { "Nah mon", "No mon", "Not dis time" },
+  ok = { "Alright mon", "Irie", "Ya, dat be fine" },
+  nice = { "Irie", "Wicked, mon", "Dat be sweet", "Da loa smile on dat" },
+  laugh = { "Heh heh heh", "Ha, mon", "*cackles*" },
+  careful = { "Watch yaself mon", "Careful mon", "Eyes open, mon" },
+  behind = { "Behind ya, mon" },
+  heal = { "Heal me up, mon", "Me need some juju", "Patch me up, mon" },
+  mana = { "Me juju be low", "Need me mana, mon" },
+  back = { "Me back, mon", "Back now, mon" },
+  brb = { "Back in a bit, mon", "Hold tight, mon" },
+  afk = { "Steppin' out, mon", "Gone a minute, mon" },
+  wp = { "Good work mon", "Da loa be pleased", "Well done, mon", "Ya did good, mon" },
+  yw = { "No problem mon", "Irie, mon", "Any time, mon" },
+  idk = { "Me don' know, mon", "Ask da loa, not me" },
+  agree = { "Ya mon", "Same here, mon", "Dat be true" },
+  maybe = { "Maybe, mon", "Could be, mon" },
+  ofcourse = { "Of course, mon", "Ya mon, sure" },
+  noway = { "No way mon", "Nah, never mon" },
+  really = { "For real, mon?", "Ya serious, mon?" },
+  wow = { "Whoa mon", "Ya mon, look at dat" },
+  damn = { "Bah, mon", "Juju gone bad" },
+  ohno = { "Oh no mon", "Bad juju, dis" },
+  stop = { "Stop dere mon", "Hold up, mon" },
+  go = { "Let's go mon", "Come on mon", "Move it, mon" },
+  attack = { "Get 'em mon", "Stab 'em, mon", "Taz'dingo" },
+  run = { "Run mon", "Get outta here mon" },
+  whatever = { "Whateva mon", "Don' matter, mon" },
+  friend = { "mon" },
+  friends = { "everybody", "all ya mons" },
+  please = { "Please mon", "Do it for me, mon" },
+  wait = { "Hold on mon", "Wait up, mon", "One sec, mon" },
+  help = { "Help me mon", "Need a hand, mon" },
+  ready = { "Ready mon", "Me ready, mon", "Let's do dis, mon" },
+  where = { "Where ya at, mon?", "Where everybody at?" },
+  follow = { "Follow me mon", "Dis way, mon" },
+  omw = { "On me way, mon", "Comin', mon" },
+  inc = { "Incomin' mon", "Dey comin', mon" },
+  sorry = { "Sorry mon", "Me bad, mon" },
+  wb = { "Welcome back mon", "Ya back, mon" },
+  welcome = { "Welcome mon" },
+  goodluck = { "Good luck mon", "Da loa be wit' ya" },
+  gtg = { "Gotta go mon", "Me gotta run, mon" },
+  fight = { "Let's fight, mon", "Taz'dingo" },
+}
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
 local greetHello = { "Hey mon", "Ey mon", "Wha' gwan, mon", "Greetin's, mon", "Irie, mon" }
 local greetBye = { "Later, mon", "Stay irie, mon", "Walk wit' da loa, mon", "Catch ya later, mon" }
 local greetMorning, greetEvening, greetNight = { "Good mornin', mon", "Sun be up, mon" }, { "Good evenin', mon", "Evenin', mon" }, { "Night, mon", "Sleep easy, mon, da loa be watchin'" }
 local greetWhatNews = { "wha' happenin'", "wha's de word", "wha's good, mon", "wha' ya need", "wha's goin' on" }
-local normal = E.Compile({
+local normal = E.Compile(E.Everyday(everyday, {
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
@@ -73,7 +121,7 @@ local normal = E.Compile({
   { "drunk", "grog-struck" }, { "alcohol", "rum" }, { "bar", "tavern" }, { "hello there", "ey, mon" },
   { "come back", "return" }, { "miss", "miss" }, { "sneaky", "slippery" }, { "sneak", "creep" },
   { "scary", "spooky" }, { "creepy", "spooky" },
-})
+}))
 
 local thick = E.Compile({
   { "thank you so much", "tank ya plenty" }, { "thank you very much", "tank ya plenty" },

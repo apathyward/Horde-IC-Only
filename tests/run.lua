@@ -514,6 +514,43 @@ do
 end
 
 
+-- Everyday replies (E.Everyday): short chat phrases come out in the voice's idiom, including the
+-- lexicon's neutral forms (ty -> thanks, brb -> back shortly, gg -> well fought)
+do
+  local function says(voice, text, ic) return E.Speak(voice, "normal", text, 255, { ic = ic ~= false }) end
+  for _ = 1, 10 do
+    local t = says("troll", "sure"); check("troll sure: " .. t, t:lower():find("mon", 1, true) ~= nil)
+    t = says("troll", "brb"); check("troll brb: " .. t, t:lower():find("mon", 1, true) ~= nil)
+    t = says("orc", "gg"); check("orc gg: " .. t, t:find("honor") or t:find("Lok'tar") or t:find("worthy"))
+    t = says("orc", "ok, on my way"); check("orc two clauses: " .. t, (t:find("march") or t:find("warrior")) and not t:lower():find("^ok"))
+    t = says("cat", "heal me"); check("cat heal: " .. t, t:find("mew") or t:find("mrr") or t:find("lick"))
+    t = says("warrior", "lol"); check("warrior lol: " .. t, t:lower():find("hah") or t:lower():find("good one") or t:lower():find("barks"))
+  end
+  -- `whole` rules leave the word alone mid-sentence
+  local m = says("mage", "I am sure that works", false)
+  check("mage mid-sentence sure untouched: " .. m, not m:find("Obviously") and not m:find("Naturally"))
+  m = says("rogue", "the same thing again", false)
+  check("rogue mid-sentence same untouched: " .. m, not m:find("Agreed"))
+  -- a voice's own hand-written rule still wins over the everyday one
+  for _ = 1, 10 do
+    local t = says("troll", "thanks", false); check("troll thanks keeps tanks: " .. t, t:lower():find("tank", 1, true) ~= nil)
+  end
+end
+
+-- E.Compile/E.Apply `whole` flag
+do
+  local c = E.Compile({ { "sure", "yep", whole = true }, { "same", "ditto" } })
+  check("whole alone", E.Apply("sure", c) == "yep")
+  check("whole with punctuation", E.Apply("sure!", c) == "yep!")
+  check("whole after comma", E.Apply("ok, sure", c) == "ok, yep")
+  local c2 = E.Compile({ { "sure", "Zug zug", whole = true }, { "omw", "I march", whole = true } })
+  check("whole mid-message lowercases", E.Apply("ok, sure", c2) == "ok, zug zug")
+  check("whole at start keeps capital", E.Apply("sure, ok", c2) == "Zug zug, ok")
+  check("whole keeps I", E.Apply("ok, omw", c2) == "ok, I march")
+  check("whole blocked mid-sentence", E.Apply("I am sure of it", c) == "I am sure of it")
+  check("non-whole still fires", E.Apply("the same thing", c) == "the ditto thing")
+end
+
 -- Greetings come out in each voice's own idiom instead of the lexicon's generic "greetings"/"ho"/"farewell"
 do
   local function says(voice, text) return E.Speak(voice, "normal", text, 255, { ic = true }) end

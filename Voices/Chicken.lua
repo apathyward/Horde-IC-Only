@@ -3,13 +3,61 @@
 local _, ns = ...
 local E = ns.Loom
 
+-- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
+-- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+local everyday = {
+  yes = { "bwak, yes", "*bobs head* yes", "cluck, yes" },
+  no = { "bwak, no", "*ruffles* no", "buk buk, no" },
+  ok = { "cluck, okay", "bwak, fine" },
+  nice = { "bwaaak, nice", "*flaps happily*", "cluck cluck, good" },
+  laugh = { "buk buk buk", "*clucks madly*", "bwak hah" },
+  careful = { "BWAK, careful", "*flaps* careful", "cluck, watch out" },
+  behind = { "BWAK, behind you" },
+  heal = { "bwak, heal me", "*squawks* heal", "cluck, hurt" },
+  mana = { "bwak, no mana", "mana low, cluck" },
+  back = { "*flutters back* here", "bwak, back" },
+  brb = { "*scurries off* back soon", "bwak, back soon" },
+  afk = { "*pecks at ground* away a moment", "roosting a moment" },
+  wp = { "bwak, well done", "*flaps* good job", "cluck, good work" },
+  yw = { "cluck, welcome", "*bobs* welcome" },
+  idk = { "bwak? don't know", "*tilts head* cluck?" },
+  agree = { "bwak, same", "*bobs head* agreed" },
+  maybe = { "cluck, maybe", "bwak, maybe" },
+  ofcourse = { "bwak, of course", "cluck, of course" },
+  noway = { "BWAK, no way", "*squawks* never" },
+  really = { "bwak? really?", "cluck? really?" },
+  wow = { "BWAAAK", "*flaps wildly* wow" },
+  damn = { "BWAK", "*squawks*", "buk buk, ugh" },
+  ohno = { "BWAK, oh no", "*flaps in panic* oh no" },
+  stop = { "BWAK, stop", "*squawks* stop" },
+  go = { "*scurries* let's go", "bwak, come on", "cluck, hurry" },
+  attack = { "*pecks furiously*", "BWAK, attack", "peck peck peck" },
+  run = { "BWAAAK run", "*scatters* run", "flee, cluck" },
+  whatever = { "cluck, whatever", "*pecks* whatever" },
+  friend = { "friend", "flockmate" },
+  friends = { "friends", "the flock" },
+  please = { "bwak, please", "cluck, please" },
+  wait = { "*pecks* wait", "bwak, wait", "cluck, hold on" },
+  help = { "BWAK, help", "*squawks* help me" },
+  ready = { "bwak, ready", "*ruffles* ready", "cluck, ready" },
+  where = { "bwak? where are you?", "cluck? where is everyone?" },
+  follow = { "*waddles* follow", "bwak, follow me" },
+  omw = { "*flutters over*", "bwak, on my way" },
+  inc = { "BWAK, incoming", "*flaps* incoming" },
+  sorry = { "bwak... sorry", "*droops* sorry, cluck" },
+  wb = { "bwak, welcome back", "*flaps* back?" },
+  welcome = { "cluck, welcome", "bwak, welcome" },
+  goodluck = { "bwak, good luck", "cluck, good luck" },
+  gtg = { "bwak, must go", "*scurries off* gotta go" },
+  fight = { "BWAK, fight", "peck peck" },
+}
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
 local greetHello = { "bawk", "cluck-cluck", "bawk-bawk, hello", "*pecks* hello" }
 local greetBye = { "off to roost", "bawk, bye", "*flaps off*" }
 local greetMorning, greetEvening, greetNight = { "cock-a-doodle-morning", "bawk, sun's up" }, { "cluck, roosting time soon" }, { "off to roost, good night", "bawk, night" }
 local greetWhatNews = { "what's the fuss", "bawk?", "what's the ruckus", "cluck, what is it", "bawk-bawk?" }
-local words = E.Compile({
+local words = E.Compile(E.Everyday(everyday, {
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
@@ -52,7 +100,7 @@ local words = E.Compile({
   -- jumpy hedging
   { "i think", "if my feathers are right" }, { "i guess", "if I had to guess" },
   { "maybe", "perhaps" }, { "i'm not sure", "I can't say for certain" }, { "i am not sure", "I cannot say for certain" },
-})
+}))
 
 -- Sound words and the compounds above are never stuttered.
 local sounds = { egg = true, cellent = true, cluck = true, bawk = true, bwuk = true, flap = true, fowl = true, buk = true }

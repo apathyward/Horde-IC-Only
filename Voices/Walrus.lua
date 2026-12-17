@@ -3,13 +3,61 @@
 local _, ns = ...
 local E = ns.Loom
 
+-- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
+-- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+local everyday = {
+  yes = { "hrrmph, yes", "*nods slowly* yes", "yes, hrrm" },
+  no = { "hrrmph, no", "*grunts* no" },
+  ok = { "hrrm, okay", "fine, hrrmph" },
+  nice = { "hrrm, nice", "*claps flippers*", "good, good, hrrm" },
+  laugh = { "HORF HORF", "*snorts*", "hrr hrr hrr" },
+  careful = { "hrrm, careful", "*grunts* watch out" },
+  behind = { "HORF, behind you" },
+  heal = { "hrrmph, heal me", "*groans* heal", "blubber hurt, heal" },
+  mana = { "hrrm, no mana", "mana low, hrrmph" },
+  back = { "*flops back* here", "hrrm, back" },
+  brb = { "*slides off* back soon", "hrrmph, back soon" },
+  afk = { "*basks* away a moment", "sunning a moment" },
+  wp = { "hrrm, well done", "*claps flippers* good job", "good work, hrrmph" },
+  yw = { "hrrmph, welcome", "*nods* welcome" },
+  idk = { "hrrm? don't know", "*blinks* don't know" },
+  agree = { "hrrm, same", "*nods* agreed" },
+  maybe = { "hrrm, maybe", "perhaps, hrrmph" },
+  ofcourse = { "hrrm, of course", "of course, hrrmph" },
+  noway = { "HORF, no way", "hrrmph, never" },
+  really = { "hrrm? really?", "*blinks* really?" },
+  wow = { "HOOORF", "*whiskers twitch* wow" },
+  damn = { "HORF", "*grunts*", "hrrmph" },
+  ohno = { "hrrm, oh no", "*groans* oh no" },
+  stop = { "HORF, stop", "hrrmph, stop" },
+  go = { "*lumbers* let's go", "hrrm, come on", "hurry, slowly" },
+  attack = { "*bellows* attack", "tusks out", "HORF, attack" },
+  run = { "*flops away* run", "hrrm, run", "waddle away" },
+  whatever = { "hrrmph, whatever", "*yawns* whatever" },
+  friend = { "friend", "podmate" },
+  friends = { "friends", "the pod" },
+  please = { "hrrm, please", "please, hrrmph" },
+  wait = { "*flops* wait", "hrrm, wait", "hold on, hrrmph" },
+  help = { "HORF, help", "hrrmph, help me" },
+  ready = { "hrrm, ready", "*lifts tusks* ready" },
+  where = { "hrrm? where are you?", "where is the pod?" },
+  follow = { "*lumbers off* follow", "hrrm, follow me" },
+  omw = { "*flopping over*", "hrrm, on my way, slowly" },
+  inc = { "HORF, incoming", "hrrm, incoming" },
+  sorry = { "hrrm... sorry", "*droops whiskers* sorry" },
+  wb = { "hrrm, welcome back", "*grunts* back?" },
+  welcome = { "hrrmph, welcome", "welcome to the pod" },
+  goodluck = { "hrrm, good luck", "good fishing" },
+  gtg = { "hrrm, must go", "*slides off* gotta go" },
+  fight = { "HORF, fight", "tusks out" },
+}
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
 local greetHello = { "hoooorf", "orrk", "orrk, hello", "*flops over* hello" }
 local greetBye = { "fair tides", "orrk, fair tides", "back to the ice" }
 local greetMorning, greetEvening, greetNight = { "hoooorf, good morning", "orrk, the ice is bright today" }, { "orrk, good evening, the tide turns" }, { "fair tides, good night", "*flops onto the ice* night" }
 local greetWhatNews = { "what stirs the ice", "orrk?", "what's beneath the waves", "what brings the tide", "hoooorf?" }
-local words = E.Compile({
+local words = E.Compile(E.Everyday(everyday, {
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
@@ -49,7 +97,7 @@ local words = E.Compile({
   { "i guess", "so it seems" }, { "i suppose", "so it seems" }, { "whatever", "no matter" },
   { "i don't care", "makes no difference" }, { "i do not care", "makes no difference" },
   { "should", "might as well" }, { "must", "ought to, eventually" },
-})
+}))
 
 -- Thick walrus drawls the first vowel of longer words.
 local function drawl(w)

@@ -42,13 +42,61 @@ local normalStyles = {
 }
 
 -- A few common sayings get swapped whole before the jaw mangles them further.
+-- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
+-- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+local everyday = {
+  yes = { "yes", "yesss", "it is so" },
+  no = { "no", "never", "the dead say no" },
+  ok = { "very well", "as you wish", "so be it" },
+  nice = { "how delightful", "splendid, in a rotting sort of way", "most pleasing", "good, good" },
+  laugh = { "heh heh", "*rattling laugh*", "hah, how droll" },
+  careful = { "mind yourself, breather", "careful, the dead are watching", "watch your step" },
+  behind = { "behind you, breather" },
+  heal = { "mend me, if the dead can be mended", "i am coming apart, heal me", "stitch me back together" },
+  mana = { "my power ebbs", "i run dry" },
+  back = { "i have returned", "back from the grave, again" },
+  brb = { "back shortly, do not rot while i am gone", "a moment, the grave calls" },
+  afk = { "stepping away, do not touch my bones", "away a moment" },
+  wp = { "well done, for the living", "well fought", "you did not die, impressive", "adequate" },
+  yw = { "think nothing of it", "the dead ask nothing" },
+  idk = { "i do not know", "the grave keeps its secrets" },
+  agree = { "agreed", "the dead concur", "as do i" },
+  maybe = { "perhaps", "who can say" },
+  ofcourse = { "of course", "naturally" },
+  noway = { "never", "not in this unlife" },
+  really = { "is that so?", "truly?" },
+  wow = { "my, my", "how... unexpected" },
+  damn = { "curses", "rot and ruin", "nngh" },
+  ohno = { "oh dear", "this bodes ill" },
+  stop = { "stop", "hold, breather" },
+  go = { "come along", "move, the dead do not wait", "onward" },
+  attack = { "kill them", "tear them apart", "for the dark lady" },
+  run = { "flee", "run, if you still have legs", "fall back" },
+  whatever = { "it matters little to the dead", "as you like" },
+  friend = { "friend", "breather" },
+  friends = { "everyone", "the living and the dead" },
+  please = { "please", "if you would be so kind" },
+  wait = { "wait", "patience, the dead have time", "a moment" },
+  help = { "aid me", "help, if you have a heart" },
+  ready = { "ready", "the dead are ready", "i am prepared" },
+  where = { "where are you?", "where have you all gone?" },
+  follow = { "follow me, if you dare", "this way" },
+  omw = { "i am coming", "shambling your way" },
+  inc = { "they come", "incoming, breathers" },
+  sorry = { "forgive me", "my apologies, such as they are" },
+  wb = { "welcome back to the land of the dead", "you return" },
+  welcome = { "welcome, breather", "welcome to the forsaken" },
+  goodluck = { "may the shadow keep you", "good fortune, you will need it" },
+  gtg = { "i must go", "the dark lady calls" },
+  fight = { "to battle", "let us fight" },
+}
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
 local normalHello = { "ah, hello", "greetings, still-breathing one", "hello, hello", "well, well. hello" }
 local normalBye = { "farewell, for now", "until we meet again... if you live", "do not die before I return", "farewell" }
 local normalMorning, normalEvening, normalNight = { "morning. not that it matters to the dead", "good morning, such as it is" }, { "good evening. my favorite hour" }, { "good night. sleep is for the living", "rest, breather" }
 local normalWhatNews = { "what news from the grave", "what stirs the dust", "nngh, what is it", "what troubles the dead", "what brings you here" }
-local commonNormal = E.Compile({
+local commonNormal = E.Compile(E.Everyday(everyday, {
   { "hello there", normalHello }, { "hello", normalHello }, { "hi there", normalHello }, { "hi", normalHello }, { "hiya", normalHello }, { "hey there", normalHello }, { "hey", normalHello }, { "howdy", normalHello }, { "yo", normalHello }, { "greetings", normalHello }, { "hail", normalHello }, { "ho", normalHello }, { "well met", normalHello },
   { "goodbye", normalBye }, { "bye", normalBye }, { "farewell", normalBye }, { "see you later", normalBye }, { "see you", normalBye }, { "until next time", normalBye }, { "cya", normalBye },
   { "good morning", normalMorning }, { "good day", normalMorning }, { "good evening", normalEvening }, { "good afternoon", normalEvening }, { "good night", normalNight },
@@ -61,7 +109,7 @@ local commonNormal = E.Compile({
   { "nice to meet you", { "welcome to the ranks of the dead", "nngh, another soul", "a cold welcome to you", "welcome, newly risen", "glad to add you to our number" } },
   { "pleased to meet you", { "welcome to the ranks of the dead", "nngh, another soul", "a cold welcome to you", "welcome, newly risen", "glad to add you to our number" } },
   { "my name is", { "they used to call me", "in life I was called", "my name once was", "they knew me as", "I was called" } },
-})
+}))
 
 local function stutter(s)
   local words = {}
@@ -104,7 +152,7 @@ end
 local thickHello = { "tk, hello", "hello, tk", "tk. you", "nngh, hello" }
 local thickBye = { "farewell, tk", "tk, gone", "do not die, tk" }
 local thickMorning, thickEvening, thickNight = { "tk, morning", "morning, tk" }, { "tk, evening" }, { "tk, night", "night, tk. rest" }
-local clipped = E.Compile({
+local clipped = E.Compile(E.Everyday(everyday, {
   { "hello there", thickHello }, { "hello", thickHello }, { "hi there", thickHello }, { "hi", thickHello }, { "hiya", thickHello }, { "hey there", thickHello }, { "hey", thickHello }, { "howdy", thickHello }, { "yo", thickHello }, { "greetings", thickHello }, { "hail", thickHello }, { "ho", thickHello }, { "well met", thickHello },
   { "goodbye", thickBye }, { "bye", thickBye }, { "farewell", thickBye }, { "see you later", thickBye }, { "see you", thickBye }, { "until next time", thickBye }, { "cya", thickBye },
   { "good morning", thickMorning }, { "good day", thickMorning }, { "good evening", thickEvening }, { "good afternoon", thickEvening }, { "good night", thickNight },
@@ -121,7 +169,7 @@ local clipped = E.Compile({
   { "i am", "me" }, { "i'm", "me" }, { "i", "me" }, { "my", "me" }, { "we are", "we" },
   { "the", "" }, { "a", "" }, { "an", "" }, { "is", "" }, { "are", "" }, { "am", "" }, { "was", "" },
   { "were", "" }, { "to", "" }, { "of", "" },
-})
+}))
 
 local clicks = { "*click*", "*clack*", "*clickety-clack*", "*tk-tk*", "*rattle*", "*clack-clack*" }
 
@@ -197,7 +245,7 @@ end
 local apothHello = { "ah, welcome", "ah, a visitor", "welcome, colleague", "do come in" }
 local apothBye = { "do try not to expire before we meet again", "until our next consultation", "do mind the fumes on your way out" }
 local apothMorning, apothEvening, apothNight = { "good morning. the specimens are fresh" }, { "good evening. the laboratory is quiet at this hour" }, { "good night. do try to keep breathing", "rest well, colleague. I shall be working" }
-local apothecary = E.Compile({
+local apothecary = E.Compile(E.Everyday(everyday, {
   { "hello there", apothHello }, { "hello", apothHello }, { "hi there", apothHello }, { "hi", apothHello }, { "hiya", apothHello }, { "hey there", apothHello }, { "hey", apothHello }, { "howdy", apothHello }, { "yo", apothHello }, { "greetings", apothHello }, { "hail", apothHello }, { "ho", apothHello }, { "well met", apothHello },
   { "goodbye", apothBye }, { "bye", apothBye }, { "farewell", apothBye }, { "see you later", apothBye }, { "see you", apothBye }, { "until next time", apothBye }, { "cya", apothBye },
   { "good morning", apothMorning }, { "good day", apothMorning }, { "good evening", apothEvening }, { "good afternoon", apothEvening }, { "good night", apothNight },
@@ -219,7 +267,7 @@ local apothecary = E.Compile({
   { "dead", "deceased" }, { "sick", "afflicted" }, { "medicine", "remedy" }, { "poison", "tincture" },
   { "plague", "the Blight" }, { "great", "splendid" }, { "awesome", "marvelous" },
   { "idea", "hypothesis" }, { "try", "attempt" }, { "wait", "be patient" },
-})
+}))
 
 local function hissWords(w)
   if #w > 3 and math.random() < 0.12 and w:find("s", 2, true) and not w:find("ss", 1, true) then

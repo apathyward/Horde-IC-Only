@@ -7,13 +7,61 @@
 local _, ns = ...
 local E = ns.Loom
 
+-- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
+-- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+local everyday = {
+  yes = { "Yes, darling", "Mm, yes", "Anything for you" },
+  no = { "No, sweetie", "Not tonight, darling", "Oh, no no" },
+  ok = { "Fine, gorgeous", "Alright, cutie", "If you insist, darling" },
+  nice = { "Ooh, I like that", "Gorgeous", "Now that's attractive", "Mm, lovely" },
+  laugh = { "*giggles*", "Hah, you're adorable", "*laughs, touching your arm*" },
+  careful = { "Careful, I'd hate to see you hurt", "Watch yourself, handsome", "Easy there, darling" },
+  behind = { "Behind you, gorgeous" },
+  heal = { "Kiss it better? Heal me", "I need a healer's touch", "Heal me, darling" },
+  mana = { "I'm spent, darling", "Running low, sweetie" },
+  back = { "Miss me? I'm back", "Back, darling" },
+  brb = { "Don't go anywhere, back soon", "Back in a moment, gorgeous" },
+  afk = { "Stepping away, think of me", "Away a moment, darling" },
+  wp = { "Well done, handsome", "Impressive, darling", "Mm, nicely done" },
+  yw = { "Any time, gorgeous", "For you? Always" },
+  idk = { "No idea, darling", "Couldn't say, cutie" },
+  agree = { "Mm, agreed", "Same, darling", "You read my mind" },
+  maybe = { "Maybe, if you ask nicely", "Perhaps, darling" },
+  ofcourse = { "Of course, darling", "Obviously, gorgeous" },
+  noway = { "No way, sweetie", "Oh, never" },
+  really = { "Really, darling?", "Oh really?" },
+  wow = { "Oh my", "Well, hello" },
+  damn = { "Ugh, darling", "Oh, bother" },
+  ohno = { "Oh no, sweetie", "Oh dear, darling" },
+  stop = { "Stop, naughty", "Easy, darling" },
+  go = { "Come with me, gorgeous", "Let's go, darling", "Hurry, cutie" },
+  attack = { "Get them, handsome", "Show me what you've got", "Attack, darling" },
+  run = { "Run, sweetie", "Let's get out of here, darling" },
+  whatever = { "Whatever you say, darling", "If you like, sweetie" },
+  friend = { "darling", "sweetie" },
+  friends = { "darlings", "lovelies" },
+  please = { "Please, darling", "Pretty please" },
+  wait = { "Wait for me, gorgeous", "One moment, darling", "Hold on, sweetie" },
+  help = { "Help a girl out", "Help me, handsome", "I need you" },
+  ready = { "Ready when you are, darling", "Ready, gorgeous" },
+  where = { "Where are you, darling?", "Where did everyone go, sweetie?" },
+  follow = { "Follow me, gorgeous", "This way, darling" },
+  omw = { "On my way, darling", "Coming, sweetie" },
+  inc = { "Incoming, darling", "Company, gorgeous" },
+  sorry = { "Sorry, darling", "Forgive me, sweetie" },
+  wb = { "Welcome back, gorgeous", "Missed you, darling" },
+  welcome = { "Welcome, darling", "Well, welcome" },
+  goodluck = { "Good luck, handsome", "Luck be with you, darling" },
+  gtg = { "I have to go, darling", "Must dash, sweetie" },
+  fight = { "Let's fight, gorgeous", "Show me, darling" },
+}
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
 local greetHello = { "well, hello", "well hello there", "hey, you", "hey there, gorgeous" }
 local greetBye = { "until next time, darling", "until we meet again, gorgeous", "bye for now, cutie" }
 local greetMorning, greetEvening, greetNight = { "good morning, sunshine", "morning, gorgeous" }, { "good evening, darling" }, { "good night, sweet thing", "sweet dreams, cutie" }
 local greetWhatNews = { "just thinking about you", "nothing much, just admiring the view", "oh, just being irresistible", "what's on your mind, handsome", "just here looking fabulous" }
-local normal = E.Compile({
+local normal = E.Compile(E.Everyday(everyday, {
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
@@ -47,7 +95,7 @@ local normal = E.Compile({
   { "tired", "worn out, but still radiant" }, { "weary", "worn out, but still radiant" },
   { "gold", "a little something" }, { "money", "a little something" },
   { "hurry", "quickly now, darling" }, { "afraid", "a little flustered" }, { "scared", "a bit weak in the knees" },
-})
+}))
 
 local thick = E.Compile({
   { "i think", "if my heart serves me right" }, { "i believe", "call it a hunch, darling" },
