@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: RPMaxxer
-## Notes: Keeps Horde chat in character: racial accents (Orc, Troll, Tauren, Undead, Skyborne Elf) and modern words turned into Azeroth terms. /rpmaxxer
+## Notes: Keeps your chat in character: racial accents (Orc, Troll, Tauren, Undead, Skyborne Elf) and modern words turned into Azeroth terms. /rpmaxxer
 ## Author: apathyward
 ## Version: 1.14.0
 ## Category: Roleplay

@@ -6,7 +6,7 @@ Copy/paste values for setting up the CurseForge project page. Written plain and 
 RPMaxxer
 
 ## Summary (one line, ~150 characters max)
-Makes your Horde chat sound in-character. Type normally — it comes out as your race's (or class's) accent, automatically.
+Makes your chat sound in-character. Type normally — it comes out as your race's (or class's) accent, automatically.
 
 ## Categories
 - Chat & Communication
@@ -28,7 +28,7 @@ See `LICENSE` in the repo.
 
 **What it does**
 
-Type a normal chat message and it comes out sounding like your Horde race, class, or current shapeshift form — no typing in an accent yourself, no macros. Your race is detected automatically. Works in say, yell, party, raid, guild, whisper, emote, and numbered channels; you choose which ones per channel in settings.
+Type a normal chat message and it comes out sounding like your race, class, or current shapeshift form — no typing in an accent yourself, no macros. Your race is detected automatically. Works in say, yell, party, raid, guild, whisper, emote, and numbered channels; you choose which ones per channel in settings.
 
 **Example**
 

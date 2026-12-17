@@ -2,7 +2,7 @@
 
 A WoW **Forever** (Interface 16001) addon that puts your chat in character.
 
-**What it does:** type normally, and your message comes out sounding like your Horde race (or class, or druid/shaman form). Modern-sounding words get swapped for Azeroth-flavored ones too — "in game" becomes "in Azeroth", "server" becomes "realm", "logging off" becomes "retiring to the inn", "glhf" becomes "good fortune and good fighting". Common typing shortcuts are fixed first ("im" → "I'm", "dont", "cuz", "hellooo"), so every voice gets clean text to work with.
+**What it does:** type normally, and your message comes out sounding like your race (or class, or druid/shaman form). Modern-sounding words get swapped for Azeroth-flavored ones too — "in game" becomes "in Azeroth", "server" becomes "realm", "logging off" becomes "retiring to the inn", "glhf" becomes "good fortune and good fighting". Common typing shortcuts are fixed first ("im" → "I'm", "dont", "cuz", "hellooo"), so every voice gets clean text to work with.
 
 Your race is detected automatically, so there's nothing to set up — just talk.
 
