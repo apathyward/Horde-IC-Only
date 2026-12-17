@@ -48,7 +48,7 @@ function ns.ProcessInput(raw, chatType, channelNum)
   local voice = ns.ActiveVoice(ctype)
   if not voice then return raw end
 
-  local out = E.Speak(voice, ns.ActiveLevel(voice), body, 255 - #prefix, { ic = d.ic })
+  local out = E.Speak(voice, ns.ActiveLevel(voice), body, 255 - #prefix, { ic = d.ic, personality = ns.ActivePersonality(ctype) })
   if ctype ~= "WHISPER" then ns.CollectWords(body) end
   ns.RememberLine(body, out or body, voice)
   return prefix .. (out or body)

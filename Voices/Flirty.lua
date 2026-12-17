@@ -56,20 +56,30 @@ local sentenceStyles = {
   imperative = { tail = { "for me, darling?", "if you would, darling" }, chance = 0.25 },
 }
 
+-- Tone only: no pet-name word swaps, just the lead/tail/opener flavor. Used both at the end of
+-- a full Flirty translation and, layered on top of another voice, on its already-translated text.
+local function applyTone(s, kind, level, ctx)
+  if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
+  if ctx.extras and level == "thick" and math.random() < 0.15 then
+    s = E.Pick(openers) .. " " .. s
+  end
+  return s
+end
+
 ns.RegisterVoice({
   key = "flirty", label = "Flirty", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
-  disclaimer = "Flirty rewrites your message with heavy pet names and euphemism - check the preview before sending anything serious.",
+  disclaimer = "Flirty rewrites your message with heavy pet names and euphemism as your main voice - check the preview before sending anything serious. Layered on top of a race/class voice, it only adds pet names, leads/tails and the occasional wink.",
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("flirty"))
     if level == "thick" then s = E.Apply(s, thick) end
-    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
-    s = E.Tidy(s)
-    if ctx.extras and level == "thick" and math.random() < 0.15 then
-      s = E.Pick(openers) .. " " .. s
-    end
-    return s
+    s = applyTone(s, kind, level, ctx)
+    return E.Tidy(s)
+  end,
+  overlay = function(s, level, ctx)
+    local kind = E.SentenceType(s)
+    return E.Tidy(applyTone(s, kind, level, ctx))
   end,
 })

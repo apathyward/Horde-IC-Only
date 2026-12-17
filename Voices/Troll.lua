@@ -108,9 +108,11 @@ ns.RegisterVoice({
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = text
+    -- Nicknames run first so race-name words aren't shadowed by Troll's own single-word swaps
+    -- below (e.g. "human" -> "pinkskin").
+    s = E.Apply(s, E.Nicknames("troll"))
     if level == "thick" then s = E.Apply(s, thick) end
     s = E.Apply(s, normal)
-    s = E.Apply(s, E.Nicknames("troll"))
     s = E.MapWords(s, function(w) return dropGs(w) or thWords(w) end)
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)

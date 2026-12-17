@@ -49,19 +49,30 @@ local sentenceStyles = {
   imperative = { tail = { "if you insist.", "wow, bold request." }, chance = 0.25 },
 }
 
+-- Tone only: no word swaps, just the lead/tail/opener flavor. Used both at the end of a full
+-- Sarcastic translation and, layered on top of another voice, on its already-translated text.
+local function applyTone(s, kind, level, ctx)
+  if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
+  if ctx.extras and level == "thick" and math.random() < 0.15 then
+    s = E.Pick(openers) .. " " .. s
+  end
+  return s
+end
+
 ns.RegisterVoice({
   key = "sarcastic", label = "Sarcastic", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  disclaimer = "Sarcastic rewrites your message with dry, deadpan wit as your main voice - check the preview, since it can read as genuinely rude out of context. Layered on top of a race/class voice, it only adds deadpan leads/tails.",
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("sarcastic"))
     if level == "thick" then s = E.Apply(s, thick) end
-    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
-    s = E.Tidy(s)
-    if ctx.extras and level == "thick" and math.random() < 0.15 then
-      s = E.Pick(openers) .. " " .. s
-    end
-    return s
+    s = applyTone(s, kind, level, ctx)
+    return E.Tidy(s)
+  end,
+  overlay = function(s, level, ctx)
+    local kind = E.SentenceType(s)
+    return E.Tidy(applyTone(s, kind, level, ctx))
   end,
 })

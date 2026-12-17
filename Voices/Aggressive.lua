@@ -49,23 +49,32 @@ local sentenceStyles = {
   imperative = { tail = { "Now!", "Move!" }, chance = 0.3 },
 }
 
+-- Tone only: no word swaps, just the punctuation shift (thick forces a period into an
+-- exclamation) plus lead/tail/opener flavor. Used both at the end of a full Aggressive
+-- translation and, layered on top of another voice, on its already-translated text.
+local function applyTone(s, kind, level, ctx)
+  if level == "thick" then s = s:gsub("%.$", "!") end
+  if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
+  if ctx.extras and level == "thick" and math.random() < 0.15 then
+    s = E.Pick(openers) .. " " .. s
+  end
+  return s
+end
+
 ns.RegisterVoice({
   key = "aggressive", label = "Aggressive", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
-  disclaimer = "Aggressive rewrites your message with a sharp, confrontational edge - check the preview before sending anything you don't want to sound like a threat.",
+  disclaimer = "Aggressive rewrites your message with a sharp, confrontational edge as your main voice - check the preview before sending anything you don't want to sound like a threat. Layered on top of a race/class voice, it only adds blunt leads/tails and sharper punctuation.",
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("aggressive"))
-    if level == "thick" then
-      s = E.Apply(s, thick)
-      s = s:gsub("%.$", "!")
-    end
-    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
-    s = E.Tidy(s)
-    if ctx.extras and level == "thick" and math.random() < 0.15 then
-      s = E.Pick(openers) .. " " .. s
-    end
-    return s
+    if level == "thick" then s = E.Apply(s, thick) end
+    s = applyTone(s, kind, level, ctx)
+    return E.Tidy(s)
+  end,
+  overlay = function(s, level, ctx)
+    local kind = E.SentenceType(s)
+    return E.Tidy(applyTone(s, kind, level, ctx))
   end,
 })

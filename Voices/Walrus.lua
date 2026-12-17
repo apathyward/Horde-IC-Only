@@ -63,8 +63,10 @@ ns.RegisterVoice({
   key = "walrus", label = "Walrus (aquatic form)", kind = "form", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
-    local s = E.Apply(text, words)
-    s = E.Apply(s, E.Nicknames("walrus"))
+    -- Nicknames run first so a multi-word race name (e.g. "night elf") is locked in before any
+    -- of Walrus's own single-word swaps below (e.g. "night" -> "the long dark") can break it up.
+    local s = E.Apply(text, E.Nicknames("walrus"))
+    s = E.Apply(s, words)
     if level == "thick" then s = E.MapWords(s, drawl) end
     -- walruses are in no hurry: a comma becomes a slow pause
     if ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.25 and "... " or ", " end) end

@@ -112,9 +112,11 @@ ns.RegisterVoice({
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
+    -- Nicknames run first so a multi-word race name (e.g. "night elf") is locked in before
+    -- Tauren's own single-word swaps below (e.g. "night" -> "moon") can break it up.
+    s = E.Apply(s, E.Nicknames("tauren"))
     if level == "thick" then s = E.Apply(s, thick) end
     s = E.Apply(s, normal)
-    s = E.Apply(s, E.Nicknames("tauren"))
     if level == "thick" and ctx.extras and math.random() < 0.6 then s = pause(s) end
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)

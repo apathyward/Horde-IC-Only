@@ -130,8 +130,10 @@ ns.RegisterVoice({
     local name = myName()
     keep[name:lower()] = true
     local s = E.Apply(text, E.Uncontract)
-    s = E.Apply(s, phrasesFor(name))
+    -- Nicknames run first so a multi-word race name (e.g. "night elf") is locked in before
+    -- Bear's own single-word swaps below (e.g. "night" -> "dark time") can break it up.
     s = E.Apply(s, E.Nicknames("bear"))
+    s = E.Apply(s, phrasesFor(name))
     s = dropTo(s)
     s = E.MapWords(s, simple)
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end

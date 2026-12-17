@@ -51,23 +51,33 @@ local sentenceStyles = {
   imperative = { tail = { "if that even helps.", "for all the good it'll do." }, chance = 0.25 },
 }
 
+-- Tone only: no word swaps, just the punctuation shift (thick drains an exclamation into
+-- "...") plus lead/tail/opener flavor. Used both at the end of a full Gloomy translation and,
+-- layered on top of another voice, on its already-translated text.
+local function applyTone(s, kind, level, ctx)
+  -- deflated energy: an exclamation loses its nerve and trails off
+  if level == "thick" then s = s:gsub("!$", "...") end
+  if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
+  if ctx.extras and math.random() < 0.15 then
+    s = E.Pick(openers) .. " " .. s
+  end
+  return s
+end
+
 ns.RegisterVoice({
   key = "gloomy", label = "Gloomy", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  disclaimer = "Gloomy rewrites your message with resigned, deflated phrasing as your main voice - check the preview if you want the point to still land. Layered on top of a race/class voice, it only adds sighing leads/tails and trailing punctuation.",
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("gloomy"))
-    if level == "thick" then
-      s = E.Apply(s, thick)
-      -- deflated energy: an exclamation loses its nerve and trails off
-      s = s:gsub("!$", "...")
-    end
-    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
-    s = E.Tidy(s)
-    if ctx.extras and math.random() < 0.15 then
-      s = E.Pick(openers) .. " " .. s
-    end
-    return s
+    if level == "thick" then s = E.Apply(s, thick) end
+    s = applyTone(s, kind, level, ctx)
+    return E.Tidy(s)
+  end,
+  overlay = function(s, level, ctx)
+    local kind = E.SentenceType(s)
+    return E.Tidy(applyTone(s, kind, level, ctx))
   end,
 })

@@ -101,8 +101,10 @@ ns.RegisterVoice({
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
-    s = E.Apply(s, normal)
+    -- Nicknames run first so race-name words aren't shadowed by Skyborne's own single-word
+    -- swaps below (e.g. "human" -> "short-lived one").
     s = E.Apply(s, E.Nicknames("skyborne"))
+    s = E.Apply(s, normal)
     if level == "thick" then s = E.Apply(s, thick) end
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)

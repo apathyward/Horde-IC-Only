@@ -71,8 +71,10 @@ ns.RegisterVoice({
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local isThick = level == "thick"
-    local s = E.Apply(text, words)
-    s = E.Apply(s, E.Nicknames("chicken"))
+    -- Nicknames run first so a multi-word race name (e.g. "night elf") is locked in before any
+    -- of Chicken's own single-word swaps below (e.g. "night" -> "roosting time") can break it up.
+    local s = E.Apply(text, E.Nicknames("chicken"))
+    s = E.Apply(s, words)
     s = E.MapWords(s, peck(isThick and 0.3 or 0.07))
     -- panicked clucks replace some commas
     if isThick and ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.2 and ", cluck, " or ", " end) end

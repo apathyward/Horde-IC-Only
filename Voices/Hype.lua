@@ -47,22 +47,32 @@ local sentenceStyles = {
   imperative = { tail = { "Let's gooo!", "You've got this!" }, chance = 0.25 },
 }
 
+-- Tone only: no word swaps, just the punctuation shift (thick forces a period into an
+-- exclamation) plus lead/tail/opener flavor. Used both at the end of a full Hype translation
+-- and, layered on top of another voice, on its already-translated text.
+local function applyTone(s, kind, level, ctx)
+  if level == "thick" then s = s:gsub("%.$", "!") end
+  if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
+  if ctx.extras and math.random() < 0.15 then
+    s = E.Pick(openers) .. " " .. s
+  end
+  return s
+end
+
 ns.RegisterVoice({
   key = "hype", label = "Hype Teammate", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  disclaimer = "Hype Teammate rewrites your message with relentless cheerleader energy as your main voice - check the preview before anything serious goes out. Layered on top of a race/class voice, it only adds hype leads/tails and exclamation points.",
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("hype"))
-    if level == "thick" then
-      s = E.Apply(s, thick)
-      s = s:gsub("%.$", "!")
-    end
-    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
-    s = E.Tidy(s)
-    if ctx.extras and math.random() < 0.15 then
-      s = E.Pick(openers) .. " " .. s
-    end
-    return s
+    if level == "thick" then s = E.Apply(s, thick) end
+    s = applyTone(s, kind, level, ctx)
+    return E.Tidy(s)
+  end,
+  overlay = function(s, level, ctx)
+    local kind = E.SentenceType(s)
+    return E.Tidy(applyTone(s, kind, level, ctx))
   end,
 })

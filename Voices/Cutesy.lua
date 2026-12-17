@@ -45,23 +45,33 @@ local sentenceStyles = {
   imperative = { tail = { "pwease~" }, chance = 0.2 },
 }
 
+-- Tone only: no word swaps, just the punctuation shift (thick turns a period into "~") plus
+-- lead/tail/opener flavor. Used both at the end of a full Cutesy translation and, layered on
+-- top of another voice, on its already-translated text.
+local function applyTone(s, kind, level, ctx)
+  if level == "thick" then s = s:gsub("%.$", "~") end
+  if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
+  if ctx.extras and math.random() < 0.12 then
+    s = E.Pick(openers) .. " " .. s
+  end
+  return s
+end
+
 ns.RegisterVoice({
   key = "cutesy", label = "Cutesy", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
   allLower = true,
+  disclaimer = "Cutesy rewrites your message with giggly baby-talk as your main voice - check the preview if you want to stay readable. Layered on top of a race/class voice, it only adds the odd giggle, tilde and soft tail.",
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("cutesy"))
-    if level == "thick" then
-      s = E.Apply(s, thick)
-      s = s:gsub("%.$", "~")
-    end
-    if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
-    s = E.Tidy(s)
-    if ctx.extras and math.random() < 0.12 then
-      s = E.Pick(openers) .. " " .. s
-    end
-    return s
+    if level == "thick" then s = E.Apply(s, thick) end
+    s = applyTone(s, kind, level, ctx)
+    return E.Tidy(s)
+  end,
+  overlay = function(s, level, ctx)
+    local kind = E.SentenceType(s)
+    return E.Tidy(applyTone(s, kind, level, ctx))
   end,
 })

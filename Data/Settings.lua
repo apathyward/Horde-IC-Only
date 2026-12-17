@@ -3,7 +3,7 @@ local _, ns = ...
 local E = ns.Loom
 
 local defaults = {
-  enabled = true, ic = true, forms = true, race = "auto", level = "normal",
+  enabled = true, ic = true, forms = true, race = "auto", level = "normal", personality = "none",
   channels = { SAY = true, YELL = true, PARTY = true, RAID = true, GUILD = false, OFFICER = false,
     WHISPER = true, INSTANCE_CHAT = true, EMOTE = false,
     -- numbered channels (/1 to /10): General, Trade and so on are on, the rest (such as an OOC channel) are off
@@ -132,4 +132,16 @@ function ns.ActiveLevel(voice)
   local lvl = ns.GetDB().level
   if voice and E.LevelValid(voice, lvl) then return lvl end
   return "normal"
+end
+
+-- Global personality overlay for a channel, or nil if none should apply. Returns nil when no
+-- personality is picked, and also when the channel's own resolved voice is already a
+-- personality (picked directly as the base voice) so a personality is never layered on itself.
+function ns.ActivePersonality(chatType)
+  local d = ns.GetDB()
+  local key = d.personality
+  if not key or key == "none" or not ns.voices[key] then return nil end
+  local base = ns.ActiveVoice(chatType)
+  if base and ns.voices[base] and ns.voices[base].kind == "personality" then return nil end
+  return key
 end

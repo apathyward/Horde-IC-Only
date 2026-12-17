@@ -403,6 +403,14 @@ function E.Speak(raceKey, level, text, max, opts)
 
   for _, extras in ipairs({ true, false }) do
     local out = E.Tidy(race.translate(base, level, { extras = extras }))
+    -- A global personality overlay (if picked, and not already the base voice itself) adds its
+    -- tone - openers, sentence leads/tails, punctuation shifts - without touching vocabulary
+    -- already settled by the race/class/form voice above.
+    local personality = opts.personality and ns.voices[opts.personality]
+    if personality and personality.overlay and personality ~= race then
+      local pLevel = E.LevelValid(opts.personality, level) and level or "normal"
+      out = E.Tidy(personality.overlay(out, pLevel, { extras = extras }))
+    end
     -- Druid forms don't capitalize: a bear or a chicken never learned its letters.
     if race.allLower then out = out:lower() end
     out = E.Restore(out, saved)

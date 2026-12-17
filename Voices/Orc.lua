@@ -116,8 +116,10 @@ ns.RegisterVoice({
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
-    s = E.Apply(s, normal)
+    -- Nicknames run first so race-name words aren't shadowed by Orc's own single-word swaps
+    -- below (e.g. "human" -> "pinkskin").
     s = E.Apply(s, E.Nicknames("orc"))
+    s = E.Apply(s, normal)
     if level == "thick" then
       s = E.Apply(s, thick)
       s = s:gsub(",", ".")

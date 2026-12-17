@@ -12,7 +12,7 @@ Your race is detected automatically, so there's nothing to set up — just talk.
 2. Unzip it into `_forever_/Interface/AddOns/`. The zip already contains a single `HordeICOnly/` folder, so you don't need to rename anything.
 3. Make sure the file ends up at `_forever_/Interface/AddOns/HordeICOnly/HordeICOnly.toc`, then restart the game.
 
-> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `Horde-IC-Only-1.10.0`) to exactly `HordeICOnly` — the folder name has to match the `.toc` file's name or WoW won't load it.
+> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `Horde-IC-Only-1.11.0`) to exactly `HordeICOnly` — the folder name has to match the `.toc` file's name or WoW won't load it.
 
 ## Voices
 
@@ -34,22 +34,23 @@ Warrior, Paladin, Hunter, Rogue, Priest, Shaman, Mage, Warlock, and Druid (out o
 
 The Thalassian (Skyborne) phrases are from memory and unchecked.
 
-**Personality voices** (pick one per chat channel, same as a race or class — these replace your race/class/form voice for that channel instead of combining with it):
+**Personality voices** (pick one per chat channel, same as a race or class — these replace your race/class/form voice for that channel instead of combining with it — or set a single global one in settings to *layer* its tone on top of whatever race/class/form you already picked, without touching its words):
 - **Flirty** ⚠️ — full of pet names and euphemisms; rewrites heavily
 - **Aggressive** ⚠️ — blunt and confrontational; rewrites heavily
-- **Cutesy** — giggly, lowercase, diminutive
-- **Hype Teammate** — relentlessly upbeat cheerleader
-- **Gloomy** — resigned and deflated, always expecting the worst (not a verbatim quote of any character, just that general vibe)
-- **Sarcastic** — dry, deadpan, "obviously"
-- **Paranoid** — convinced someone's always listening
+- **Cutesy** ⚠️ — giggly, lowercase, diminutive; rewrites heavily
+- **Hype Teammate** ⚠️ — relentlessly upbeat cheerleader; rewrites heavily
+- **Gloomy** ⚠️ — resigned and deflated, always expecting the worst (not a verbatim quote of any character, just that general vibe); rewrites heavily
+- **Sarcastic** ⚠️ — dry, deadpan, "obviously"; rewrites heavily
+- **Paranoid** ⚠️ — convinced someone's always listening; rewrites heavily
 
-⚠️ Flirty and Aggressive dramatically change what you typed, not just the flavor text — the settings UI marks them "(dramatic rewrite)" wherever you pick a voice, as a reminder to check the preview before you send.
+⚠️ Every personality dramatically changes what you typed, not just the flavor text — the settings UI marks them "(dramatic rewrite)" wherever you pick a voice, as a reminder to check the preview before you send. Picked as the global **Personality overlay** instead (layered on a race/class/form), the effect is much lighter: it only adds openers, leads/tails and punctuation shifts, never its own vocabulary, so the race/class/form voice's words stay intact.
 
 ## Settings
 
 Click the bear on the minimap, or type `/hic`. Right-click the bear to turn the addon on or off.
 
 - **Per channel:** turn the accent on/off and pick a voice — **Auto** (your form if shapeshifted, else your race), **Always my race**, or any fixed voice (including classes). Guild chat is off by default. `/1`–`/3` are on, `/4`–`/10` (e.g. an OOC channel on `/6`) are off — toggle any of them here.
+- **Personality overlay:** a single global dropdown (not per channel) that layers a personality's tone on top of whatever race/class/form voice is active — openers, leads/tails and punctuation only, never its words. Pick "None" to turn it off, or pick a personality directly in the per-channel voice dropdown above instead for the full, heavier rewrite.
 - **Out of character:** start a message with `(` or `//` to send it untouched.
 - **Custom words:** add your own word/phrase replacements — see below.
 
@@ -85,6 +86,7 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 ## Changelog
 
+- **1.11.0:** Personality voices can now *layer* on top of a race/class/form instead of only replacing it: a new global "Personality overlay" setting adds just the tone (openers, leads/tails, punctuation) without touching the base voice's vocabulary. All seven personalities now carry a disclaimer, since even the lighter overlay mode noticeably changes tone. Every voice (race, class and form) now has nicknames for the Alliance races too (human, dwarf, gnome, night elf), matching the style it already uses for Horde races. Fixed a word-order bug this surfaced: several voices (Bear, Cat, Chicken, Walrus, Tauren) have their own single-word swap for "night" ("dark time", "prowling hour", and so on) that ran before the race-name lookup, breaking "night elf" apart before it could be recognized as one phrase — nicknames now always run first.
 - **1.10.0:** Seven personality voices, selectable per channel instead of a race/class/form: Flirty, Aggressive, Cutesy, Hype Teammate, Gloomy, Sarcastic, and Paranoid. Flirty and Aggressive dramatically rewrite your text, so the settings UI marks them "(dramatic rewrite)" in every voice dropdown and on the accent-level row. Custom word/phrase substitutions gained a matching "Personality voice" category.
 - **1.9.3:** Fixed two more cases of broken word order after a swap: Orc's hardcoded "let's go" -> "to battle" word swap was firing at the same time as the newer suggestive-sentence framework, producing doubled-up lines like "I say we to battle kill the champion now!" ("to battle" is now one of the possible sentence leads instead, so it never stacks with the others). Also fixed the global "interrupt" -> "break the spell" swap reading badly in front of a direct object ("break the spell the healer") — it's now "silence", which reads correctly and is also the lingo raiders already use.
 - **1.9.2:** README rewritten for readability (quick TL;DR up top, Commands/Layout as tables, Voices section now also documents all nine class voices, which were previously missing from the docs). Added `CURSEFORGE.md` with ready-to-paste CurseForge project page field values. Settings UI: the custom word/phrase section now explains what it does and that it always overrides a voice's own rules, with extra spacing added so the longer text doesn't crowd the fields below it. Fixed four voices where a "kill X" line read with broken word order after swapping (e.g. Priest's "end their suffering the boss", Troll's "send ta Bwonsamdi da boss", Druid's "return to the earth the boss", Ghost Wolf's "take as prey the boss") — all now read as correct sentences.
