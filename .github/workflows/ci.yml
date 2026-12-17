@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Lua test suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install lua5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - name: Run tests
+        run: lua5.1 tests/run.lua
+
+  lint:
+    name: Lua syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install lua5.1
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - name: Compile-check every .lua file
+        run: |
+          status=0
+          while IFS= read -r -d '' f; do
+            if ! luac5.1 -p "$f"; then
+              status=1
+            fi
+          done < <(find . -name '*.lua' -not -path './.git/*' -print0)
+          exit $status
+
+  toc-consistency:
+    name: .toc file list matches repo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every listed file exists and every .lua file is listed
+        run: |
+          set -e
+          missing=0
+          while IFS= read -r line; do
+            case "$line" in
+              *.lua) f=$(echo "$line" | tr -d '\r' | tr '\\' '/'); [ -f "$f" ] || { echo "Missing: $f"; missing=1; } ;;
+            esac
+          done < HordeICOnly.toc
+          while IFS= read -r -d '' f; do
+            rel=${f#./}
+            grep -qiF "$(echo "$rel" | tr '/' '\\')" HordeICOnly.toc || { echo "Not in .toc: $rel"; missing=1; }
+          done < <(find . -name '*.lua' -not -path './.git/*' -not -path './tests/*' -not -path './tools/*' -print0)
+          exit $missing
+
+  secret-scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
