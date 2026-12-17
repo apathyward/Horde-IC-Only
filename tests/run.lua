@@ -228,7 +228,7 @@ local lw = E.Speak("walrus", "thick", "Hello Friend", 255, { ic = true }); check
 local lh = E.Speak("chicken", "thick", "Hello Friend", 255, { ic = true }); check("chicken all lowercase", lh == lh:lower(), lh)
 check("race voice keeps capitals", E.Speak("orc", "normal", "Hello friend", 255, { ic = true }):find("^[A-Z]"))
 -- "how are you today" style greetings get a voice-flavored answer, not a literal translation
-check("bear how are you today", E.Speak("bear", "normal", "how are you today", 255, { ic = false }):lower():find("how cub feel"))
+check("bear how are you today", many("bear", "normal", "how are you today", "cub"))
 check("undead how are you", many("undead", "normal", "how are you", "standing") or many("undead", "normal", "how are you", "upright"))
 local dd = E.Tidy("thanks pod-mate pod-mate, orrk orrk"); check("dedupe repeats", dd == "Thanks pod-mate, orrk", dd)
 check("clause comma", E.Tidy("my apologies I am late"):find("apologies,"))
@@ -238,6 +238,70 @@ local sv = E.Speak("skyborne", "thick", "if I were you I would wait", 255, { ic 
 check("skyborne wait as verb", not sv:find("would one moment"), sv)
 local tc = E.Speak("troll", "thick", "I can't believe you did that", 255, { ic = false })
 check("troll believe phrase intact", tc:find("b'lieve"), tc)
+
+-- greeting/intro phrase variety: each of these keys should offer exactly 5 choices per voice
+do
+  local greetingKeys = {
+    "how are you", "how are you today", "how are you doing", "how's it going",
+    "what's up", "nice to meet you", "pleased to meet you",
+  }
+  -- Collect distinct outputs over many trials: a voice that translates the phrase at all
+  -- must offer at least 5 variants, not fewer.
+  local function distinctOutputs(key, lvl, phrase)
+    local seen = {}
+    for _ = 1, 200 do
+      local out = E.Speak(key, lvl, phrase, 255, { ic = false })
+      if out then seen[out:lower()] = true end
+    end
+    local n = 0
+    for _ in pairs(seen) do n = n + 1 end
+    return n
+  end
+  for _, key in ipairs(ns.voiceOrder) do
+    for _, lvl in ipairs(ns.voices[key].levels) do
+      for _, phrase in ipairs(greetingKeys) do
+        local n = distinctOutputs(key, lvl, phrase)
+        -- a voice may not define every key (falls back to a literal/untranslated phrase, n == 1);
+        -- when it does translate it (n > 1), it must offer 5 variants, not fewer.
+        check(key .. "/" .. lvl .. " 5 variants for '" .. phrase .. "'", n == 1 or n >= 5, n)
+      end
+    end
+  end
+end
+
+-- direct yes/no-style answers must stay unambiguous: never degrade into hedging language
+do
+  local hedges = { "maybe", "perhaps", "i guess", "i suppose", "not sure", "i think so", "possibly" }
+  local affirmations = { "yes", "yes.", "ok", "okay", "sure", "alright", "aye" }
+  for _, key in ipairs(ns.voiceOrder) do
+    for _, lvl in ipairs(ns.voices[key].levels) do
+      for _, s in ipairs(affirmations) do
+        for _ = 1, 15 do
+          local out = E.Speak(key, lvl, s, 255, { ic = false })
+          if out then
+            local lo = out:lower()
+            for _, h in ipairs(hedges) do
+              check(key .. "/" .. lvl .. " '" .. s .. "' stays definite", not lo:find(h, 1, true), out)
+            end
+          end
+        end
+      end
+    end
+  end
+end
+
+-- SavedVariables must survive an addon version upgrade: existing values are kept, new defaults are added
+do
+  HordeICOnlyDB = { enabled = false, level = "thick", channels = { SAY = false } }
+  ns.db = nil -- force GetDB() to re-run fill() against this "stale" saved table
+  local d = ns.GetDB()
+  check("upgrade keeps existing enabled", d.enabled == false)
+  check("upgrade keeps existing level", d.level == "thick")
+  check("upgrade keeps existing channel override", d.channels.SAY == false)
+  check("upgrade backfills new top-level default", d.minimap ~= nil and d.minimap.angle == 215)
+  check("upgrade backfills new channel default", d.channels.GUILD == false and d.channels.WHISPER == true)
+  check("upgrade backfills feedback table", d.feedback ~= nil and d.feedback.enabled == false)
+end
 local to = E.Speak("orc", "thick", "I don't know anything", 255, { ic = false }); check("orc runs", to ~= nil)
 local bd = E.Speak("bear", "normal", "i need to eat", 255, { ic = false }); check("bear drops to", bd:find("need eat"), bd)
 local ns2 = E.Speak("undead", "normal", "i'm not sure", 255, { ic = false }); check("not sure stays sensible", not ns2:find("not indeed"), ns2)
