@@ -1,0 +1,56 @@
+-- Paladin: a class voice (not a race), available to any Horde paladin regardless of race.
+-- Formal, devout, Light-themed speech. Normal: courteous vocabulary. Thick: devout phrasing
+-- with an occasional "by the Light" preface.
+local _, ns = ...
+local E = ns.Loom
+
+local normal = E.Compile({
+  { "hello there", "The Light's greetings" }, { "hello", "The Light's greetings" }, { "hi", "Well met" },
+  { "greetings", "The Light's greetings" }, { "goodbye", "The Light guide you" }, { "farewell", "The Light guide you" },
+  { "bye", "The Light guide you" },
+  { "how are you", { "steady in the Light", "well and resolved", "at peace, and you", "firm in faith", "well, thank the Light" } },
+  { "how are you today", { "steady in the Light today", "well and resolved today", "at peace today, and you", "firm in faith today", "well today, thank the Light" } },
+  { "how are you doing", { "steady in the Light", "well and resolved", "at peace, and you", "firm in faith", "well, thank the Light" } },
+  { "how's it going", { "steady in the Light", "well and resolved", "at peace, and you", "firm in faith", "well, thank the Light" } },
+  { "what's up", { "what troubles you", "how may I serve", "speak, and be heard", "what do you ask of me", "what weighs on you" } },
+  { "what is up", { "what troubles you", "how may I serve", "speak, and be heard", "what do you ask of me", "what weighs on you" } },
+  { "nice to meet you", { "the Light smiles on this meeting", "well met, and blessed", "an honor to stand with you", "the Light welcomes you", "glad to know you" } },
+  { "pleased to meet you", { "the Light smiles on this meeting", "well met, and blessed", "an honor to stand with you", "the Light welcomes you", "glad to know you" } },
+  { "my name is", { "I am known as", "the Light calls me", "my name, by the Light, is", "I go by", "call me" } },
+  { "yes", "aye" }, { "aye", "aye" }, { "ok", "so be it" }, { "okay", "so be it" }, { "very well", "so be it" },
+  { "alright", "so be it" }, { "all right", "so be it" }, { "sure", "gladly" }, { "indeed", "truly" }, { "no", "I must refuse" },
+  { "thank you", "the Light thanks you" }, { "thanks", "the Light thanks you" },
+  { "sorry", "forgive me" }, { "my apologies", "forgive me" },
+  { "good luck", "may the Light shield you" }, { "see you later", "until the Light brings us together again" },
+  { "wow", "by the Light" }, { "ha", "ha" }, { "ha ha", "ha ha" }, { "heh", "heh" },
+  { "friend", "ally" }, { "friends", "allies" }, { "enemy", "the unjust" }, { "enemies", "the unjust" },
+  { "everyone", "all here" }, { "people", "the faithful" }, { "home", "the sanctuary" }, { "house", "the sanctuary" },
+  { "fast", "swift" }, { "quickly", "swiftly" }, { "run", "make haste" }, { "fight", "stand for justice" },
+  { "kill", "end" }, { "angry", "righteously angered" }, { "mad", "righteously angered" }, { "happy", "blessed" },
+  { "tired", "weary in body, not in faith" }, { "weary", "weary in body, not in faith" },
+  { "gold", "offerings" }, { "money", "offerings" }, { "hurry", "with haste, now" },
+  { "afraid", "uneasy" }, { "scared", "uneasy" },
+})
+
+local thick = E.Compile({
+  { "i am", "I am, by the Light," }, { "i will", "I shall" }, { "i would", "I shall" }, { "i think", "I believe" },
+  { "please", "if the Light wills it" }, { "would you", "would you kindly" },
+  { "going to", "shall" }, { "want to", "wish to" },
+})
+
+local preface = { "By the Light,", "The Light wills it:", "In the Light's name,", "As the Sunwalkers teach," }
+
+ns.RegisterVoice({
+  key = "paladin", label = "Paladin", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
+  translate = function(text, level, ctx)
+    local s = E.Apply(text, E.Uncontract)
+    s = E.Apply(s, normal)
+    s = E.Apply(s, E.Nicknames("paladin"))
+    if level == "thick" then s = E.Apply(s, thick) end
+    s = E.Tidy(s)
+    if ctx.extras and level == "thick" and math.random() < 0.15 then
+      s = E.Pick(preface) .. " " .. s:sub(1, 1):lower() .. s:sub(2)
+    end
+    return s
+  end,
+})

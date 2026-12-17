@@ -100,7 +100,7 @@ local function pause(s)
 end
 
 ns.RegisterVoice({
-  key = "tauren", label = "Tauren", raceTokens = { "Tauren" }, levels = { "normal", "thick" },
+  key = "tauren", label = "Tauren", kind = "race", raceTokens = { "Tauren" }, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local s = E.Apply(text, E.Uncontract)
     if level == "thick" then s = E.Apply(s, thick) end

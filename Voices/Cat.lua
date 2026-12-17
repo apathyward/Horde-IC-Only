@@ -71,7 +71,7 @@ local lines = {
 }
 
 ns.RegisterVoice({
-  key = "cat", label = "Cat form", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
+  key = "cat", label = "Cat form", kind = "form", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
   translate = function(text, level, ctx)
     local s = E.Apply(text, normal)
     s = E.Apply(s, E.Nicknames("cat"))

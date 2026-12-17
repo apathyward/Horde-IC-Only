@@ -68,7 +68,7 @@ local function normalSpeech(text, ctx)
   end)
   if ctx.extras then
     if math.random() < 0.3 then s = stutter(s) end
-    if math.random() < 0.7 then
+    if math.random() < 0.3 then
       if not E.EndsWithMark(s) then s = s .. "." end
       s = s .. " " .. E.Pick(strains)
     end
@@ -206,7 +206,7 @@ local function apothecarySpeech(text, ctx)
 end
 
 ns.RegisterVoice({
-  key = "undead", label = "Undead", raceTokens = { "Scourge", "Undead" },
+  key = "undead", label = "Undead", kind = "race", raceTokens = { "Scourge", "Undead" },
   levels = { "normal", "thick", "apothecary" },
   levelNotes = { normal = "Locked jaw", thick = "Gutterspeak (clicks and clacks)", apothecary = "Royal Apothecary Society" },
   translate = function(text, level, ctx)

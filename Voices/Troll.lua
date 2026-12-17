@@ -97,7 +97,7 @@ local function thWords(w)
 end
 
 ns.RegisterVoice({
-  key = "troll", label = "Troll", raceTokens = { "Troll" }, levels = { "normal", "thick" },
+  key = "troll", label = "Troll", kind = "race", raceTokens = { "Troll" }, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local s = text
     if level == "thick" then s = E.Apply(s, thick) end

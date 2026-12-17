@@ -22,7 +22,6 @@ local function phrasesFor(name)
     { "people", "cubs" }, { "everyone", "everybear" }, { "everybody", "everybear" },
     { "anyone", "anybear" }, { "anybody", "anybear" }, { "someone", "somebear" }, { "somebody", "somebear" },
     { "no one", "nobear" }, { "noone", "nobear" }, { "nobody", "nobear" }, { "nothing", "nobear" },
-    { "hello", "hrrm, hello" },
     { "do not", "not" }, { "does not", "not" }, { "did not", "not" }, { "cannot", "not can" },
     { "don't", "not" }, { "doesn't", "not" }, { "didn't", "not" }, { "can't", "not can" }, { "won't", "not" },
     { "can not", "not can" }, { "will not", "not" },
@@ -39,14 +38,14 @@ local function phrasesFor(name)
     { "well done", "good work" }, { "back in a moment", n .. " back soon" }, { "back shortly", n .. " back soon" },
     { "back in moment", n .. " back soon" }, { "see you later", n .. " see cub later" },
     { "see you", n .. " see cub" }, { "going to", "go to" }, { "greetings", "hello" },
-    { "how are you", { "how cub feel", "cub strong", "cub good", "hrrm, cub feel good", "cub feel ok" } },
-    { "how are you today", { "how cub feel today", "cub strong today", "cub good today", "hrrm, cub ok today", "cub feel ok today" } },
-    { "how are you doing", { "how cub feel", "cub strong", "cub good", "hrrm, cub ok", "cub feel good" } },
-    { "how's it going", { "how cub feel", "cub strong", "cub good", "hrrm, cub ok", "cub feel good" } },
-    { "what's up", { "what cub do", "cub do what", "what cub want", "hrrm, what cub need", "cub do what now" } },
-    { "what is up", { "what cub do", "cub do what", "what cub want", "hrrm, what cub need", "cub do what now" } },
-    { "nice to meet you", { n .. " like cub", n .. " happy, new cub", "hrrm, good cub", n .. " smell friend", "good, new cub" } },
-    { "pleased to meet you", { n .. " like cub", n .. " happy, new cub", "hrrm, good cub", n .. " smell friend", "good, new cub" } },
+    { "how are you", { "how cub feel", "cub strong", "cub good", n .. " feel good", "cub feel ok" } },
+    { "how are you today", { "how cub feel today", "cub strong today", "cub good today", n .. " ok today", "cub feel ok today" } },
+    { "how are you doing", { "how cub feel", "cub strong", "cub good", n .. " ok", "cub feel good" } },
+    { "how's it going", { "how cub feel", "cub strong", "cub good", n .. " ok", "cub feel good" } },
+    { "what's up", { "what cub do", "cub do what", "what cub want", n .. " want know what cub need", "cub do what now" } },
+    { "what is up", { "what cub do", "cub do what", "what cub want", n .. " want know what cub need", "cub do what now" } },
+    { "nice to meet you", { n .. " like cub", n .. " happy, new cub", n .. " smell good cub", n .. " smell friend", "good, new cub" } },
+    { "pleased to meet you", { n .. " like cub", n .. " happy, new cub", n .. " smell good cub", n .. " smell friend", "good, new cub" } },
     -- the bear's world: honey, caves, cubs, cold time
     { "food", "honey" }, { "gold", "shiny" }, { "coin", "shiny" }, { "money", "shiny" }, { "home", "cave" },
     { "house", "cave" }, { "hut", "cave" }, { "inn", "cave" }, { "mom", "mama bear" }, { "mother", "mama bear" },
@@ -115,11 +114,11 @@ local function simple(w)
   return stem
 end
 
-local closers = { "Rawr.", "Grrr.", "*growl*", "%s strong.", "Hrrm." }
-local openers = { "Hrrm.", "Grr.", "Rawr." }
+local closers = { "Rawr.", "*growl*", "*huffs*", "*grunts*" }
+local openers = { "*grunts*", "Rawr.", "*huffs*" }
 
 ns.RegisterVoice({
-  key = "bear", label = "Bear form", raceTokens = {}, levels = { "normal" }, allLower = true,
+  key = "bear", label = "Bear form", kind = "form", raceTokens = {}, levels = { "normal" }, allLower = true,
   translate = function(text, _, ctx)
     local name = myName()
     keep[name:lower()] = true
@@ -133,7 +132,7 @@ ns.RegisterVoice({
       if math.random() < 0.08 then s = E.Pick(openers) .. " " .. s end
       if math.random() < 0.15 then
         if not E.EndsWithMark(s) then s = s .. "." end
-        s = s .. " " .. E.Pick(closers):format(name)
+        s = s .. " " .. E.Pick(closers)
       end
     end
     return s

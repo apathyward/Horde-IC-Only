@@ -1,0 +1,51 @@
+-- Mage: a class voice (not a race), available to any Horde mage regardless of race.
+-- Arcane, academic, precise diction. Normal: scholarly vocabulary. Thick: pompous,
+-- over-explains with arcane theory, occasionally mid-sentence.
+local _, ns = ...
+local E = ns.Loom
+
+local normal = E.Compile({
+  { "hello there", "Arcane greetings" }, { "hello", "Arcane greetings" }, { "hi", "Greetings" },
+  { "greetings", "Arcane greetings" }, { "goodbye", "Until our paths recombine" }, { "farewell", "Until our paths recombine" },
+  { "bye", "Until our paths recombine" },
+  { "how are you", { "theoretically well", "stable, as calculated", "my mana is replenished, thank you", "quite well, and you", "functioning within expected parameters" } },
+  { "how are you today", { "theoretically well today", "stable today, as calculated", "my mana is replenished today, thank you", "quite well today, and you", "functioning within expected parameters today" } },
+  { "how are you doing", { "theoretically well", "stable, as calculated", "my mana is replenished, thank you", "quite well, and you", "functioning within expected parameters" } },
+  { "how's it going", { "theoretically well", "stable, as calculated", "my mana is replenished, thank you", "quite well, and you", "functioning within expected parameters" } },
+  { "what's up", { "what is the variable in question", "state your query", "what requires my attention", "what do you need calculated", "speak your query" } },
+  { "what is up", { "what is the variable in question", "state your query", "what requires my attention", "what do you need calculated", "speak your query" } },
+  { "nice to meet you", { "a pleasure, academically speaking", "well met, fellow scholar", "an intriguing introduction", "glad to make your acquaintance", "welcome, I'm sure you'll prove interesting" } },
+  { "pleased to meet you", { "a pleasure, academically speaking", "well met, fellow scholar", "an intriguing introduction", "glad to make your acquaintance", "welcome, I'm sure you'll prove interesting" } },
+  { "my name is", { "I am designated", "the archives know me as", "my name, for the record, is", "I am called", "you may refer to me as" } },
+  { "yes", "correct" }, { "aye", "correct" }, { "ok", "acceptable" }, { "okay", "acceptable" },
+  { "very well", "acceptable" }, { "alright", "acceptable" }, { "all right", "acceptable" },
+  { "sure", "certainly" }, { "indeed", "precisely" }, { "no", "incorrect" },
+  { "thank you", "much appreciated, academically" }, { "thanks", "much appreciated, academically" },
+  { "sorry", "a calculation error on my part" }, { "my apologies", "a calculation error on my part" },
+  { "good luck", "may your variables align" }, { "see you later", "until our equations intersect again" },
+  { "wow", "fascinating" }, { "ha", "heh" }, { "ha ha", "heh heh" }, { "heh", "heh" },
+  { "friend", "colleague" }, { "friends", "colleagues" }, { "enemy", "the uninformed" }, { "enemies", "the uninformed" },
+  { "everyone", "the whole faculty" }, { "people", "scholars" }, { "home", "the tower" }, { "house", "the tower" },
+  { "fast", "instantaneous" }, { "quickly", "instantaneously" }, { "run", "teleport, figuratively" },
+  { "fight", "engage theoretically" }, { "kill", "neutralize" }, { "angry", "destabilized" }, { "mad", "destabilized" },
+  { "happy", "intellectually satisfied" }, { "tired", "mana-depleted" }, { "weary", "mana-depleted" },
+  { "gold", "research funding" }, { "money", "research funding" }, { "hurry", "with haste, precisely" },
+  { "afraid", "uncertain of the outcome" }, { "scared", "uncertain of the outcome" },
+})
+
+local thick = E.Compile({
+  { "i am", "I am, as my calculations show," }, { "i will", "I shall, theoretically" }, { "i think", "my hypothesis is" },
+  { "please", "if you would be so precise as to" }, { "going to", "intend to" }, { "want to", "desire to" },
+})
+
+ns.RegisterVoice({
+  key = "mage", label = "Mage", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
+  translate = function(text, level, ctx)
+    local s = E.Apply(text, E.Uncontract)
+    s = E.Apply(s, normal)
+    s = E.Apply(s, E.Nicknames("mage"))
+    if level == "thick" then s = E.Apply(s, thick) end
+    s = E.Tidy(s)
+    return s
+  end,
+})

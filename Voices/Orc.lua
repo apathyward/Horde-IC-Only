@@ -101,10 +101,10 @@ local function terse(s, chance)
   return s
 end
 
-local openers = { "Hrm.", "Hmph.", "Bah." }
+local openers = { "Tch.", "Hmph.", "Bah." }
 
 ns.RegisterVoice({
-  key = "orc", label = "Orc", raceTokens = { "Orc" }, levels = { "normal", "thick" },
+  key = "orc", label = "Orc", kind = "race", raceTokens = { "Orc" }, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)

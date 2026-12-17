@@ -12,6 +12,7 @@ local defaults = {
   minimap = { hide = false, angle = 215 },
   channelVoice = {},
   feedback = { enabled = false, words = {}, flags = {}, count = 0 },
+  custom = { list = {}, nextId = 1 },
 }
 
 local function fill(dst, src)
@@ -42,22 +43,62 @@ end
 
 local function travelVoice() return isSkyborne() and "chicken" or "cat" end
 
--- Voice for the current druid form (bear, cat, walrus or chicken), otherwise nil.
+-- Player's class, as the unlocalized token ("DRUID", "SHAMAN", ...), or nil if unavailable.
+function ns.PlayerClass()
+  if not UnitClass then return nil end
+  local _, token = UnitClass("player")
+  return token
+end
+
+-- Which form voices a class can ever take. Only druids shapeshift into bear/cat/aquatic/travel
+-- form, and only shamans take Ghost Wolf form, so there is no point offering either one to a
+-- class that can never use it.
+local classForms = {
+  DRUID = { "bear", "cat", "walrus", "chicken" },
+  SHAMAN = { "ghostwolf" },
+}
+
+-- Whether the current class has any form voice at all (used to hide the settings UI toggle).
+function ns.HasFormVoices()
+  return classForms[ns.PlayerClass()] ~= nil
+end
+
+-- Form voice keys available to the current class (e.g. {"bear","cat","walrus","chicken"} for a
+-- druid), or nil for a class with no form voices.
+function ns.FormVoiceKeys()
+  return classForms[ns.PlayerClass()]
+end
+
+-- Voice for the current druid form (bear, cat, walrus or chicken) or Ghost Wolf, otherwise nil.
 function ns.FormVoice()
-  if GetShapeshiftFormID then
-    local id = GetShapeshiftFormID()
-    if id == 1 then return "cat" elseif id == 5 or id == 8 then return "bear"
-    elseif id == 4 then return "walrus" elseif id == 3 then return travelVoice() end
-  end
-  if GetShapeshiftForm and GetShapeshiftFormInfo then
-    local i = GetShapeshiftForm()
-    if i and i > 0 then
-      local icon = tostring((GetShapeshiftFormInfo(i)) or "")
-      if icon:find("BearForm", 1, true) then return "bear" end
-      if icon:find("CatForm", 1, true) then return "cat" end
-      if icon:find("AquaticForm", 1, true) then return "walrus" end
-      if icon:find("TravelForm", 1, true) then return travelVoice() end
+  local class = ns.PlayerClass()
+  if class == "DRUID" then
+    if GetShapeshiftFormID then
+      local id = GetShapeshiftFormID()
+      if id == 1 then return "cat" elseif id == 5 or id == 8 then return "bear"
+      elseif id == 4 then return "walrus" elseif id == 3 then return travelVoice() end
     end
+    if GetShapeshiftForm and GetShapeshiftFormInfo then
+      local i = GetShapeshiftForm()
+      if i and i > 0 then
+        local icon = tostring((GetShapeshiftFormInfo(i)) or "")
+        if icon:find("BearForm", 1, true) then return "bear" end
+        if icon:find("CatForm", 1, true) then return "cat" end
+        if icon:find("AquaticForm", 1, true) then return "walrus" end
+        if icon:find("TravelForm", 1, true) then return travelVoice() end
+      end
+    end
+  elseif class == "SHAMAN" then
+    -- Ghost Wolf's numeric shapeshift ID has varied across game versions, so the icon (stable
+    -- since Vanilla) is checked first and is the only reliable signal either way.
+    if GetShapeshiftForm and GetShapeshiftFormInfo then
+      local i = GetShapeshiftForm()
+      if i and i > 0 then
+        local icon = tostring((GetShapeshiftFormInfo(i)) or "")
+        if icon:find("SpiritWolf", 1, true) then return "ghostwolf" end
+      end
+    end
+    if GetShapeshiftFormID and GetShapeshiftFormID() == 16 then return "ghostwolf" end
   end
 end
 

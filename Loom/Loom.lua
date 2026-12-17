@@ -267,6 +267,12 @@ function ns.RegisterVoice(def)
   ns.voiceOrder[#ns.voiceOrder + 1] = def.key
 end
 
+-- "race", "class" or "form" (set on each voice's RegisterVoice call), or nil if unknown.
+function ns.VoiceKind(key)
+  local v = ns.voices[key]
+  return v and v.kind
+end
+
 function ns.Azerothize(text)
   if not lexiconCompiled then lexiconCompiled = E.Compile(lexiconRules) end
   return E.Apply(text, lexiconCompiled)
@@ -305,6 +311,7 @@ function E.Speak(raceKey, level, text, max, opts)
   local protected, saved = E.Protect(text)
   local base = ns.Normalize(protected)
   if opts.ic ~= false then base = ns.Azerothize(base) end
+  if ns.ApplyCustomByKind then base = ns.ApplyCustomByKind(base, raceKey) end
 
   for _, extras in ipairs({ true, false }) do
     local out = E.Tidy(race.translate(base, level, { extras = extras }))

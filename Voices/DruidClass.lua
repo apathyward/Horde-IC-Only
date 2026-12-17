@@ -1,0 +1,56 @@
+-- Druid (class voice): calm, nature-and-balance speech used while NOT shapeshifted.
+-- This is distinct from the Bear/Cat/Walrus/Chicken form voices, which take over
+-- automatically while shapeshifted (see Data/Settings.lua's ns.FormVoice()); this is the
+-- druid's everyday, humanoid-form voice.
+-- Normal: nature vocabulary. Thick: leans harder on growth/season imagery.
+local _, ns = ...
+local E = ns.Loom
+
+local normal = E.Compile({
+  { "hello there", "Nature's greetings" }, { "hello", "Nature's greetings" }, { "hi", "Well met" },
+  { "greetings", "Nature's greetings" }, { "goodbye", "Grow well" }, { "farewell", "Grow well" }, { "bye", "Grow well" },
+  { "how are you", { "rooted and well", "growing steady", "in balance with the wild", "well, and you", "at peace with the seasons" } },
+  { "how are you today", { "rooted and well today", "growing steady today", "in balance with the wild today", "well today, and you", "at peace with the seasons today" } },
+  { "how are you doing", { "rooted and well", "growing steady", "in balance with the wild", "well, and you", "at peace with the seasons" } },
+  { "how's it going", { "rooted and well", "growing steady", "in balance with the wild", "well, and you", "at peace with the seasons" } },
+  { "what's up", { "what does the wild tell you", "what troubles the grove", "speak, what do you need", "what stirs in you", "what is it" } },
+  { "what is up", { "what does the wild tell you", "what troubles the grove", "speak, what do you need", "what stirs in you", "what is it" } },
+  { "nice to meet you", { "the grove welcomes you", "well met, under the old trees", "glad our roots crossed", "welcome, kin of the wild", "a fine new growth, this" } },
+  { "pleased to meet you", { "the grove welcomes you", "well met, under the old trees", "glad our roots crossed", "welcome, kin of the wild", "a fine new growth, this" } },
+  { "my name is", { "the grove knows me as", "I am called", "my name, among the trees, is", "I go by", "call me" } },
+  { "yes", "aye" }, { "aye", "aye" }, { "ok", "the grove agrees" }, { "okay", "the grove agrees" },
+  { "very well", "the grove agrees" }, { "alright", "the grove agrees" }, { "all right", "the grove agrees" },
+  { "sure", "aye" }, { "indeed", "aye" }, { "no", "the balance forbids it" },
+  { "thank you", "the grove thanks you" }, { "thanks", "the grove thanks you" },
+  { "sorry", "my apologies, kin" }, { "my apologies", "my apologies, kin" },
+  { "good luck", "may you grow strong" }, { "see you later", "until our roots cross again" },
+  { "wow", "how the wild surprises" }, { "ha", "heh" }, { "ha ha", "heh heh" }, { "heh", "heh" },
+  { "friend", "kin of the wild" }, { "friends", "kin of the wild" }, { "enemy", "the blighted" }, { "enemies", "the blighted" },
+  { "everyone", "all the grove" }, { "people", "kin" }, { "home", "the grove" }, { "house", "the grove" },
+  { "fast", "swift as the wind through leaves" }, { "quickly", "swift as the wind through leaves" },
+  { "run", "race the wind" }, { "fight", "defend the balance" }, { "kill", "return to the earth" },
+  { "angry", "stormy" }, { "mad", "stormy" }, { "happy", "in full bloom" }, { "tired", "wilted" }, { "weary", "wilted" },
+  { "gold", "offerings" }, { "money", "offerings" }, { "hurry", "swiftly, kin" }, { "afraid", "unsettled" }, { "scared", "unsettled" },
+})
+
+local thick = E.Compile({
+  { "i am", "I am, as the seasons turn," }, { "i will", "I shall" }, { "i think", "the wild tells me" },
+  { "please", "if the balance allows" }, { "going to", "shall" }, { "want to", "wish to" },
+})
+
+local preface = { "As the Druids of the Claw teach,", "As the seasons turn,", "The Wilds remember:" }
+
+ns.RegisterVoice({
+  key = "druidclass", label = "Druid (out of form)", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
+  translate = function(text, level, ctx)
+    local s = E.Apply(text, E.Uncontract)
+    s = E.Apply(s, normal)
+    s = E.Apply(s, E.Nicknames("druidclass"))
+    if level == "thick" then s = E.Apply(s, thick) end
+    s = E.Tidy(s)
+    if ctx.extras and level == "thick" and math.random() < 0.15 then
+      s = E.Pick(preface) .. " " .. s:sub(1, 1):lower() .. s:sub(2)
+    end
+    return s
+  end,
+})
