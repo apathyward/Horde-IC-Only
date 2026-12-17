@@ -77,7 +77,11 @@ function ns.RefreshPanel()
   raceBtn:SetText("Race: " .. label)
   local lvl = ns.ActiveLevel(voice)
   local note = voice and ns.voices[voice].levelNotes and ns.voices[voice].levelNotes[lvl]
-  levelBtn:SetText("Level: " .. lvl .. (note and (" - " .. note) or ""))
+  -- A shapeshifted druid form takes priority over the race choice (see ActiveVoice), and some
+  -- forms (Bear) only have one level, so clicking would otherwise look like it does nothing.
+  local suffix = not voice and " (no voice detected)" or (#ns.voices[voice].levels <= 1 and " (only option)" or "")
+  levelBtn:SetText("Level: " .. lvl .. (note and (" - " .. note) or "") .. suffix)
+  levelBtn:SetEnabled(voice ~= nil and #ns.voices[voice].levels > 1)
   updatePreview(panel.input:GetText())
 end
 
