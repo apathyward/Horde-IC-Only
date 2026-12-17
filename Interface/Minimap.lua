@@ -17,7 +17,7 @@ end
 
 function ns.BuildMinimap()
   if button or not Minimap then return end
-  button = CreateFrame("Button", "HordeICOnlyMinimapButton", Minimap)
+  button = CreateFrame("Button", "RPMaxxerMinimapButton", Minimap)
   button:SetSize(31, 31)
   button:SetFrameStrata("MEDIUM")
   button:SetFrameLevel(8)
@@ -60,7 +60,7 @@ function ns.BuildMinimap()
   button:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
   button:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-    GameTooltip:AddLine("Horde IC Only")
+    GameTooltip:AddLine("RPMaxxer")
     GameTooltip:AddLine("Left-click: settings", 1, 1, 1)
     GameTooltip:AddLine("Right-click: on/off", 1, 1, 1)
     GameTooltip:AddLine("Drag: move", 1, 1, 1)

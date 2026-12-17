@@ -10,26 +10,26 @@ permissions:
 
 jobs:
   package:
-    name: Build and attach HordeICOnly.zip
+    name: Build and attach RPMaxxer.zip
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Stage addon files under a HordeICOnly/ folder
+      - name: Stage addon files under a RPMaxxer/ folder
         run: |
           set -e
-          mkdir -p dist/HordeICOnly
+          mkdir -p dist/RPMaxxer
           # Only runtime addon files - skip dev-only tests/tools/CI config so the
           # zip's top-level folder, once extracted, drops straight into AddOns/
-          # already named to match HordeICOnly.toc (no manual rename needed).
-          cp -r Chat Data Interface Lexicon Loom Voices HordeICOnly.toc README.md LICENSE dist/HordeICOnly/
+          # already named to match RPMaxxer.toc (no manual rename needed).
+          cp -r Chat Data Interface Lexicon Loom Voices RPMaxxer.toc README.md LICENSE dist/RPMaxxer/
 
       - name: Zip with a stable, version-independent name
         run: |
           cd dist
-          zip -r HordeICOnly.zip HordeICOnly
+          zip -r RPMaxxer.zip RPMaxxer
 
       - name: Attach to the GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/HordeICOnly.zip
+          files: dist/RPMaxxer.zip

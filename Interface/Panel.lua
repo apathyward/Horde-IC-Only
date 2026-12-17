@@ -1,4 +1,4 @@
--- Settings window: /hic or the minimap bear.
+-- Settings window: /rpmaxxer or the minimap bear.
 local _, ns = ...
 local E = ns.Loom
 
@@ -193,7 +193,7 @@ local function build()
     SHAMAN = "Speak as a spirit-touched wolf in Ghost Wolf form",
   }
 
-  local f = CreateFrame("Frame", "HordeICOnlyPanel", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+  local f = CreateFrame("Frame", "RPMaxxerPanel", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
   -- Two columns so the window fits on screen: voice/accent/channel settings on the left,
   -- preview, custom words and feedback on the right. Only the left column shrinks when the
   -- class has no form voices (offset), so the frame height follows the left column.
@@ -211,14 +211,14 @@ local function build()
     tile = true, tileSize = 32, edgeSize = 32, insets = { left = 11, right = 12, top = 12, bottom = 11 },
   })
   f:Hide()
-  tinsert(UISpecialFrames, "HordeICOnlyPanel")
+  tinsert(UISpecialFrames, "RPMaxxerPanel")
 
   local title = f:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
   title:SetPoint("TOP", 0, -18)
-  title:SetText("Horde IC Only")
+  title:SetText("RPMaxxer")
   -- Explicit textures: some clients ship UIPanelCloseButton without its art, leaving an
   -- invisible (but clickable) button in the corner.
-  local close = CreateFrame("Button", "HordeICOnlyPanelClose", f, "UIPanelCloseButton")
+  local close = CreateFrame("Button", "RPMaxxerPanelClose", f, "UIPanelCloseButton")
   close:SetPoint("TOPRIGHT", -6, -6)
   close:SetSize(32, 32)
   close:SetNormalTexture("Interface\\Buttons\\UI-Panel-MinimizeButton-Up")
@@ -395,7 +395,7 @@ local function build()
   local listLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
   listLabel:SetPoint("TOPLEFT", RX + 2, -394)
   listLabel:SetText("Your custom words")
-  local cwScroll = CreateFrame("ScrollFrame", "HordeICOnlyCustomScroll", f, "UIPanelScrollFrameTemplate")
+  local cwScroll = CreateFrame("ScrollFrame", "RPMaxxerCustomScroll", f, "UIPanelScrollFrameTemplate")
   cwScroll:SetPoint("TOPLEFT", RX + 2, -412)
   cwScroll:SetSize(306, 140)
   local cwContent = CreateFrame("Frame", nil, cwScroll)

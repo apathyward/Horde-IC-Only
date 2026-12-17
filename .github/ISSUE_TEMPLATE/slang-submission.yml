@@ -1,5 +1,5 @@
 name: Slang submission
-description: Share slang or bad translations from /hic export
+description: Share slang or bad translations from /rpmaxxer export
 labels: ["slang-submission"]
 body:
   - type: markdown
@@ -9,8 +9,8 @@ body:
   - type: textarea
     id: export
     attributes:
-      label: Paste the /hic export block
-      description: Starts with HIC1
+      label: Paste the /rpmaxxer export block
+      description: Starts with RPM1
       render: text
     validations:
       required: true

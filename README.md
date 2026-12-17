@@ -1,4 +1,4 @@
-# Horde IC Only
+# RPMaxxer
 
 A WoW **Forever** (Interface 16001) addon that puts your chat in character.
 
@@ -8,11 +8,11 @@ Your race is detected automatically, so there's nothing to set up — just talk.
 
 ## Install
 
-1. Go to the [latest release](https://github.com/apathyward/Horde-IC-Only/releases/latest) and download **`HordeICOnly.zip`** (not "Source code").
-2. Unzip it into `_forever_/Interface/AddOns/`. The zip already contains a single `HordeICOnly/` folder, so you don't need to rename anything.
-3. Make sure the file ends up at `_forever_/Interface/AddOns/HordeICOnly/HordeICOnly.toc`, then restart the game.
+1. Go to the [latest release](https://github.com/apathyward/RPMaxxer/releases/latest) and download **`RPMaxxer.zip`** (not "Source code").
+2. Unzip it into `_forever_/Interface/AddOns/`. The zip already contains a single `RPMaxxer/` folder, so you don't need to rename anything.
+3. Make sure the file ends up at `_forever_/Interface/AddOns/RPMaxxer/RPMaxxer.toc`, then restart the game.
 
-> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `Horde-IC-Only-1.14.0`) to exactly `HordeICOnly` — the folder name has to match the `.toc` file's name or WoW won't load it.
+> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `RPMaxxer-1.14.0`) to exactly `RPMaxxer` — the folder name has to match the `.toc` file's name or WoW won't load it.
 
 ## Voices
 
@@ -47,7 +47,7 @@ The Thalassian (Skyborne) phrases are from memory and unchecked.
 
 ## Settings
 
-Click the bear on the minimap, or type `/hic`. Right-click the bear to turn the addon on or off.
+Click the bear on the minimap, or type `/rpmaxxer`. Right-click the bear to turn the addon on or off.
 
 - **Per channel:** turn the accent on/off and pick a voice — **Auto** (your form if shapeshifted, else your race), **Always my race**, or any fixed voice (including classes). Guild chat is off by default. `/1`–`/3` are on, `/4`–`/10` (e.g. an OOC channel on `/6`) are off — toggle any of them here.
 - **Personality overlay:** a single global dropdown (not per channel) that layers a personality's tone on top of whatever race/class/form voice is active — openers, leads/tails and punctuation only, never its words. Pick "None" to turn it off, or pick a personality directly in the per-channel voice dropdown above instead for the full, heavier rewrite.
@@ -57,29 +57,29 @@ Click the bear on the minimap, or type `/hic`. Right-click the bear to turn the 
 
 ### Custom words
 
-Type what you want replaced and what to replace it with, then pick where it applies: your race voice, your class voice, a form/nickname voice, a personality voice, out-of-character `(...)` lines only, or always. These run *before* any voice's own rules, so your replacement always wins — a voice can't quietly swap it back. Entries are listed with a remove button and are included in `/hic export`.
+Type what you want replaced and what to replace it with, then pick where it applies: your race voice, your class voice, a form/nickname voice, a personality voice, out-of-character `(...)` lines only, or always. These run *before* any voice's own rules, so your replacement always wins — a voice can't quietly swap it back. Entries are listed with a remove button and are included in `/rpmaxxer export`.
 
 ## Commands
 
 | Command | Does |
 |---|---|
-| `/hic on` / `off` / `status` / `help` | Turn the addon on/off, or check status |
-| `/hic race <auto\|orc\|troll\|tauren\|undead\|skyborne\|bear\|cat\|walrus\|chicken>` | Set your race/form accent |
-| `/hic level <normal\|thick\|apothecary>` | Set accent strength |
-| `/hic channel <say\|yell\|party\|raid\|guild\|officer\|whisper\|instance\|emote\|1-10> [on\|off]` | Toggle a channel |
-| `/hic voice <channel> <auto\|race\|voice>` | Set a channel's voice (channel `1`–`10` also works) |
-| `/hic forms [on\|off]` | Toggle automatic form voices |
-| `/hic guild [on\|off]`, `/hic ic [on\|off]` | Toggle guild chat, Azeroth-word conversion |
-| `/hic test <text>` | Preview a translation without sending it |
-| `/hic feedback [on\|off]`, `/hic flag [note]`, `/hic export`, `/hic clear` | See "Help improve the addon" below |
+| `/rpmaxxer on` / `off` / `status` / `help` | Turn the addon on/off, or check status |
+| `/rpmaxxer race <auto\|orc\|troll\|tauren\|undead\|skyborne\|bear\|cat\|walrus\|chicken>` | Set your race/form accent |
+| `/rpmaxxer level <normal\|thick\|apothecary>` | Set accent strength |
+| `/rpmaxxer channel <say\|yell\|party\|raid\|guild\|officer\|whisper\|instance\|emote\|1-10> [on\|off]` | Toggle a channel |
+| `/rpmaxxer voice <channel> <auto\|race\|voice>` | Set a channel's voice (channel `1`–`10` also works) |
+| `/rpmaxxer forms [on\|off]` | Toggle automatic form voices |
+| `/rpmaxxer guild [on\|off]`, `/rpmaxxer ic [on\|off]` | Toggle guild chat, Azeroth-word conversion |
+| `/rpmaxxer test <text>` | Preview a translation without sending it |
+| `/rpmaxxer feedback [on\|off]`, `/rpmaxxer flag [note]`, `/rpmaxxer export`, `/rpmaxxer clear` | See "Help improve the addon" below |
 
 ## Help improve the addon (optional, off by default)
 
 Turn on "Help improve the addon" in settings. While on, it saves **word counts only** to your own saved variables — words you type in public say/yell/channel chat. It never saves full sentences, player names, whispers, party, raid, or guild chat.
 
-- `/hic flag` marks your last line as a bad translation.
-- `/hic export` shows a copyable submission link (`github.com/apathyward/Horde-IC-Only/issues/new?template=slang-submission.yml`) plus a block to paste into it. Nothing is sent automatically — WoW addons can't use the network.
-- `/hic clear` deletes everything saved.
+- `/rpmaxxer flag` marks your last line as a bad translation.
+- `/rpmaxxer export` shows a copyable submission link (`github.com/apathyward/RPMaxxer/issues/new?template=slang-submission.yml`) plus a block to paste into it. Nothing is sent automatically — WoW addons can't use the network.
+- `/rpmaxxer clear` deletes everything saved.
 
 Maintainers run `tools/propose.sh <issue numbers>` to turn submissions into a tested PR; nothing merges on its own.
 
@@ -89,15 +89,15 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 - **1.14.0:** Settings are now saved **per character** instead of account-wide: on/off, race, accent level, personality, gender and every per-channel toggle/voice pick belong to the character you set them on, so an Orc warrior and a Troll priest on the same account no longer fight over one config. Each character starts from defaults on first login after this update (the old account-wide picks are not carried over, so re-pick your voice once). Custom words, the minimap button position and feedback data stay shared across the account. The settings window is now two columns (voice and channel settings on the left; preview, custom words and feedback on the right) so it fits on screen, with a working close button in the top-right corner. Bear form no longer says "cub cub" for "you guys"/"you all"/"you are a friend" — those now come out as "cubs", "all cubs" or "<name> like cub".
 - **1.13.0:** Gender-aware self-reference, closing a gap versus other accent addons: Orc and Warrior no longer always call you "brother"/"shield-brother" when you say "friend" — it now matches your own character's gender ("sister"/"shield-sister" too), using the game's own gender flag rather than guessing. This only ever affects words about *your own* character, never a guess about anyone else in the sentence. A new **Gender** dropdown in settings (auto/male/female) overrides the detected value, for anyone who'd rather not rely on it.
-- **1.12.0:** Replaced the Sarcastic personality with **Chaotic** — manic glee and bursts of laughter instead of dry deadpan, since sarcasm in a group's chat can land as genuinely hostile; anyone with Sarcastic picked is switched over automatically. `/hic export` now shows a copyable link straight to the GitHub "Slang submission" issue template, above the export-data box, so it's obvious where the data actually goes.
+- **1.12.0:** Replaced the Sarcastic personality with **Chaotic** — manic glee and bursts of laughter instead of dry deadpan, since sarcasm in a group's chat can land as genuinely hostile; anyone with Sarcastic picked is switched over automatically. `/rpmaxxer export` now shows a copyable link straight to the GitHub "Slang submission" issue template, above the export-data box, so it's obvious where the data actually goes.
 - **1.11.0:** Personality voices can now *layer* on top of a race/class/form instead of only replacing it: a new global "Personality overlay" setting adds just the tone (openers, leads/tails, punctuation) without touching the base voice's vocabulary. All seven personalities now carry a disclaimer, since even the lighter overlay mode noticeably changes tone. Every voice (race, class and form) now has nicknames for the Alliance races too (human, dwarf, gnome, night elf), matching the style it already uses for Horde races. Fixed a word-order bug this surfaced: several voices (Bear, Cat, Chicken, Walrus, Tauren) have their own single-word swap for "night" ("dark time", "prowling hour", and so on) that ran before the race-name lookup, breaking "night elf" apart before it could be recognized as one phrase — nicknames now always run first.
 - **1.10.0:** Seven personality voices, selectable per channel instead of a race/class/form: Flirty, Aggressive, Cutesy, Hype Teammate, Gloomy, Sarcastic, and Paranoid. Flirty and Aggressive dramatically rewrite your text, so the settings UI marks them "(dramatic rewrite)" in every voice dropdown and on the accent-level row. Custom word/phrase substitutions gained a matching "Personality voice" category.
 - **1.9.3:** Fixed two more cases of broken word order after a swap: Orc's hardcoded "let's go" -> "to battle" word swap was firing at the same time as the newer suggestive-sentence framework, producing doubled-up lines like "I say we to battle kill the champion now!" ("to battle" is now one of the possible sentence leads instead, so it never stacks with the others). Also fixed the global "interrupt" -> "break the spell" swap reading badly in front of a direct object ("break the spell the healer") — it's now "silence", which reads correctly and is also the lingo raiders already use.
 - **1.9.2:** README rewritten for readability (quick TL;DR up top, Commands/Layout as tables, Voices section now also documents all nine class voices, which were previously missing from the docs). Added `CURSEFORGE.md` with ready-to-paste CurseForge project page field values. Settings UI: the custom word/phrase section now explains what it does and that it always overrides a voice's own rules, with extra spacing added so the longer text doesn't crowd the fields below it. Fixed four voices where a "kill X" line read with broken word order after swapping (e.g. Priest's "end their suffering the boss", Troll's "send ta Bwonsamdi da boss", Druid's "return to the earth the boss", Ghost Wolf's "take as prey the boss") — all now read as correct sentences.
-- **1.9.1:** Custom word/phrase substitutions now always win: they're applied before the global lexicon and before a voice's own grammar, and are shielded (the same mechanism that protects item links and color codes) so a voice can no longer silently re-swap your override afterward. The sentence-type framework (question/exclamation/command/suggestion phrasing) is now wired into every remaining voice, not just Orc, Tauren and Troll — all races, all nine classic classes, and all forms (Bear, Cat, Chicken, Walrus, Ghost Wolf) react differently depending on how a line is phrased. Login now prints a one-line reminder: "Type /hic help for commands." Profiled `E.Speak`: ~0.2ms for a typical chat line and ~2.5ms worst case for a 250-character line across every voice, so there's no meaningful lag from this addon; a single dropped message is far more likely to be Blizzard's own chat flood throttle than anything in this addon, since the chat hook runs fully synchronously with no yield points.
+- **1.9.1:** Custom word/phrase substitutions now always win: they're applied before the global lexicon and before a voice's own grammar, and are shielded (the same mechanism that protects item links and color codes) so a voice can no longer silently re-swap your override afterward. The sentence-type framework (question/exclamation/command/suggestion phrasing) is now wired into every remaining voice, not just Orc, Tauren and Troll — all races, all nine classic classes, and all forms (Bear, Cat, Chicken, Walrus, Ghost Wolf) react differently depending on how a line is phrased. Login now prints a one-line reminder: "Type /rpmaxxer help for commands." Profiled `E.Speak`: ~0.2ms for a typical chat line and ~2.5ms worst case for a 250-character line across every voice, so there's no meaningful lag from this addon; a single dropped message is far more likely to be Blizzard's own chat flood throttle than anything in this addon, since the chat hook runs fully synchronously with no yield points.
 - **1.9.0:** Golden-corpus regression test (`tests/samples.lua`, now run in CI) covers every race/class/form voice against 70 realistic chat lines and checks for empty output, bad spacing, broken `|c`/`|H` escape sequences, repeated words, and "a"/"an" mistakes. New sentence-type framework in the Loom engine (`E.SentenceType`, `E.ApplySentenceStyle`): Orc, Tauren and Troll now react differently to a question, an exclamation, a command, or a suggestion ("Let's go" -> Orc "To battle"), instead of only ever doing word-for-word swaps.
 - **1.8.1:** Minimap button icon is now masked circular (it was showing as a square).
-- **1.8.0:** Custom word/phrase substitutions: add your own replacements in settings, gated by category (race, class, form/nickname, out-of-character only, or always) so they apply exactly where you'd expect; listed with removal and included in `/hic export`. Race, accent level and per-channel voice pickers are now proper dropdown menus instead of click-to-cycle buttons.
+- **1.8.0:** Custom word/phrase substitutions: add your own replacements in settings, gated by category (race, class, form/nickname, out-of-character only, or always) so they apply exactly where you'd expect; listed with removal and included in `/rpmaxxer export`. Race, accent level and per-channel voice pickers are now proper dropdown menus instead of click-to-cycle buttons.
 - **1.6.1:** Deeper form voices. Bear drops "to" in infinitives ("need to eat" -> "need eat") and drops "will"/"shall". Cat, Walrus and Chicken get haughty/laid-back/jumpy hedging phrases. Fixed a long-standing bug: "sure" was always rewritten to "indeed", breaking "I'm not sure" into "I'm not indeed" in every voice; "not sure"/"I'm sure" are now handled correctly.
 - **1.6.0:** Deeper race voices. Orc thick occasionally drops a leading subject for clipped commands ("Me need help" -> "Need help"). Troll gets patois double negatives ("don't know nuttin'"). Tauren gets more formal/subjunctive phrasing ("were I in your place"). Skyborne gets a few dramatic-fronted phrases ("scarcely can I credit"). Fixed a bug where Skyborne's "wait" swap broke sentences like "I would wait".
 - **1.5.5:** Small fixes: Bear greetings and "how are you", Troll "going to the", Chicken "weary bones".

@@ -13,9 +13,9 @@ UnitRace = function() return "Undead", "Scourge" end
 UnitName = function() return "Barry" end
 geterrorhandler = function() return error end
 SlashCmdList = {}
-for line in io.lines("HordeICOnly.toc") do
+for line in io.lines("RPMaxxer.toc") do
   if line:match("%.lua%s*$") and not line:find("Interface\\", 1, true) then
-    assert(loadfile((line:gsub("\\", "/"):gsub("%s+$", ""))))("HordeICOnly", ns)
+    assert(loadfile((line:gsub("\\", "/"):gsub("%s+$", ""))))("RPMaxxer", ns)
   end
 end
 local E = ns.Loom

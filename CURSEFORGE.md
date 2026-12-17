@@ -3,7 +3,7 @@
 Copy/paste values for setting up the CurseForge project page. Written plain and short on purpose.
 
 ## Name
-Horde IC Only
+RPMaxxer
 
 ## Summary (one line, ~150 characters max)
 Makes your Horde chat sound in-character. Type normally — it comes out as your race's (or class's) accent, automatically.
@@ -50,11 +50,11 @@ An Orc might say: `Dabu, you go to the war band tonight?`
 
 **Commands**
 
-Type `/hic help` in game for the full list, or click the minimap bear to open settings.
+Type `/rpmaxxer help` in game for the full list, or click the minimap bear to open settings.
 
 **Source / issues**
 
-https://github.com/apathyward/Horde-IC-Only
+https://github.com/apathyward/RPMaxxer
 
 ## Images to prepare
 - A screenshot of the settings window
