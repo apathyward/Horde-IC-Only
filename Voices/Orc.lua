@@ -65,7 +65,7 @@ local normal = E.Compile({
   { "reward", "spoils" }, { "loot", "spoils" }, { "steal", "plunder" }, { "protect", "guard" },
   { "help", "aid" }, { "rescue", "save" }, { "hurt", "wounded" }, { "injured", "wounded" },
   { "drunk", "sloshed" }, { "yell", "roar" }, { "shout", "roar" }, { "talk", "speak" },
-  { "begin", "start" }, { "let's go", "to battle" }, { "let us go", "to battle" }, { "come on", "move" },
+  { "begin", "start" }, { "come on", "move" },
   { "stranger", "outsider" }, { "tribe", "clan" }, { "ready", "ready" }, { "mistake", "error" },
   { "alliance", "Alliance" }, { "honest", "true" }, { "peaceful", "quiet" }, { "peace", "quiet" },
   { "i don't know", "I do not know" }, { "i do not know", "who can say" },
@@ -108,7 +108,7 @@ local openers = { "Tch.", "Hmph.", "Bah." }
 local sentenceStyles = {
   question = { lead = { "Speak plainly:", "Tell me:", "Answer true:" }, chance = 0.25 },
   exclamation = { tail = { "Lok'tar ogar!", "For the Horde!" }, chance = 0.2 },
-  suggestive = { lead = { "I say we", "The war band should" }, chance = 0.25 },
+  suggestive = { lead = { "I say we", "The war band should", "To battle:" }, chance = 0.25 },
 }
 
 ns.RegisterVoice({

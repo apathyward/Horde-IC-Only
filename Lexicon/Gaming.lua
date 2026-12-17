@@ -53,7 +53,7 @@ ns.AddLexicon({
   { "wtb", "seeking to buy" }, { "wtt", "seeking to trade" }, { "ready check", "are you ready" },
   { "rdy", "ready" }, { "inc", "they approach" }, { "incoming", "they approach" }, { "oh no", "alas" },
   { "focus", "strike" , chance = 0 }, { "stun", "daze" }, { "stunned", "dazed" }, { "stunlock", "endless daze" },
-  { "interrupt", "break the spell" }, { "interrupted", "broken off" }, { "kick", "break the spell", chance = 0 },
+  { "interrupt", "silence" }, { "interrupted", "silenced" }, { "kick", "break the spell", chance = 0 },
   { "taunt", "provoke" }, { "taunting", "provoking" }, { "enrage", "frenzy" }, { "enraged", "frenzied" },
   { "gz", "well earned" }, { "grats", "well earned" }, { "gratz", "well earned" }, { "gj", "well done" },
   { "nt", "a fine try" }, { "ns", "a fine stroke" }, { "ez", "child's play" }, { "rekt", "crushed" },
