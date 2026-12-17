@@ -3,7 +3,17 @@
 local _, ns = ...
 local E = ns.Loom
 
+-- Greetings and partings in this voice's own idiom. They go first in the table so they win
+-- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
+local greetHello = { "Throm-ka", "Lok'tar", "Throm-ka, warrior", "Strength and honor" }
+local greetBye = { "Lok'tar ogar", "Lok'tar", "Strength and honor", "Aka'Magosh" }
+local greetMorning, greetEvening, greetNight = { "Good sun to you, warrior", "Throm-ka, the sun rises" }, { "Throm-ka, the day's fighting is done" }, { "Rest, warrior. Keep your axe close", "Sleep well, the Horde stands watch" }
+local greetWhatNews = { "speak", "what news", "what is it", "state your business", "speak quickly" }
 local normal = E.Compile({
+  { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
+  { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
+  { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
+  { "what news", greetWhatNews }, { "how fare you", greetWhatNews },
   { "hello there", "Throm-ka" }, { "hello", "Throm-ka" }, { "hi", "Throm-ka" }, { "greetings", "Throm-ka" },
   { "well met", "Throm-ka" }, { "goodbye", "Lok'tar" }, { "farewell", "Lok'tar" }, { "bye", "Lok'tar" },
   { "how are you", { "how fares the war band", "still standing", "strong as ever", "ready for battle", "unbroken" } },

@@ -9,6 +9,15 @@ local function phrasesFor(name)
   if cache[name] then return cache[name] end
   local n = name
   cache[name] = E.Compile({
+    -- Greetings in bear-speak, ahead of the lexicon's generic forms (greetings/ho/hail/farewell).
+    { "hello there", { "rawr, hello", "hello cub", n .. " sniff cub, hello", "*grunts* hello" } }, { "hello", { "rawr, hello", "hello cub", n .. " sniff cub, hello", "*grunts* hello" } },
+    { "hi there", { "rawr, hello", "hello cub" } }, { "hi", { "rawr, hello", "hello cub", "*grunts* hello" } }, { "hiya", { "rawr, hello", "hello cub" } },
+    { "hey there", { "rawr, hello", "hello cub" } }, { "hey", { "rawr", "hello cub", "*grunts*" } }, { "howdy", { "rawr, hello", "hello cub" } },
+    { "yo", { "rawr", "hello cub" } }, { "greetings", { "rawr, hello", "hello cub" } }, { "hail", { "rawr, hello", "hello cub" } }, { "ho", { "rawr", "hello cub" } }, { "well met", { "hello cub", n .. " sniff cub, hello" } },
+    { "goodbye", { "bear go now", n .. " go cave", "rawr, bye cub", n .. " sleep now" } }, { "bye", { "bear go now", n .. " go cave", "rawr, bye cub" } }, { "farewell", { "bear go now", n .. " go cave", "rawr, bye cub" } },
+    { "see you later", { n .. " see cub later", "bear go now" } }, { "until next time", { n .. " see cub later", "bear go now" } }, { "cya", { "bear go now", n .. " go cave" } },
+    { "good morning", { "sun up. good", "good sun-up cub" } }, { "good day", { "sun up. good", "good sun-up cub" } },
+    { "good evening", { "sun go down soon", "dark come. good" } }, { "good afternoon", { "sun high. good", "good sun cub" } }, { "good night", { "dark time. sleep cub", n .. " sleep now. cub sleep too" } },
     { "i am", n }, { "i will", n }, { "i shall", n }, { "i have", n }, { "i would", n .. " would" },
     { "i", n }, { "me", n }, { "my", n .. "'s" }, { "mine", n .. "'s" }, { "myself", n .. " self" },
     { "we", n .. " and cub" }, { "us", n .. " and cub" }, { "our", n .. " and cub's" },

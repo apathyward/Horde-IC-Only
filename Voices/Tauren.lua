@@ -3,7 +3,17 @@
 local _, ns = ...
 local E = ns.Loom
 
+-- Greetings and partings in this voice's own idiom. They go first in the table so they win
+-- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
+local greetHello = { "Greetings, friend", "Well met beneath the sun", "May the Earth Mother smile on you", "Peace to you" }
+local greetBye = { "Walk with the Earth Mother", "May your path be gentle", "We will meet again beneath the sun" }
+local greetMorning, greetEvening, greetNight = { "May the sun greet you", "An'she rises; good morning" }, { "The sun walks low; good evening" }, { "May the moon watch over you", "Rest beneath Mu'sha" }
+local greetWhatNews = { "what troubles you", "what weighs on you", "what brings you to me", "what do you seek", "what is on your mind" }
 local normal = E.Compile({
+  { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
+  { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
+  { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
+  { "what news", greetWhatNews }, { "how fare you", greetWhatNews },
   { "hello there", "greetings" }, { "hello", "greetings" }, { "hi", "greetings" }, { "hey", "greetings" },
   { "how are you", { "how do you fare", "how walks the day with you", "the Earth Mother keeps me well", "I stand steady, and you", "all is calm with me" } },
   { "how are you today", { "how fares this sun with you", "how walks this day with you", "the Earth Mother keeps me well today", "I stand steady this day", "all is calm with me today" } },

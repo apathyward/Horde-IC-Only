@@ -3,7 +3,17 @@
 local _, ns = ...
 local E = ns.Loom
 
+-- Greetings and partings in this voice's own idiom. They go first in the table so they win
+-- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
+local greetHello = { "hoooorf", "orrk", "orrk, hello", "*flops over* hello" }
+local greetBye = { "fair tides", "orrk, fair tides", "back to the ice" }
+local greetMorning, greetEvening, greetNight = { "hoooorf, good morning", "orrk, the ice is bright today" }, { "orrk, good evening, the tide turns" }, { "fair tides, good night", "*flops onto the ice* night" }
+local greetWhatNews = { "what stirs the ice", "orrk?", "what's beneath the waves", "what brings the tide", "hoooorf?" }
 local words = E.Compile({
+  { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
+  { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
+  { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
+  { "what news", greetWhatNews }, { "how fare you", greetWhatNews },
   { "hello", { "hoooorf", "orrk" } }, { "hi", "orrk" }, { "hey", "orrk" }, { "greetings", "hoooorf" },
   { "goodbye", "fair tides" }, { "farewell", "fair tides" }, { "bye", "fair tides" },
   { "yes", "orrk" }, { "aye", "orrk" }, { "ok", "orrk" }, { "okay", "orrk" }, { "very well", "orrk" }, { "no", "nay" },

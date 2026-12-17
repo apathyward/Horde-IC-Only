@@ -513,5 +513,28 @@ do
   UnitSex = function() return 2 end -- restore default for any later test
 end
 
-if fails == 0 then print("All tests passed") else os.exit(1) end
 
+-- Greetings come out in each voice's own idiom instead of the lexicon's generic "greetings"/"ho"/"farewell"
+do
+  local function says(voice, text) return E.Speak(voice, "normal", text, 255, { ic = true }) end
+  for _ = 1, 10 do
+    local t = says("troll", "hello"); check("troll hello is troll-ish: " .. t, t:lower():find("mon", 1, true) ~= nil)
+    t = says("troll", "hey"); check("troll hey not bare ho: " .. t, t:lower():find("mon", 1, true) ~= nil)
+    t = says("troll", "bye"); check("troll bye not farewell: " .. t, not t:lower():find("farewell", 1, true))
+    t = says("orc", "hi"); check("orc hi is orcish: " .. t, t:find("Throm%-ka") or t:find("Lok'tar") or t:find("Strength"))
+    t = says("tauren", "hey"); check("tauren hey not ho: " .. t, t:lower() ~= "ho." and t:lower() ~= "ho")
+    t = says("cat", "yo"); check("cat yo not hail: " .. t, not t:lower():find("^hail"))
+  end
+  for _, v in ipairs(ns.voiceOrder or {}) do
+    if v ~= "bear" then
+      local t = says(v, "hello"):lower():gsub("[%.!,]", "")
+      check(v .. " hello not bare generic: " .. t, t ~= "greetings" and t ~= "ho" and t ~= "hail")
+    end
+  end
+  local b = E.Speak("bear", "normal", "hello", 255, { ic = true, name = "Grom" })
+  check("bear hello is bearish: " .. b, b:find("hello") or b:find("rawr"))
+  b = E.Speak("bear", "normal", "bye", 255, { ic = true, name = "Grom" })
+  check("bear bye not farewell: " .. b, not b:find("farewell"))
+end
+
+if fails == 0 then print("All tests passed") else os.exit(1) end

@@ -42,7 +42,17 @@ local normalStyles = {
 }
 
 -- A few common sayings get swapped whole before the jaw mangles them further.
+-- Greetings and partings in this voice's own idiom. They go first in the table so they win
+-- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
+local normalHello = { "ah, hello", "greetings, still-breathing one", "hello, hello", "well, well. hello" }
+local normalBye = { "farewell, for now", "until we meet again... if you live", "do not die before I return", "farewell" }
+local normalMorning, normalEvening, normalNight = { "morning. not that it matters to the dead", "good morning, such as it is" }, { "good evening. my favorite hour" }, { "good night. sleep is for the living", "rest, breather" }
+local normalWhatNews = { "what news from the grave", "what stirs the dust", "nngh, what is it", "what troubles the dead", "what brings you here" }
 local commonNormal = E.Compile({
+  { "hello there", normalHello }, { "hello", normalHello }, { "hi there", normalHello }, { "hi", normalHello }, { "hiya", normalHello }, { "hey there", normalHello }, { "hey", normalHello }, { "howdy", normalHello }, { "yo", normalHello }, { "greetings", normalHello }, { "hail", normalHello }, { "ho", normalHello }, { "well met", normalHello },
+  { "goodbye", normalBye }, { "bye", normalBye }, { "farewell", normalBye }, { "see you later", normalBye }, { "see you", normalBye }, { "until next time", normalBye }, { "cya", normalBye },
+  { "good morning", normalMorning }, { "good day", normalMorning }, { "good evening", normalEvening }, { "good afternoon", normalEvening }, { "good night", normalNight },
+  { "what news", normalWhatNews }, { "how fare you", normalWhatNews },
   { "how are you", { "still standing, and you", "nngh, still upright", "no worse than yesterday", "the flesh holds, for now", "still shambling along" } },
   { "how are you today", { "still standing today", "nngh, still upright today", "no worse than yesterday", "the flesh holds today", "still shambling along today" } },
   { "how are you doing", { "still standing", "nngh, still upright", "no worse than yesterday", "the flesh holds, for now", "still shambling along" } },
@@ -89,7 +99,15 @@ end
 -- Words stay recognisable. Connecting words are dropped, "I" becomes "me", and the first and last
 -- tongue stop in a word (t, d, th) is struck against the teeth: t -> tk, d -> dk.
 ---------------------------------------------------------------------------
+-- Greetings and partings in this voice's own idiom. They go first in the table so they win
+-- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
+local thickHello = { "tk, hello", "hello, tk", "tk. you", "nngh, hello" }
+local thickBye = { "farewell, tk", "tk, gone", "do not die, tk" }
+local thickMorning, thickEvening, thickNight = { "tk, morning", "morning, tk" }, { "tk, evening" }, { "tk, night", "night, tk. rest" }
 local clipped = E.Compile({
+  { "hello there", thickHello }, { "hello", thickHello }, { "hi there", thickHello }, { "hi", thickHello }, { "hiya", thickHello }, { "hey there", thickHello }, { "hey", thickHello }, { "howdy", thickHello }, { "yo", thickHello }, { "greetings", thickHello }, { "hail", thickHello }, { "ho", thickHello }, { "well met", thickHello },
+  { "goodbye", thickBye }, { "bye", thickBye }, { "farewell", thickBye }, { "see you later", thickBye }, { "see you", thickBye }, { "until next time", thickBye }, { "cya", thickBye },
+  { "good morning", thickMorning }, { "good day", thickMorning }, { "good evening", thickEvening }, { "good afternoon", thickEvening }, { "good night", thickNight },
   { "hello", "tk, hello" }, { "hi", "tk, hi" }, { "goodbye", "farewell, tk" },
   { "how are you", { "still standing", "nngh, upright", "no worse", "tk, holding together", "still here" } },
   { "how are you today", { "still standing", "nngh, upright today", "no worse today", "tk, holding together today", "still here today" } },
@@ -174,7 +192,15 @@ end
 ---------------------------------------------------------------------------
 -- apothecary: Royal Apothecary Society
 ---------------------------------------------------------------------------
+-- Greetings and partings in this voice's own idiom. They go first in the table so they win
+-- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
+local apothHello = { "ah, welcome", "ah, a visitor", "welcome, colleague", "do come in" }
+local apothBye = { "do try not to expire before we meet again", "until our next consultation", "do mind the fumes on your way out" }
+local apothMorning, apothEvening, apothNight = { "good morning. the specimens are fresh" }, { "good evening. the laboratory is quiet at this hour" }, { "good night. do try to keep breathing", "rest well, colleague. I shall be working" }
 local apothecary = E.Compile({
+  { "hello there", apothHello }, { "hello", apothHello }, { "hi there", apothHello }, { "hi", apothHello }, { "hiya", apothHello }, { "hey there", apothHello }, { "hey", apothHello }, { "howdy", apothHello }, { "yo", apothHello }, { "greetings", apothHello }, { "hail", apothHello }, { "ho", apothHello }, { "well met", apothHello },
+  { "goodbye", apothBye }, { "bye", apothBye }, { "farewell", apothBye }, { "see you later", apothBye }, { "see you", apothBye }, { "until next time", apothBye }, { "cya", apothBye },
+  { "good morning", apothMorning }, { "good day", apothMorning }, { "good evening", apothEvening }, { "good afternoon", apothEvening }, { "good night", apothNight },
   { "hello there", "ah, welcome" }, { "hello", "ah, welcome" }, { "hi", "ah, welcome" }, { "hey", "ah, welcome" },
   { "goodbye", "do try not to expire before we meet again" }, { "farewell", "until our next consultation" },
   { "yes", "yesss" }, { "no problem", "no trouble at all" }, { "no", "I think not" }, { "thank you", "most kind" }, { "thanks", "most kind" },

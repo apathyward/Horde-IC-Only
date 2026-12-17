@@ -4,7 +4,17 @@
 local _, ns = ...
 local E = ns.Loom
 
+-- Greetings and partings in this voice's own idiom. They go first in the table so they win
+-- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
+local greetHello = { "who's asking", "keep your voice down, hi", "careful what you say, greetings", "were you followed" }
+local greetBye = { "watch your back, bye", "stay vigilant, farewell", "bye, trust no one" }
+local greetMorning, greetEvening, greetNight = { "morning. did you check the locks" }, { "evening. they come out at dusk" }, { "good night. sleep with one eye open", "night. check under the bed" }
+local greetWhatNews = { "who wants to know", "the walls have ears, so, quiet", "something's off, I can feel it", "can't say, might be listening", "not much, allegedly" }
 local normal = E.Compile({
+  { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
+  { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
+  { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
+  { "what news", greetWhatNews }, { "how fare you", greetWhatNews },
   { "hello there", "who's asking" }, { "hello", "who's asking" }, { "hi", "keep your voice down, hi" },
   { "greetings", "careful what you say, greetings" }, { "goodbye", "watch your back, bye" },
   { "farewell", "stay vigilant, farewell" }, { "bye", "bye, trust no one" },

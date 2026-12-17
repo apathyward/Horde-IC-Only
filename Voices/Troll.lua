@@ -3,7 +3,17 @@
 local _, ns = ...
 local E = ns.Loom
 
+-- Greetings and partings in this voice's own idiom. They go first in the table so they win
+-- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
+local greetHello = { "Hey mon", "Ey mon", "Wha' gwan, mon", "Greetin's, mon", "Irie, mon" }
+local greetBye = { "Later, mon", "Stay irie, mon", "Walk wit' da loa, mon", "Catch ya later, mon" }
+local greetMorning, greetEvening, greetNight = { "Good mornin', mon", "Sun be up, mon" }, { "Good evenin', mon", "Evenin', mon" }, { "Night, mon", "Sleep easy, mon, da loa be watchin'" }
+local greetWhatNews = { "wha' happenin'", "wha's de word", "wha's good, mon", "wha' ya need", "wha's goin' on" }
 local normal = E.Compile({
+  { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
+  { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
+  { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
+  { "what news", greetWhatNews }, { "how fare you", greetWhatNews },
   { "thank you", "tank ya" }, { "thanks", "tanks" }, { "the", "da" }, { "that", "dat" }, { "this", "dis" },
   { "they", "dey" }, { "them", "dem" }, { "those", "dem" }, { "these", "dese" }, { "their", "dey" },
   { "there", "dere" }, { "then", "den" }, { "than", "dan" }, { "with", "wit'" }, { "without", "witout" },
