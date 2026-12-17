@@ -34,11 +34,7 @@ Voices\Priest.lua
 Voices\Shaman.lua
 Voices\Mage.lua
 Voices\Warlock.lua
-Voices\Monk.lua
 Voices\DruidClass.lua
-Voices\DeathKnight.lua
-Voices\DemonHunter.lua
-Voices\Evoker.lua
 Data\Settings.lua
 Data\Feedback.lua
 Chat\Intercept.lua

@@ -85,35 +85,11 @@ ns.nicknames = {
     tauren = "Shadow-horn", undead = "Pact-bones", forsaken = "Pact-bones",
     ["blood elf"] = "Shadow-child", ["blood elves"] = "Shadow-children",
   },
-  monk = {
-    orc = "Still tusk", orcs = "Still tusks",
-    troll = "Calm juju", trolls = "Calm juju",
-    tauren = "Steady-hoof", undead = "Balanced bones", forsaken = "Balanced bones",
-    ["blood elf"] = "Breath-child", ["blood elves"] = "Breath-children",
-  },
   druidclass = {
     orc = "Root-tusk", orcs = "Root-tusks",
     troll = "Vine juju", trolls = "Vine juju",
     tauren = "Earthen-hoof", undead = "Mossbones", forsaken = "Mossbones",
     ["blood elf"] = "Leaf-child", ["blood elves"] = "Leaf-children",
-  },
-  deathknight = {
-    orc = "Frost tusk", orcs = "Frost tusks",
-    troll = "Cold juju", trolls = "Cold juju",
-    tauren = "Rime-horn", undead = "Kindred bones", forsaken = "Kindred bones",
-    ["blood elf"] = "Frost-child", ["blood elves"] = "Frost-children",
-  },
-  demonhunter = {
-    orc = "Fel tusk", orcs = "Fel tusks",
-    troll = "Fel juju", trolls = "Fel juju",
-    tauren = "Fel-horn", undead = "Fel bones", forsaken = "Fel bones",
-    ["blood elf"] = "Fel-sighted kin", ["blood elves"] = "Fel-sighted kin",
-  },
-  evoker = {
-    orc = "Wing-tusk", orcs = "Wing-tusks",
-    troll = "Sky juju", trolls = "Sky juju",
-    tauren = "Sky-horn", undead = "Wing-bones", forsaken = "Wing-bones",
-    ["blood elf"] = "Sky-child", ["blood elves"] = "Sky-children",
   },
   -- Races: a friendly jab at everyone but their own kind.
   orc = {
