@@ -269,15 +269,23 @@ local function build()
     return voice and ns.voices[voice].levels or {}
   end, function(lvl) return lvl end, function(lvl) d.level = lvl; ns.RefreshPanel() end)
 
-  local personalityLabel2 = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  personalityLabel2:SetPoint("TOPLEFT", 26, yy(-282))
+  -- Personality overlay lives in its own sub-frame scaled to 0.75 (12pt -> 9pt) so the title,
+  -- explainer and dropdown all shrink together and the block fits between the Accent level
+  -- dropdown above (which ends ~-294) and the channel list below (-366).
+  local PSCALE = 0.75
+  local pSection = CreateFrame("Frame", nil, f)
+  pSection:SetScale(PSCALE)
+  pSection:SetPoint("TOPLEFT", f, "TOPLEFT", 24 / PSCALE, yy(-298) / PSCALE)
+  pSection:SetSize(330 / PSCALE, 88) -- label + 3-line explainer + dropdown, in scaled units
+  local personalityLabel2 = pSection:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+  personalityLabel2:SetPoint("TOPLEFT", 2, 0)
   personalityLabel2:SetText("Personality overlay")
-  local personalitySub = f:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-  personalitySub:SetPoint("TOPLEFT", 26, yy(-298))
+  local personalitySub = pSection:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+  personalitySub:SetPoint("TOPLEFT", 2, -16)
   personalitySub:SetText("Layers on top of the race/accent above (openers, tone) without changing its words. Pick one directly above instead for a full personality voice.")
-  personalitySub:SetWidth(330)
+  personalitySub:SetWidth(330 / PSCALE - 4)
   personalitySub:SetJustifyH("LEFT")
-  personalityDD = dropdown(f, 24, yy(-336), 330, personalityChoices, personalityLabel,
+  personalityDD = dropdown(pSection, 0, -54, 330 / PSCALE, personalityChoices, personalityLabel,
     function(k) d.personality = k; ns.RefreshPanel() end)
 
   local chLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")

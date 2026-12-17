@@ -358,6 +358,11 @@ do
 end
 local to = E.Speak("orc", "thick", "I don't know anything", 255, { ic = false }); check("orc runs", to ~= nil)
 local bd = E.Speak("bear", "normal", "i need to eat", 255, { ic = false }); check("bear drops to", bd:find("need eat"), bd)
+-- "what are you doing" gets a bear-flavoured phrase instead of the literal "what cub doing".
+for _ = 1, 20 do
+  local out = E.Speak("bear", "normal", "what are you doing", 255, { ic = true })
+  check("bear what are you doing", not out:find("cub doing") and (out:find("cub do") or out:find("cub up to") or out:find("cub busy")), out)
+end
 -- Bear turns "you" and group words into "cub", so group forms of "you" must not double up.
 for _, line in ipairs({ "what are you all doing", "what are you guys doing", "all of you ready", "y'all ready" }) do
   for _ = 1, 10 do
