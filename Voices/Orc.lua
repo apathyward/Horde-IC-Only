@@ -20,7 +20,9 @@ local normal = E.Compile({
   { "very well", "dabu" }, { "ok", "dabu" }, { "okay", "dabu" }, { "alright", "dabu" }, { "all right", "dabu" },
   { "sure", "dabu" },
   { "ha", "kek" }, { "ha ha", "kek" }, { "hah", "kek" }, { "heh", "kek" },
-  { "friend", "brother" }, { "friends", "brothers" }, { "dear friend", "brother" },
+  { "friend", function() return ns.PlayerIsFemale() and "sister" or "brother" end },
+  { "friends", function() return ns.PlayerIsFemale() and "sisters" or "brothers" end },
+  { "dear friend", function() return ns.PlayerIsFemale() and "sister" or "brother" end },
   { "please", "" }, { "kindly", "" }, { "just", "" }, { "really", "" }, { "very", "" }, { "quite", "" },
   { "would you mind", "you mind" }, { "would you like", "you want" }, { "could you", "can you" },
   { "would you kindly", "you" }, { "i beg you", "I say" },
@@ -86,6 +88,7 @@ local thick = E.Compile({
   { "win", "lok'tar" }, { "won", "lok'tar" }, { "victory", "lok'tar" }, { "winning", "lok'tar" },
   { "fool", "peon" }, { "idiot", "peon" }, { "stupid", "peon" }, { "strong", "mighty" },
   { "run", "kagh" }, { "friend", "clanmate" }, { "brother", "clanmate" }, { "brothers", "clanmates" },
+  { "sister", "clanmate" }, { "sisters", "clanmates" },
   { "good luck", "good fortune" }, { "good", "strong" }, { "bad", "weak" }, { "big", "mighty" }, { "very", "" },
   { "dabu", "dabu" }, { "kek", "kek" },
 })

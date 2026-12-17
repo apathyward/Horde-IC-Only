@@ -12,7 +12,7 @@ Your race is detected automatically, so there's nothing to set up — just talk.
 2. Unzip it into `_forever_/Interface/AddOns/`. The zip already contains a single `HordeICOnly/` folder, so you don't need to rename anything.
 3. Make sure the file ends up at `_forever_/Interface/AddOns/HordeICOnly/HordeICOnly.toc`, then restart the game.
 
-> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `Horde-IC-Only-1.12.0`) to exactly `HordeICOnly` — the folder name has to match the `.toc` file's name or WoW won't load it.
+> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `Horde-IC-Only-1.13.0`) to exactly `HordeICOnly` — the folder name has to match the `.toc` file's name or WoW won't load it.
 
 ## Voices
 
@@ -86,6 +86,7 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 ## Changelog
 
+- **1.13.0:** Gender-aware self-reference, closing a gap versus other accent addons: Orc and Warrior no longer always call you "brother"/"shield-brother" when you say "friend" — it now matches your own character's gender ("sister"/"shield-sister" too), using the game's own gender flag rather than guessing. This only ever affects words about *your own* character, never a guess about anyone else in the sentence.
 - **1.12.0:** Replaced the Sarcastic personality with **Chaotic** — manic glee and bursts of laughter instead of dry deadpan, since sarcasm in a group's chat can land as genuinely hostile; anyone with Sarcastic picked is switched over automatically. `/hic export` now shows a copyable link straight to the GitHub "Slang submission" issue template, above the export-data box, so it's obvious where the data actually goes.
 - **1.11.0:** Personality voices can now *layer* on top of a race/class/form instead of only replacing it: a new global "Personality overlay" setting adds just the tone (openers, leads/tails, punctuation) without touching the base voice's vocabulary. All seven personalities now carry a disclaimer, since even the lighter overlay mode noticeably changes tone. Every voice (race, class and form) now has nicknames for the Alliance races too (human, dwarf, gnome, night elf), matching the style it already uses for Horde races. Fixed a word-order bug this surfaced: several voices (Bear, Cat, Chicken, Walrus, Tauren) have their own single-word swap for "night" ("dark time", "prowling hour", and so on) that ran before the race-name lookup, breaking "night elf" apart before it could be recognized as one phrase — nicknames now always run first.
 - **1.10.0:** Seven personality voices, selectable per channel instead of a race/class/form: Flirty, Aggressive, Cutesy, Hype Teammate, Gloomy, Sarcastic, and Paranoid. Flirty and Aggressive dramatically rewrite your text, so the settings UI marks them "(dramatic rewrite)" in every voice dropdown and on the accent-level row. Custom word/phrase substitutions gained a matching "Personality voice" category.

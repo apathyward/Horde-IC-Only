@@ -4,6 +4,7 @@ local frame = { RegisterEvent = function() end, SetScript = function() end }
 CreateFrame = function() return frame end
 UnitRace = function() return "Undead", "Scourge" end
 UnitClass = function() return "Druid", "DRUID" end
+UnitSex = function() return 2 end -- male by default; flipped to 3 (female) in specific tests
 geterrorhandler = function() return error end
 SlashCmdList = {}
 
@@ -435,4 +436,31 @@ do
   check("style respects zero chance", out3 == "Are you ready?", out3)
 end
 
+-- Gender-aware self-reference: "friend" swaps to match the player's own character gender,
+-- never a guess about who else is in the sentence.
+do
+  UnitSex = function() return 2 end -- male
+  local male = E.Speak("orc", "normal", "You are a good friend.", 255, { ic = false })
+  check("orc male friend -> brother", male:find("brother"), male)
+  local maleWarrior = E.Speak("warrior", "normal", "You are a good friend.", 255, { ic = false })
+  check("warrior male friend -> shield-brother", maleWarrior:find("shield%-brother"), maleWarrior)
+
+  UnitSex = function() return 3 end -- female
+  local female = E.Speak("orc", "normal", "You are a good friend.", 255, { ic = false })
+  check("orc female friend -> sister", female:find("sister"), female)
+  local femaleWarrior = E.Speak("warrior", "normal", "You are a good friend.", 255, { ic = false })
+  check("warrior female friend -> shield-sister", femaleWarrior:find("shield%-sister"), femaleWarrior)
+
+  -- Orc thick level neutralizes to "clanmate" regardless of gender; both must still work.
+  UnitSex = function() return 2 end
+  local maleThick = E.Speak("orc", "thick", "You are a good friend.", 255, { ic = false })
+  check("orc male thick friend -> clanmate", maleThick:lower():find("clanmate"), maleThick)
+  UnitSex = function() return 3 end
+  local femaleThick = E.Speak("orc", "thick", "You are a good friend.", 255, { ic = false })
+  check("orc female thick friend -> clanmate", femaleThick:lower():find("clanmate"), femaleThick)
+
+  UnitSex = function() return 2 end -- restore default for any later test
+end
+
 if fails == 0 then print("All tests passed") else os.exit(1) end
+

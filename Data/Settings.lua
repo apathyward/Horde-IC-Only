@@ -63,6 +63,14 @@ function ns.PlayerClass()
   return token
 end
 
+-- True if the player's character is female. Used only for self-referential words a voice
+-- swaps in for the player's own character (e.g. "friend" -> "shield-brother"/"shield-sister"),
+-- never to guess the gender of someone else the player is talking about.
+function ns.PlayerIsFemale()
+  if not UnitSex then return false end
+  return UnitSex("player") == 3
+end
+
 -- Which form voices a class can ever take. Only druids shapeshift into bear/cat/aquatic/travel
 -- form, and only shamans take Ghost Wolf form, so there is no point offering either one to a
 -- class that can never use it.
