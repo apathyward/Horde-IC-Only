@@ -5,6 +5,10 @@ local E = ns.Loom
 
 local words = E.Compile({
   { "hello", { "bawk", "cluck-cluck" } }, { "hi", "bawk" }, { "hey", "bawk" }, { "greetings", "bawk-bawk" },
+  { "how are you", { "bawk? and you", "how's the scratching" } },
+  { "how are you today", "how's the scratching today" }, { "how are you doing", "how's the scratching" },
+  { "how's it going", "how's the scratching" }, { "what's up", { "what's the fuss", "bawk?" } },
+  { "nice to meet you", "cluck, new to the flock" }, { "pleased to meet you", "cluck, new to the flock" },
   { "goodbye", "off to roost" }, { "farewell", "off to roost" }, { "bye", "off to roost" },
   { "yes", "cluck" }, { "aye", "cluck" }, { "ok", "cluck" }, { "okay", "cluck" }, { "very well", "cluck" },
   { "no", "bawk-bawk" }, { "no problem", "no flap" }, { "thank you", "cluck-cluck, thank you" }, { "thanks", "cluck-cluck, thanks" },
@@ -54,10 +58,11 @@ local lines = {
 }
 
 ns.RegisterVoice({
-  key = "chicken", label = "Chicken (travel form)", raceTokens = {}, levels = { "normal", "thick" },
+  key = "chicken", label = "Chicken (travel form)", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
   translate = function(text, level, ctx)
     local isThick = level == "thick"
     local s = E.Apply(text, words)
+    s = E.Apply(s, E.Nicknames("chicken"))
     s = E.MapWords(s, peck(isThick and 0.3 or 0.07))
     -- panicked clucks replace some commas
     if isThick and ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.2 and ", cluck, " or ", " end) end

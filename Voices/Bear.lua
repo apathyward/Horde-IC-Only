@@ -39,6 +39,9 @@ local function phrasesFor(name)
     { "well done", "good work" }, { "back in a moment", n .. " back soon" }, { "back shortly", n .. " back soon" },
     { "back in moment", n .. " back soon" }, { "see you later", n .. " see cub later" },
     { "see you", n .. " see cub" }, { "going to", "go to" }, { "greetings", "hello" }, { "how are you", "how cub feel" },
+    { "how are you today", "how cub feel today" }, { "how are you doing", "how cub feel" },
+    { "how's it going", "how cub feel" }, { "what's up", "what cub do" },
+    { "nice to meet you", n .. " like cub" }, { "pleased to meet you", n .. " like cub" },
     -- the bear's world: honey, caves, cubs, cold time
     { "food", "honey" }, { "gold", "shiny" }, { "coin", "shiny" }, { "money", "shiny" }, { "home", "cave" },
     { "house", "cave" }, { "hut", "cave" }, { "inn", "cave" }, { "mom", "mama bear" }, { "mother", "mama bear" },
@@ -111,12 +114,13 @@ local closers = { "Rawr.", "Grrr.", "*growl*", "%s strong.", "Hrrm." }
 local openers = { "Hrrm.", "Grr.", "Rawr." }
 
 ns.RegisterVoice({
-  key = "bear", label = "Bear form", raceTokens = {}, levels = { "normal" },
+  key = "bear", label = "Bear form", raceTokens = {}, levels = { "normal" }, allLower = true,
   translate = function(text, _, ctx)
     local name = myName()
     keep[name:lower()] = true
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, phrasesFor(name))
+    s = E.Apply(s, E.Nicknames("bear"))
     s = dropTo(s)
     s = E.MapWords(s, simple)
     s = E.Tidy(s)

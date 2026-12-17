@@ -6,6 +6,11 @@ local E = ns.Loom
 local normal = E.Compile({
   { "hello there", "Throm-ka" }, { "hello", "Throm-ka" }, { "hi", "Throm-ka" }, { "greetings", "Throm-ka" },
   { "well met", "Throm-ka" }, { "goodbye", "Lok'tar" }, { "farewell", "Lok'tar" }, { "bye", "Lok'tar" },
+  { "how are you", { "how fares the war band", "still standing" } },
+  { "how are you today", "how fares the war band today" }, { "how are you doing", "still standing" },
+  { "how's it going", "still standing" }, { "what's up", { "speak", "what news" } },
+  { "nice to meet you", "well met, warrior" }, { "pleased to meet you", "well met, warrior" },
+  { "my name is", "they call me" },
   { "thank you very much", "Aka'magosh" }, { "thank you", "Aka'magosh" }, { "thanks", "Aka'magosh" },
   { "for the horde", "Lok'tar ogar" },
   { "very well", "dabu" }, { "ok", "dabu" }, { "okay", "dabu" }, { "alright", "dabu" }, { "all right", "dabu" },
@@ -99,6 +104,7 @@ ns.RegisterVoice({
   translate = function(text, level, ctx)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
+    s = E.Apply(s, E.Nicknames("orc"))
     if level == "thick" then
       s = E.Apply(s, thick)
       s = s:gsub(",", ".")

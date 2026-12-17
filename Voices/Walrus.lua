@@ -8,6 +8,10 @@ local words = E.Compile({
   { "goodbye", "fair tides" }, { "farewell", "fair tides" }, { "bye", "fair tides" },
   { "yes", "orrk" }, { "aye", "orrk" }, { "ok", "orrk" }, { "okay", "orrk" }, { "very well", "orrk" }, { "no", "nay" },
   { "thank you", "gratitude" }, { "thanks", "gratitude" },
+  { "how are you", { "how fares the pod", "orrk, and you" } },
+  { "how are you today", "how fares the pod today" }, { "how are you doing", "how fares the pod" },
+  { "how's it going", "how fares the pod" }, { "what's up", { "what stirs the ice", "orrk?" } },
+  { "nice to meet you", "welcome to the pod" }, { "pleased to meet you", "welcome to the pod" },
   { "good luck", "fair seas" }, { "see you later", "until the tide returns" }, { "later", "when the tide turns" },
   { "no problem", "smooth ice" }, { "sorry", "my flippers slipped" }, { "my apologies", "my flippers slipped" },
   { "oops", "my flippers slipped" }, { "ha", "orrk" }, { "ha ha", "orrk" }, { "heh", "orrk" },
@@ -47,9 +51,10 @@ local lines = {
 }
 
 ns.RegisterVoice({
-  key = "walrus", label = "Walrus (aquatic form)", raceTokens = {}, levels = { "normal", "thick" },
+  key = "walrus", label = "Walrus (aquatic form)", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
   translate = function(text, level, ctx)
     local s = E.Apply(text, words)
+    s = E.Apply(s, E.Nicknames("walrus"))
     if level == "thick" then s = E.MapWords(s, drawl) end
     -- walruses are in no hurry: a comma becomes a slow pause
     if ctx.extras then s = s:gsub(",%s", function() return math.random() < 0.25 and "... " or ", " end) end
