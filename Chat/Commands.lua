@@ -99,16 +99,24 @@ local f = CreateFrame("Frame")
 f:RegisterEvent("PLAYER_LOGIN")
 f:RegisterEvent("PLAYER_ENTERING_WORLD")
 f:SetScript("OnEvent", function(_, event)
-  ns.GetDB()
-  if event == "PLAYER_LOGIN" then
-    -- Lua's VM starts with the same unseeded sequence every login, so every voice's
-    -- "random" flourishes (openers, stutters, fillers) would otherwise repeat identically
-    -- across sessions. Seed once here; tests stub this event and stay deterministic.
-    math.randomseed(time())
-    SLASH_HORDEICONLY1 = "/hic"
-    SLASH_HORDEICONLY2 = "/hordeic"
-    SlashCmdList["HORDEICONLY"] = handle
-    if ns.BuildMinimap then ns.BuildMinimap() end
-  end
-  ns.HookChatBoxes()
+  -- Wrapped in pcall: one failing step (e.g. a seed call the client's sandbox
+  -- rejects) must never silently skip the rest of login setup (minimap button,
+  -- slash commands, chat hooks), as happened before this was added.
+  local ok, err = pcall(function()
+    ns.GetDB()
+    if event == "PLAYER_LOGIN" then
+      -- Lua's VM starts with the same unseeded sequence every login, so every voice's
+      -- "random" flourishes (openers, stutters, fillers) would otherwise repeat identically
+      -- across sessions. Seed once here; tests stub this event and stay deterministic.
+      -- Isolated in its own pcall: a failure here must not block the
+      -- slash-command/minimap/chat-hook setup that follows it.
+      pcall(function() math.randomseed(time()) end)
+      SLASH_HORDEICONLY1 = "/hic"
+      SLASH_HORDEICONLY2 = "/hordeic"
+      SlashCmdList["HORDEICONLY"] = handle
+      if ns.BuildMinimap then ns.BuildMinimap() end
+    end
+    ns.HookChatBoxes()
+  end)
+  if not ok then geterrorhandler()(err) end
 end)
