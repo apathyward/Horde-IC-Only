@@ -29,6 +29,12 @@ ns.nicknames = {
     tauren = "Landwhale", undead = "Driftbones", forsaken = "Driftbones",
     ["blood elf"] = "Glimmerfin", ["blood elves"] = "Glimmerfins",
   },
+  ghostwolf = {
+    orc = "Tusk-runner", orcs = "Tusk-runners",
+    troll = "Loping juju", trolls = "Loping juju",
+    tauren = "Big-hoof", undead = "Boneswift", forsaken = "Boneswift",
+    ["blood elf"] = "Fleetling", ["blood elves"] = "Fleetlings",
+  },
   -- Races: a friendly jab at everyone but their own kind.
   orc = {
     troll = "Juju-boy", trolls = "Juju-boys",

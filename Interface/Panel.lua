@@ -65,7 +65,7 @@ function ns.RefreshPanel()
   local voice = ns.ActiveVoice()
   checks.enabled:SetChecked(d.enabled)
   checks.ic:SetChecked(d.ic)
-  checks.forms:SetChecked(d.forms)
+  if checks.forms then checks.forms:SetChecked(d.forms) end
   checks.feedback:SetChecked(d.feedback.enabled)
   for _, row in ipairs(rows) do
     row.check:SetChecked(d.channels[row.key])
@@ -97,8 +97,19 @@ local function checkbox(parent, label, x, y, onClick)
 end
 
 local function build()
+  local hasForms = ns.HasFormVoices()
+  local class = ns.PlayerClass()
+  -- Only druids and shamans ever have a form voice; closing that checkbox's row when the
+  -- current class has none keeps the window from showing a dead, unusable option.
+  local offset = hasForms and 0 or 26
+  local function yy(v) return v + offset end
+  local formsLabelByClass = {
+    DRUID = "Speak as bear, cat, walrus or chicken in druid forms",
+    SHAMAN = "Speak as a spirit-touched wolf in Ghost Wolf form",
+  }
+
   local f = CreateFrame("Frame", "HordeICOnlyPanel", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-  f:SetSize(380, 690)
+  f:SetSize(380, 690 - offset)
   f:SetPoint("CENTER")
   f:SetFrameStrata("DIALOG")
   f:SetMovable(true)
@@ -126,13 +137,15 @@ local function build()
   checks.ic = checkbox(f, "Turn modern words into Azeroth terms", 24, -72, function(v)
     d.ic = v; ns.RefreshPanel()
   end)
-  checks.forms = checkbox(f, "Speak as bear, cat, walrus or chicken in druid forms", 24, -98, function(v)
-    d.forms = v; ns.RefreshPanel()
-  end)
+  if hasForms then
+    checks.forms = checkbox(f, formsLabelByClass[class], 24, -98, function(v)
+      d.forms = v; ns.RefreshPanel()
+    end)
+  end
 
   raceBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
   raceBtn:SetSize(330, 24)
-  raceBtn:SetPoint("TOPLEFT", 24, -134)
+  raceBtn:SetPoint("TOPLEFT", 24, yy(-134))
   raceBtn:SetScript("OnClick", function()
     d.race = cycle(raceChoices(), d.race)
     ns.RefreshPanel()
@@ -140,7 +153,7 @@ local function build()
 
   levelBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
   levelBtn:SetSize(330, 24)
-  levelBtn:SetPoint("TOPLEFT", 24, -164)
+  levelBtn:SetPoint("TOPLEFT", 24, yy(-164))
   levelBtn:SetScript("OnClick", function()
     local voice = ns.ActiveVoice()
     if not voice then return end
@@ -149,10 +162,10 @@ local function build()
   end)
 
   local chLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  chLabel:SetPoint("TOPLEFT", 26, -204)
+  chLabel:SetPoint("TOPLEFT", 26, yy(-204))
   chLabel:SetText("Channels: tick to use an accent, click the voice to change it")
   for i, c in ipairs(channelList) do
-    local y = -222 - (i - 1) * 28
+    local y = yy(-222 - (i - 1) * 28)
     local key = c[1]
     local row = { key = key }
     row.check = checkbox(f, c[2], 24, y, function(v) setChannel(key, v) end)
@@ -167,20 +180,20 @@ local function build()
   end
 
   local numLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  numLabel:SetPoint("TOPLEFT", 26, -450)
+  numLabel:SetPoint("TOPLEFT", 26, yy(-450))
   numLabel:SetText("Numbered channels (/1 to /10): tick to use an accent")
   numChecks = {}
   for n = 1, 10 do
     local key = "CHANNEL" .. n
-    numChecks[n] = checkbox(f, tostring(n), 24 + (n - 1) * 34, -466, function(v) setChannel(key, v) end)
+    numChecks[n] = checkbox(f, tostring(n), 24 + (n - 1) * 34, yy(-466), function(v) setChannel(key, v) end)
   end
 
   local pv = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  pv:SetPoint("TOPLEFT", 26, -506)
+  pv:SetPoint("TOPLEFT", 26, yy(-506))
   pv:SetText("Preview")
   local input = CreateFrame("EditBox", nil, f, "InputBoxTemplate")
   input:SetSize(320, 22)
-  input:SetPoint("TOPLEFT", 30, -524)
+  input:SetPoint("TOPLEFT", 30, yy(-524))
   input:SetAutoFocus(false)
   input:SetMaxLetters(200)
   input:SetScript("OnTextChanged", function(self) updatePreview(self:GetText()) end)
@@ -189,18 +202,18 @@ local function build()
   f.input = input
 
   previewOut = f:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-  previewOut:SetPoint("TOPLEFT", 28, -554)
+  previewOut:SetPoint("TOPLEFT", 28, yy(-554))
   previewOut:SetWidth(324)
   previewOut:SetJustifyH("LEFT")
   previewOut:SetJustifyV("TOP")
   previewOut:SetHeight(50)
 
-  checks.feedback = checkbox(f, "Help improve the addon (saves word counts locally)", 24, -612, function(v)
+  checks.feedback = checkbox(f, "Help improve the addon (saves word counts locally)", 24, yy(-612), function(v)
     d.feedback.enabled = v
   end)
   local exp = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
   exp:SetSize(110, 22)
-  exp:SetPoint("TOPLEFT", 26, -640)
+  exp:SetPoint("TOPLEFT", 26, yy(-640))
   exp:SetText("Export")
   exp:SetScript("OnClick", function() ns.ShowExport() end)
   local clr = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")

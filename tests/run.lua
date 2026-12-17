@@ -3,6 +3,7 @@ local ns = {}
 local frame = { RegisterEvent = function() end, SetScript = function() end }
 CreateFrame = function() return frame end
 UnitRace = function() return "Undead", "Scourge" end
+UnitClass = function() return "Druid", "DRUID" end
 geterrorhandler = function() return error end
 SlashCmdList = {}
 
@@ -144,6 +145,29 @@ ns.GetDB().forms = false
 GetShapeshiftFormID = function() return 5 end
 check("forms off", ns.ActiveVoice() == "undead")
 ns.GetDB().forms = true
+
+-- Ghost Wolf form (shaman only): only detected for a shaman, and only offered as a form voice
+-- to a shaman, never to a druid or any other class.
+check("druid has form voices", ns.HasFormVoices() == true)
+local fvk = ns.FormVoiceKeys()
+check("druid form voices", fvk and fvk[1] == "bear" and fvk[4] == "chicken", fvk)
+UnitClass = function() return "Shaman", "SHAMAN" end
+check("shaman has form voices", ns.HasFormVoices() == true)
+check("shaman form voices", ns.FormVoiceKeys()[1] == "ghostwolf")
+GetShapeshiftFormID = function() return nil end
+GetShapeshiftForm = function() return 1 end
+GetShapeshiftFormInfo = function() return "Interface\\Icons\\Spell_Nature_SpiritWolf" end
+check("ghost wolf form detected", ns.FormVoice() == "ghostwolf")
+GetShapeshiftForm = nil
+GetShapeshiftFormInfo = nil
+GetShapeshiftFormID = function() return 5 end -- bear's numeric ID should never apply to a shaman
+check("shaman never sees bear form", ns.FormVoice() ~= "bear")
+UnitClass = function() return "Warrior", "WARRIOR" end
+check("warrior has no form voices", ns.HasFormVoices() == false)
+check("warrior form voice keys nil", ns.FormVoiceKeys() == nil)
+check("warrior never detects a form", ns.FormVoice() == nil)
+UnitClass = function() return "Druid", "DRUID" end
+GetShapeshiftFormID = function() return nil end
 
 -- Per-channel voice overrides
 local dbx = ns.GetDB()
