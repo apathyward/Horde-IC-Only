@@ -1,0 +1,61 @@
+-- Hunter: a class voice (not a race), available to any Horde hunter regardless of race.
+-- Terse trail-talk, wilderness and pack-bond vocabulary. Normal: tracker's vocabulary.
+-- Thick: dropped pronouns, like a scout calling in a report.
+local _, ns = ...
+local E = ns.Loom
+
+local normal = E.Compile({
+  { "hello there", "Good trail to you" }, { "hello", "Good trail" }, { "hi", "Good trail" },
+  { "greetings", "Good trail to you" }, { "goodbye", "Safe hunting" }, { "farewell", "Safe hunting" }, { "bye", "Safe hunting" },
+  { "how are you", { "tracking well", "on the trail, steady", "fit and sharp-eyed", "good hunt lately", "steady, and you" } },
+  { "how are you today", { "tracking well today", "on the trail, steady today", "fit and sharp-eyed today", "good hunt today", "steady today, and you" } },
+  { "how are you doing", { "tracking well", "on the trail, steady", "fit and sharp-eyed", "good hunt lately", "steady, and you" } },
+  { "how's it going", { "tracking well", "on the trail, steady", "fit and sharp-eyed", "good hunt lately", "steady, and you" } },
+  { "what's up", { "what's the sign", "spotted something", "what do you track", "what's the quarry", "what's stirring" } },
+  { "what is up", { "what's the sign", "spotted something", "what do you track", "what's the quarry", "what's stirring" } },
+  { "nice to meet you", { "good to cross trails", "well met on the hunt", "glad to run with you", "another good tracker", "welcome to the hunt" } },
+  { "pleased to meet you", { "good to cross trails", "well met on the hunt", "glad to run with you", "another good tracker", "welcome to the hunt" } },
+  { "my name is", { "they call me", "I go by", "name's", "tracked under the name", "call me" } },
+  { "yes", "mm" }, { "aye", "mm" }, { "ok", "good trail" }, { "okay", "good trail" }, { "very well", "good trail" },
+  { "alright", "good trail" }, { "all right", "good trail" }, { "sure", "mm" }, { "indeed", "mm" }, { "no", "no sign" },
+  { "thank you", "much obliged" }, { "thanks", "much obliged" },
+  { "sorry", "my mistake" }, { "my apologies", "my mistake" },
+  { "good luck", "good hunting" }, { "see you later", "cross trails again sometime" },
+  { "wow", "well now" }, { "ha", "heh" }, { "ha ha", "heh" }, { "heh", "heh" },
+  { "friend", "trail-mate" }, { "friends", "trail-mates" }, { "enemy", "quarry" }, { "enemies", "quarry" },
+  { "everyone", "the whole camp" }, { "people", "the camp" }, { "home", "camp" }, { "house", "camp" },
+  { "fast", "quick as a stalking cat" }, { "quickly", "quick as a stalking cat" }, { "run", "track fast" },
+  { "fight", "take the shot" }, { "kill", "bring down" }, { "angry", "on edge" }, { "mad", "on edge" },
+  { "happy", "content" }, { "tired", "trail-worn" }, { "weary", "trail-worn" }, { "gold", "pelts and coin" },
+  { "money", "pelts and coin" }, { "hurry", "move, quiet and quick" }, { "afraid", "wary" }, { "scared", "wary" },
+})
+
+local thick = E.Compile({
+  { "i am", "" }, { "i will", "will" }, { "i would", "would" }, { "i think", "reckon" }, { "i believe", "reckon" },
+  { "please", "" }, { "really", "" }, { "just", "" }, { "that is", "that's" }, { "it is", "it's" },
+})
+
+local function terse(s, chance)
+  local lead, rest = s:match("^(%a+)%s+(%a.*)$")
+  if not lead then return s end
+  local ll = lead:lower()
+  if (ll == "i" or ll == "we") and math.random() < chance then
+    return rest:sub(1, 1):upper() .. rest:sub(2)
+  end
+  return s
+end
+
+ns.RegisterVoice({
+  key = "hunter", label = "Hunter", raceTokens = {}, levels = { "normal", "thick" },
+  translate = function(text, level, ctx)
+    local s = E.Apply(text, E.Uncontract)
+    s = E.Apply(s, normal)
+    s = E.Apply(s, E.Nicknames("hunter"))
+    if level == "thick" then
+      s = E.Apply(s, thick)
+      if ctx.extras then s = terse(s, 0.25) end
+    end
+    s = E.Tidy(s)
+    return s
+  end,
+})

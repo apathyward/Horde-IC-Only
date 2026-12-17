@@ -1,0 +1,54 @@
+-- Priest: a class voice (not a race), available to any Horde priest regardless of race.
+-- Calm, blessing-touched speech balancing Light and Shadow. Normal: serene vocabulary.
+-- Thick: more overtly devotional, occasional soft blessing tacked on.
+local _, ns = ...
+local E = ns.Loom
+
+local normal = E.Compile({
+  { "hello there", "Peace be with you" }, { "hello", "Peace be with you" }, { "hi", "Peace to you" },
+  { "greetings", "Peace be with you" }, { "goodbye", "Go in peace" }, { "farewell", "Go in peace" }, { "bye", "Go in peace" },
+  { "how are you", { "at peace", "calm, thank you", "well-rested in spirit", "steady, and you", "well, blessings to you" } },
+  { "how are you today", { "at peace today", "calm today, thank you", "well-rested in spirit today", "steady today, and you", "well today, blessings to you" } },
+  { "how are you doing", { "at peace", "calm, thank you", "well-rested in spirit", "steady, and you", "well, blessings to you" } },
+  { "how's it going", { "at peace", "calm, thank you", "well-rested in spirit", "steady, and you", "well, blessings to you" } },
+  { "what's up", { "what weighs on your spirit", "how may I ease your burden", "what troubles you", "speak, I am listening", "what do you need" } },
+  { "what is up", { "what weighs on your spirit", "how may I ease your burden", "what troubles you", "speak, I am listening", "what do you need" } },
+  { "nice to meet you", { "peace upon our meeting", "well met, and blessed be", "glad to know you", "a calm meeting, this", "welcome, friend" } },
+  { "pleased to meet you", { "peace upon our meeting", "well met, and blessed be", "glad to know you", "a calm meeting, this", "welcome, friend" } },
+  { "my name is", { "I am known as", "they call me", "my name, in peace, is", "I go by", "call me" } },
+  { "yes", "yes, truly" }, { "aye", "yes, truly" }, { "ok", "very well" }, { "okay", "very well" },
+  { "very well", "very well" }, { "alright", "very well" }, { "all right", "very well" }, { "sure", "gladly" },
+  { "indeed", "truly" }, { "no", "I cannot" },
+  { "thank you", "blessings upon you" }, { "thanks", "blessings upon you" },
+  { "sorry", "forgive me" }, { "my apologies", "forgive me" },
+  { "good luck", "peace walk with you" }, { "see you later", "until our paths meet again in peace" },
+  { "wow", "merciful spirits" }, { "ha", "heh" }, { "ha ha", "heh heh" }, { "heh", "heh" },
+  { "friend", "kindred spirit" }, { "friends", "kindred spirits" }, { "enemy", "the troubled soul" }, { "enemies", "the troubled souls" },
+  { "everyone", "all souls here" }, { "people", "the faithful" }, { "home", "the sanctuary" }, { "house", "the sanctuary" },
+  { "fast", "swift" }, { "quickly", "swiftly" }, { "run", "hasten" }, { "fight", "stand firm" },
+  { "kill", "end their suffering" }, { "angry", "troubled" }, { "mad", "troubled" }, { "happy", "at peace" },
+  { "tired", "weary in spirit" }, { "weary", "weary in spirit" }, { "gold", "offerings" }, { "money", "offerings" },
+  { "hurry", "swiftly, now" }, { "afraid", "uneasy" }, { "scared", "uneasy" },
+})
+
+local thick = E.Compile({
+  { "i am", "I am, by grace," }, { "i will", "I shall" }, { "i would", "I shall" }, { "i think", "I sense" },
+  { "please", "if you would allow it" }, { "going to", "shall" }, { "want to", "wish to" },
+})
+
+local blessings = { "Peace be with you.", "May the spirits watch over you.", "Blessed be." }
+
+ns.RegisterVoice({
+  key = "priest", label = "Priest", raceTokens = {}, levels = { "normal", "thick" },
+  translate = function(text, level, ctx)
+    local s = E.Apply(text, E.Uncontract)
+    s = E.Apply(s, normal)
+    s = E.Apply(s, E.Nicknames("priest"))
+    if level == "thick" then s = E.Apply(s, thick) end
+    s = E.Tidy(s)
+    if ctx.extras and level == "thick" and math.random() < 0.12 then
+      s = s .. " " .. E.Pick(blessings)
+    end
+    return s
+  end,
+})
