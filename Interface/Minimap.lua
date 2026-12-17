@@ -29,6 +29,10 @@ function ns.BuildMinimap()
   icon:SetTexture("Interface\\Icons\\Ability_Racial_BearForm")
   icon:SetSize(20, 20)
   icon:SetPoint("CENTER", 0, 1)
+  -- WoW's icon art is always a square 64x64 texture; crop a hair off the edges and apply a
+  -- circular alpha mask so it reads as round against the minimap, like other addons' buttons.
+  icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+  if icon.SetMask then icon:SetMask("Interface\\CHARACTERFRAME\\TempPortraitAlphaMask") end
   local border = button:CreateTexture(nil, "OVERLAY")
   border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
   border:SetSize(53, 53)
