@@ -101,6 +101,10 @@ f:RegisterEvent("PLAYER_ENTERING_WORLD")
 f:SetScript("OnEvent", function(_, event)
   ns.GetDB()
   if event == "PLAYER_LOGIN" then
+    -- Lua's VM starts with the same unseeded sequence every login, so every voice's
+    -- "random" flourishes (openers, stutters, fillers) would otherwise repeat identically
+    -- across sessions. Seed once here; tests stub this event and stay deterministic.
+    math.randomseed(time())
     SLASH_HORDEICONLY1 = "/hic"
     SLASH_HORDEICONLY2 = "/hordeic"
     SlashCmdList["HORDEICONLY"] = handle
