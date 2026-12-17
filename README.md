@@ -4,9 +4,11 @@ A WoW **Forever** (Interface 16001) addon. Type normally in chat and it comes ou
 
 ## Install
 
-1. Download the release's **Source code (zip)** and extract it into WoW Forever's `Interface/AddOns/` folder.
-2. Rename the extracted folder to `HordeICOnly`. GitHub gives the folder a versioned name that WoW will not recognize.
-3. Check that the manifest is at `Interface/AddOns/HordeICOnly/HordeICOnly.toc`, then restart the game.
+1. From the [latest release](https://github.com/apathyward/Horde-IC-Only/releases/latest), download **`HordeICOnly.zip`** (not the "Source code" zip).
+2. Extract it into WoW Forever's `_forever_/Interface/AddOns/` folder. The zip already contains a single `HordeICOnly/` folder, so no renaming is needed.
+3. Check that the manifest is at `_forever_/Interface/AddOns/HordeICOnly/HordeICOnly.toc`, then restart the game.
+
+If you instead grab GitHub's auto-generated "Source code (zip)", you'll need to rename the extracted folder (e.g. `Horde-IC-Only-1.6.2`) to exactly `HordeICOnly` yourself — the folder name must match the `.toc` file's name for WoW to recognize it.
 
 ## Voices
 
