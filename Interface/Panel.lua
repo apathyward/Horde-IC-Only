@@ -81,7 +81,7 @@ local function refreshCustomList()
   if not panel or not panel.customContent then return end
   local list = ns.ListCustomWords()
   local content = panel.customContent
-  content:SetHeight(math.max(90, #list * 20 + 4))
+  content:SetHeight(math.max(140, #list * 20 + 4))
   for i, e in ipairs(list) do
     local row = customRows[i]
     if not row then
@@ -116,7 +116,7 @@ function ns.RefreshPanel()
   checks.enabled:SetChecked(d.enabled)
   checks.ic:SetChecked(d.ic)
   if checks.forms then checks.forms:SetChecked(d.forms) end
-  checks.feedback:SetChecked(d.feedback.enabled)
+  checks.feedback:SetChecked(ns.GetAccountDB().feedback.enabled)
   for _, row in ipairs(rows) do
     row.check:SetChecked(d.channels[row.key])
     UIDropDownMenu_SetText(row.dd, voiceText(d.channelVoice[row.key] or "auto"))
@@ -194,9 +194,10 @@ local function build()
   }
 
   local f = CreateFrame("Frame", "HordeICOnlyPanel", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-  -- 1140 reserved room for the longer "Custom words" explainer (two or three lines instead of
-  -- one); +64 more here fits the Personality overlay dropdown and its explainer.
-  f:SetSize(380, 1262 - offset)
+  -- Two columns so the window fits on screen: voice/accent/channel settings on the left,
+  -- preview, custom words and feedback on the right. Only the left column shrinks when the
+  -- class has no form voices (offset), so the frame height follows the left column.
+  f:SetSize(770, 716 - offset)
   f:SetPoint("CENTER")
   f:SetFrameStrata("DIALOG")
   f:SetMovable(true)
@@ -215,8 +216,25 @@ local function build()
   local title = f:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
   title:SetPoint("TOP", 0, -18)
   title:SetText("Horde IC Only")
-  local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
+  -- Explicit textures: some clients ship UIPanelCloseButton without its art, leaving an
+  -- invisible (but clickable) button in the corner.
+  local close = CreateFrame("Button", "HordeICOnlyPanelClose", f, "UIPanelCloseButton")
   close:SetPoint("TOPRIGHT", -6, -6)
+  close:SetSize(32, 32)
+  close:SetNormalTexture("Interface\\Buttons\\UI-Panel-MinimizeButton-Up")
+  close:SetPushedTexture("Interface\\Buttons\\UI-Panel-MinimizeButton-Down")
+  close:SetHighlightTexture("Interface\\Buttons\\UI-Panel-MinimizeButton-Highlight", "ADD")
+  close:SetFrameLevel(f:GetFrameLevel() + 5)
+  close:SetScript("OnClick", function() f:Hide() end)
+
+  -- Thin divider between the two columns.
+  local divider = f:CreateTexture(nil, "ARTWORK")
+  divider:SetPoint("TOP", f, "TOPLEFT", 385, -44)
+  divider:SetPoint("BOTTOM", f, "BOTTOMLEFT", 385, 20)
+  divider:SetWidth(1)
+  if divider.SetColorTexture then divider:SetColorTexture(1, 0.82, 0, 0.25)
+  else divider:SetTexture(1, 0.82, 0, 0.25) end
+  local RX = 400 -- left edge of the right column
 
   checks = {}
   local d = ns.GetDB()
@@ -286,12 +304,13 @@ local function build()
     numChecks[n] = checkbox(f, tostring(n), 24 + (n - 1) * 34, yy(-666), function(v) setChannel(key, v) end)
   end
 
+  -- Right column: preview, custom words, feedback. Fixed positions (no yy offset).
   local pv = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  pv:SetPoint("TOPLEFT", 26, yy(-710))
+  pv:SetPoint("TOPLEFT", RX + 2, -46)
   pv:SetText("Preview")
   local input = CreateFrame("EditBox", nil, f, "InputBoxTemplate")
   input:SetSize(320, 22)
-  input:SetPoint("TOPLEFT", 30, yy(-728))
+  input:SetPoint("TOPLEFT", RX + 6, -64)
   input:SetAutoFocus(false)
   input:SetMaxLetters(200)
   input:SetScript("OnTextChanged", function(self) updatePreview(self:GetText()) end)
@@ -300,7 +319,7 @@ local function build()
   f.input = input
 
   previewOut = f:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-  previewOut:SetPoint("TOPLEFT", 28, yy(-758))
+  previewOut:SetPoint("TOPLEFT", RX + 4, -94)
   previewOut:SetWidth(324)
   previewOut:SetJustifyH("LEFT")
   previewOut:SetJustifyV("TOP")
@@ -308,46 +327,46 @@ local function build()
 
   -- Custom words: player-defined substitutions, gated by category to where they apply.
   local cwTitle = f:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
-  cwTitle:SetPoint("TOPLEFT", 26, yy(-828))
+  cwTitle:SetPoint("TOPLEFT", RX + 2, -160)
   cwTitle:SetText("Custom words")
   local cwSub = f:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-  cwSub:SetPoint("TOPLEFT", 26, yy(-844))
+  cwSub:SetPoint("TOPLEFT", RX + 2, -180)
   cwSub:SetText("Add your own swap below. These run before any voice's own rules, so they always win and a voice can never swap them back.")
   cwSub:SetWidth(330)
   cwSub:SetJustifyH("LEFT")
 
   local fromLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  fromLabel:SetPoint("TOPLEFT", 26, yy(-910))
+  fromLabel:SetPoint("TOPLEFT", RX + 2, -232)
   fromLabel:SetText("Replace:")
   customFrom = CreateFrame("EditBox", nil, f, "InputBoxTemplate")
   customFrom:SetSize(330, 22)
-  customFrom:SetPoint("TOPLEFT", 30, yy(-926))
+  customFrom:SetPoint("TOPLEFT", RX + 6, -248)
   customFrom:SetAutoFocus(false)
   customFrom:SetMaxLetters(60)
   customFrom:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
 
   local toLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  toLabel:SetPoint("TOPLEFT", 26, yy(-958))
+  toLabel:SetPoint("TOPLEFT", RX + 2, -280)
   toLabel:SetText("With:")
   customTo = CreateFrame("EditBox", nil, f, "InputBoxTemplate")
   customTo:SetSize(330, 22)
-  customTo:SetPoint("TOPLEFT", 30, yy(-974))
+  customTo:SetPoint("TOPLEFT", RX + 6, -296)
   customTo:SetAutoFocus(false)
   customTo:SetMaxLetters(60)
   customTo:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
 
   local catLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  catLabel:SetPoint("TOPLEFT", 26, yy(-1006))
+  catLabel:SetPoint("TOPLEFT", RX + 2, -328)
   catLabel:SetText("Applies to:")
   customCategory = "other"
-  customCategoryDD = dropdown(f, 24, yy(-1024), 200, function() return ns.CustomCategories end,
+  customCategoryDD = dropdown(f, RX, -346, 200, function() return ns.CustomCategories end,
     function(c) return ns.CustomCategoryLabels[c] end,
     function(c) customCategory = c; UIDropDownMenu_SetText(customCategoryDD, ns.CustomCategoryLabels[c]) end)
   UIDropDownMenu_SetText(customCategoryDD, ns.CustomCategoryLabels.other)
 
   local addBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
   addBtn:SetSize(100, 22)
-  addBtn:SetPoint("TOPLEFT", 250, yy(-1024))
+  addBtn:SetPoint("TOPLEFT", RX + 226, -346)
   addBtn:SetText("Add")
   addBtn:SetScript("OnClick", function()
     local ok, info = ns.AddCustomWord(customFrom:GetText(), customTo:GetText(), customCategory)
@@ -361,27 +380,27 @@ local function build()
   end)
 
   customStatus = f:CreateFontString(nil, "ARTWORK", "GameFontRedSmall")
-  customStatus:SetPoint("TOPLEFT", 26, yy(-1056))
+  customStatus:SetPoint("TOPLEFT", RX + 2, -378)
   customStatus:SetWidth(330)
   customStatus:SetJustifyH("LEFT")
 
   local listLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  listLabel:SetPoint("TOPLEFT", 26, yy(-1072))
+  listLabel:SetPoint("TOPLEFT", RX + 2, -394)
   listLabel:SetText("Your custom words")
   local cwScroll = CreateFrame("ScrollFrame", "HordeICOnlyCustomScroll", f, "UIPanelScrollFrameTemplate")
-  cwScroll:SetPoint("TOPLEFT", 26, yy(-1090))
-  cwScroll:SetSize(306, 90)
+  cwScroll:SetPoint("TOPLEFT", RX + 2, -412)
+  cwScroll:SetSize(306, 140)
   local cwContent = CreateFrame("Frame", nil, cwScroll)
-  cwContent:SetSize(290, 90)
+  cwContent:SetSize(290, 140)
   cwScroll:SetScrollChild(cwContent)
   f.customContent = cwContent
 
-  checks.feedback = checkbox(f, "Help improve the addon (saves word counts locally)", 24, yy(-1196), function(v)
-    d.feedback.enabled = v
+  checks.feedback = checkbox(f, "Help improve the addon (saves word counts locally)", RX, -576, function(v)
+    ns.GetAccountDB().feedback.enabled = v
   end)
   local exp = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
   exp:SetSize(110, 22)
-  exp:SetPoint("TOPLEFT", 26, yy(-1224))
+  exp:SetPoint("TOPLEFT", RX + 2, -604)
   exp:SetText("Export")
   exp:SetScript("OnClick", function() ns.ShowExport() end)
   local clr = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")

@@ -72,7 +72,7 @@ local function handle(msg)
       ns.Say("/hic voice <say|yell|party|raid|guild|officer|whisper|instance|emote|1-10> <auto|race|" .. table.concat(ns.voiceOrder, "|") .. ">")
     end
   elseif cmd == "feedback" then
-    local fb = d.feedback
+    local fb = ns.GetAccountDB().feedback
     fb.enabled = toggle(arg:lower(), fb.enabled)
     ns.Say("Feedback (word counts, saved locally only): " .. (fb.enabled and "on" or "off"))
     if ns.RefreshPanel then ns.RefreshPanel() end
@@ -84,7 +84,7 @@ local function handle(msg)
   elseif cmd == "clear" then
     ns.ClearFeedback(); ns.Say("Saved feedback cleared.")
   elseif cmd == "minimap" then
-    d.minimap.hide = not d.minimap.hide
+    local a = ns.GetAccountDB(); a.minimap.hide = not a.minimap.hide
     if ns.RefreshMinimap then ns.RefreshMinimap() end
   elseif cmd == "test" then
     local voice = ns.ActiveVoice()
@@ -103,7 +103,7 @@ f:SetScript("OnEvent", function(_, event)
   -- rejects) must never silently skip the rest of login setup (minimap button,
   -- slash commands, chat hooks), as happened before this was added.
   local ok, err = pcall(function()
-    ns.GetDB()
+    ns.GetDB(); ns.GetAccountDB()
     if event == "PLAYER_LOGIN" then
       -- Lua's VM starts with the same unseeded sequence every login, so every voice's
       -- "random" flourishes (openers, stutters, fillers) would otherwise repeat identically

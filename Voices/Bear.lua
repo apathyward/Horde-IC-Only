@@ -13,12 +13,17 @@ local function phrasesFor(name)
     { "i", n }, { "me", n }, { "my", n .. "'s" }, { "mine", n .. "'s" }, { "myself", n .. " self" },
     { "we", n .. " and cub" }, { "us", n .. " and cub" }, { "our", n .. " and cub's" },
     { "ours", n .. " and cub's" }, { "ourselves", n .. " and cub self" },
-    -- everyone else is a cub
+    -- everyone else is a cub. Group forms of "you" come first so "you all"/"you guys" (which
+    -- the lexicon has already turned into "you friends") become "cubs", not "cub cub".
+    { "you all", "all cubs" }, { "all of you", "all cubs" }, { "you guys", "cubs" }, { "you friends", "cubs" },
+    { "you people", "cubs" }, { "you folks", "cubs" }, { "you lot", "cubs" }, { "you two", "two cubs" },
+    { "you both", "both cubs" }, { "both of you", "both cubs" },
     { "you", "cub" }, { "your", "cub's" }, { "yours", "cub's" }, { "yourself", "cub self" },
     { "he", "cub" }, { "she", "cub" }, { "him", "cub" }, { "her", "cub's" }, { "his", "cub's" },
     { "hers", "cub's" }, { "himself", "cub self" }, { "herself", "cub self" },
     { "they", "cubs" }, { "them", "cubs" }, { "their", "cubs'" }, { "theirs", "cubs'" },
-    { "friends", "cub" }, { "friend", "cub" }, { "buddy", "cub" }, { "dude", "cub" }, { "guys", "cub" },
+    { "friends", "cubs" }, { "friend", "cub" }, { "buddy", "cub" }, { "dude", "cub" }, { "guys", "cubs" },
+    { "folks", "cubs" },
     { "people", "cubs" }, { "everyone", "everybear" }, { "everybody", "everybear" },
     { "anyone", "anybear" }, { "anybody", "anybear" }, { "someone", "somebear" }, { "somebody", "somebear" },
     { "no one", "nobear" }, { "noone", "nobear" }, { "nobody", "nobear" }, { "nothing", "nobear" },
@@ -29,6 +34,10 @@ local function phrasesFor(name)
     { "healer", "magic friend" }, { "healers", "magic friend" }, { "mender", "magic friend" },
     { "menders", "magic friend" }, { "priest", "magic friend" }, { "mana", "blue juice" },
     { "out of mana", "no blue juice" },
+    -- "you are a friend" would otherwise come out "cub cub"
+    { "you are a friend", n .. " like cub" }, { "you are my friend", n .. " like cub" },
+    { "you are a good friend", n .. " like cub much" }, { "you are friend", n .. " like cub" },
+    { "we are friends", n .. " like cub" }, { "you are friends", "cubs good cubs" },
     -- polite words keep the caveman as the speaker
     { "thank you very much", n .. " thank cub much" }, { "thank you", n .. " thank cub" },
     { "thanks", n .. " thank" }, { "my apologies", n .. " sorry" }, { "my apology", n .. " sorry" },

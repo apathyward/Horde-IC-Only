@@ -5,7 +5,7 @@ local _, ns = ...
 local MAX_WORDS, MAX_FLAGS = 400, 40
 
 local function store()
-  local d = ns.GetDB()
+  local d = ns.GetAccountDB()
   d.feedback = d.feedback or {}
   local f = d.feedback
   f.words = f.words or {}

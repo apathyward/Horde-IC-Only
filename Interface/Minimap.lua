@@ -4,7 +4,7 @@ local _, ns = ...
 local button
 
 local function place()
-  local angle = math.rad(ns.GetDB().minimap.angle or 215)
+  local angle = math.rad(ns.GetAccountDB().minimap.angle or 215)
   local r = (Minimap:GetWidth() / 2) + 5
   button:ClearAllPoints()
   button:SetPoint("CENTER", Minimap, "CENTER", math.cos(angle) * r, math.sin(angle) * r)
@@ -12,7 +12,7 @@ end
 
 function ns.RefreshMinimap()
   if not button then return end
-  if ns.GetDB().minimap.hide then button:Hide() else button:Show(); place() end
+  if ns.GetAccountDB().minimap.hide then button:Hide() else button:Show(); place() end
 end
 
 function ns.BuildMinimap()
@@ -53,7 +53,7 @@ function ns.BuildMinimap()
       local mx, my = Minimap:GetCenter()
       local px, py = GetCursorPosition()
       local scale = Minimap:GetEffectiveScale()
-      ns.GetDB().minimap.angle = math.deg(math.atan2(py / scale - my, px / scale - mx))
+      ns.GetAccountDB().minimap.angle = math.deg(math.atan2(py / scale - my, px / scale - mx))
       place()
     end)
   end)

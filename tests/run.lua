@@ -96,7 +96,8 @@ check("bear magic friend and blue juice", bearHas("I wait for the healer to get 
 UnitName = function() return "Charles" end
 check("bear keeps names ending in s", bearHas("I run", "charles run"))
 UnitName = function() return "Barry" end
-check("bear is/are dropped", bearHas("you are a friend", "^cub cub"), bear("you are a friend"))
+check("bear is/are dropped", bearHas("you are a wolf", "^cub wolf"), bear("you are a wolf"))
+check("bear friend not cub cub", bearHas("you are a friend", "barry like cub") and not bear("you are a friend"):find("cub cub"), bear("you are a friend"))
 check("bear everybear", bearHas("hello everyone", "everybear"))
 check("bear nobear", bearHas("nothing and no one", "[Nn]obear and nobear"))
 check("bear singular nouns", bearHas("the wolves and berries", "[Ww]olve.* berry") or bearHas("the cats", "[Cc]at"))
@@ -211,18 +212,18 @@ check("channel 6 toggled on", p("/6 the dead walk", "SAY") ~= "/6 the dead walk"
 ns.GetDB().channels.CHANNEL6 = false
 -- feedback: off by default, counts words only, flags the last line
 ns.CollectWords("fuzzywuzz is here")
-check("feedback off by default", next(ns.GetDB().feedback.words) == nil)
-ns.GetDB().feedback.enabled = true
+check("feedback off by default", next(ns.GetAccountDB().feedback.words) == nil)
+ns.GetAccountDB().feedback.enabled = true
 ns.CollectWords("Fuzzywuzz fuzzywuzz |cff1eff00|Hitem:1|h[Sword]|h|r hi")
-check("feedback counts once per line", ns.GetDB().feedback.words.fuzzywuzz == 1)
-check("feedback skips links and short words", not ns.GetDB().feedback.words.sword and not ns.GetDB().feedback.words.hi)
+check("feedback counts once per line", ns.GetAccountDB().feedback.words.fuzzywuzz == 1)
+check("feedback skips links and short words", not ns.GetAccountDB().feedback.words.sword and not ns.GetAccountDB().feedback.words.hi)
 p("fuzzywuzz the dead walk", "SAY")
 check("flag last line", ns.FlagLast("odd"))
 local ex = ns.BuildExport()
 check("export format", ex:find("^HIC1\n") and ex:find("w fuzzywuzz 2") and ex:find("\nf undead"), ex)
 ns.ClearFeedback()
-check("clear", next(ns.GetDB().feedback.words) == nil and #ns.GetDB().feedback.flags == 0)
-ns.GetDB().feedback.enabled = false
+check("clear", next(ns.GetAccountDB().feedback.words) == nil and #ns.GetAccountDB().feedback.flags == 0)
+ns.GetAccountDB().feedback.enabled = false
 
 ns.GetDB().enabled = false
 check("disabled", p("hello friend", "SAY") == "hello friend")
@@ -317,18 +318,53 @@ end
 
 -- SavedVariables must survive an addon version upgrade: existing values are kept, new defaults are added
 do
-  HordeICOnlyDB = { enabled = false, level = "thick", channels = { SAY = false } }
+  HordeICOnlyCharDB = { enabled = false, level = "thick", channels = { SAY = false } }
   ns.db = nil -- force GetDB() to re-run fill() against this "stale" saved table
   local d = ns.GetDB()
   check("upgrade keeps existing enabled", d.enabled == false)
   check("upgrade keeps existing level", d.level == "thick")
   check("upgrade keeps existing channel override", d.channels.SAY == false)
-  check("upgrade backfills new top-level default", d.minimap ~= nil and d.minimap.angle == 215)
   check("upgrade backfills new channel default", d.channels.GUILD == false and d.channels.WHISPER == true)
-  check("upgrade backfills feedback table", d.feedback ~= nil and d.feedback.enabled == false)
+  check("upgrade backfills channelVoice table", type(d.channelVoice) == "table")
+
+  HordeICOnlyDB = { minimap = { hide = true }, custom = { list = { { from = "x", to = "y" } } } }
+  ns.accountDb = nil
+  local a = ns.GetAccountDB()
+  check("account upgrade keeps minimap hide", a.minimap.hide == true)
+  check("account upgrade backfills minimap angle", a.minimap.angle == 215)
+  check("account upgrade keeps custom list", a.custom.list[1] and a.custom.list[1].from == "x")
+  check("account upgrade backfills custom nextId", a.custom.nextId == 1)
+  check("account upgrade backfills feedback table", a.feedback ~= nil and a.feedback.enabled == false)
+end
+
+-- Per-character vs account-wide split: voice/channel picks live only in HordeICOnlyCharDB, while
+-- minimap, feedback and custom words live only in HordeICOnlyDB. Pre-1.14 per-character keys left
+-- in the account table are pruned, and never seed the character table (each character starts fresh).
+do
+  HordeICOnlyDB = { enabled = false, race = "troll", level = "thick", channels = { SAY = false },
+    channelVoice = { SAY = "bear" }, minimap = { angle = 90 } }
+  HordeICOnlyCharDB = nil
+  ns.db, ns.accountDb = nil, nil
+  local d, a = ns.GetDB(), ns.GetAccountDB()
+  check("char db is its own table", d ~= a and d == HordeICOnlyCharDB and a == HordeICOnlyDB)
+  check("char db starts from defaults, not old account values", d.enabled == true and d.race == "auto" and d.level == "normal" and d.channels.SAY == true)
+  check("char db has no account-wide keys", d.minimap == nil and d.feedback == nil and d.custom == nil)
+  check("account db keeps account-wide values", a.minimap.angle == 90)
+  check("account db prunes stale per-character keys",
+    a.enabled == nil and a.race == nil and a.level == nil and a.channels == nil and a.channelVoice == nil)
+  check("account db has all account-wide tables", a.minimap and a.feedback and a.custom)
+  ns.db, ns.accountDb = nil, nil
+  HordeICOnlyDB, HordeICOnlyCharDB = nil, nil
 end
 local to = E.Speak("orc", "thick", "I don't know anything", 255, { ic = false }); check("orc runs", to ~= nil)
 local bd = E.Speak("bear", "normal", "i need to eat", 255, { ic = false }); check("bear drops to", bd:find("need eat"), bd)
+-- Bear turns "you" and group words into "cub", so group forms of "you" must not double up.
+for _, line in ipairs({ "what are you all doing", "what are you guys doing", "all of you ready", "y'all ready" }) do
+  for _ = 1, 10 do
+    local out = E.Speak("bear", "normal", line, 255, { ic = true })
+    check("bear no cub cub: " .. line, not out:find("cub cub") and out:find("cubs"), out)
+  end
+end
 local ns2 = E.Speak("undead", "normal", "i'm not sure", 255, { ic = false }); check("not sure stays sensible", not ns2:find("not indeed"), ns2)
 local ct = E.Speak("cat", "thick", "i will go", 255, { ic = false }); check("cat i will reads", ct:find("deign to go"), ct)
 

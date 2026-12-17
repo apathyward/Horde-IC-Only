@@ -1,16 +1,24 @@
 -- Saved settings and the currently selected voice.
+--
+-- Settings are split across two saved tables:
+--   HordeICOnlyCharDB (SavedVariablesPerCharacter) - voice, accent, channel and gender picks,
+--                                                    so each character keeps its own setup
+--   HordeICOnlyDB     (SavedVariables, account-wide) - minimap button, feedback data, custom words
 local _, ns = ...
 local E = ns.Loom
 
-local defaults = {
+local charDefaults = {
   enabled = true, ic = true, forms = true, race = "auto", level = "normal", personality = "none", gender = "auto",
   channels = { SAY = true, YELL = true, PARTY = true, RAID = true, GUILD = false, OFFICER = false,
     WHISPER = true, INSTANCE_CHAT = true, EMOTE = false,
     -- numbered channels (/1 to /10): General, Trade and so on are on, the rest (such as an OOC channel) are off
     CHANNEL1 = true, CHANNEL2 = true, CHANNEL3 = true, CHANNEL4 = false, CHANNEL5 = false,
     CHANNEL6 = false, CHANNEL7 = false, CHANNEL8 = false, CHANNEL9 = false, CHANNEL10 = false },
-  minimap = { hide = false, angle = 215 },
   channelVoice = {},
+}
+
+local accountDefaults = {
+  minimap = { hide = false, angle = 215 },
   feedback = { enabled = false, words = {}, flags = {}, count = 0 },
   custom = { list = {}, nextId = 1 },
 }
@@ -35,15 +43,29 @@ local function renameVoiceKey(db, from, to)
   end
 end
 
+-- Per-character settings (voice, accent, channels, gender).
 function ns.GetDB()
   if not ns.db then
-    HordeICOnlyDB = HordeICOnlyDB or {}
-    fill(HordeICOnlyDB, defaults)
+    HordeICOnlyCharDB = HordeICOnlyCharDB or {}
+    fill(HordeICOnlyCharDB, charDefaults)
     -- Sarcastic was replaced by Chaotic (1.12.0): carry over anyone's existing pick.
-    renameVoiceKey(HordeICOnlyDB, "sarcastic", "chaotic")
-    ns.db = HordeICOnlyDB
+    renameVoiceKey(HordeICOnlyCharDB, "sarcastic", "chaotic")
+    ns.db = HordeICOnlyCharDB
   end
   return ns.db
+end
+
+-- Account-wide settings (minimap button, feedback data, custom words).
+function ns.GetAccountDB()
+  if not ns.accountDb then
+    HordeICOnlyDB = HordeICOnlyDB or {}
+    fill(HordeICOnlyDB, accountDefaults)
+    -- Before 1.14.0 every setting lived here account-wide. Those keys are now per character
+    -- (HordeICOnlyCharDB), so drop the stale copies rather than carry dead data forever.
+    for k in pairs(charDefaults) do HordeICOnlyDB[k] = nil end
+    ns.accountDb = HordeICOnlyDB
+  end
+  return ns.accountDb
 end
 
 function ns.Say(msg) print("|cffc41f3bHorde IC Only|r: " .. msg) end

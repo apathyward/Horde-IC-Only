@@ -12,7 +12,7 @@ Your race is detected automatically, so there's nothing to set up — just talk.
 2. Unzip it into `_forever_/Interface/AddOns/`. The zip already contains a single `HordeICOnly/` folder, so you don't need to rename anything.
 3. Make sure the file ends up at `_forever_/Interface/AddOns/HordeICOnly/HordeICOnly.toc`, then restart the game.
 
-> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `Horde-IC-Only-1.13.0`) to exactly `HordeICOnly` — the folder name has to match the `.toc` file's name or WoW won't load it.
+> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `Horde-IC-Only-1.14.0`) to exactly `HordeICOnly` — the folder name has to match the `.toc` file's name or WoW won't load it.
 
 ## Voices
 
@@ -53,6 +53,7 @@ Click the bear on the minimap, or type `/hic`. Right-click the bear to turn the 
 - **Personality overlay:** a single global dropdown (not per channel) that layers a personality's tone on top of whatever race/class/form voice is active — openers, leads/tails and punctuation only, never its words. Pick "None" to turn it off, or pick a personality directly in the per-channel voice dropdown above instead for the full, heavier rewrite.
 - **Out of character:** start a message with `(` or `//` to send it untouched.
 - **Custom words:** add your own word/phrase replacements — see below.
+- **Saved per character:** on/off, race, accent level, personality, gender, and all per-channel settings are stored separately for each character. Custom words, the minimap button position and feedback data are shared across your account.
 
 ### Custom words
 
@@ -86,6 +87,7 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 ## Changelog
 
+- **1.14.0:** Settings are now saved **per character** instead of account-wide: on/off, race, accent level, personality, gender and every per-channel toggle/voice pick belong to the character you set them on, so an Orc warrior and a Troll priest on the same account no longer fight over one config. Each character starts from defaults on first login after this update (the old account-wide picks are not carried over, so re-pick your voice once). Custom words, the minimap button position and feedback data stay shared across the account. The settings window is now two columns (voice and channel settings on the left; preview, custom words and feedback on the right) so it fits on screen, with a working close button in the top-right corner. Bear form no longer says "cub cub" for "you guys"/"you all"/"you are a friend" — those now come out as "cubs", "all cubs" or "<name> like cub".
 - **1.13.0:** Gender-aware self-reference, closing a gap versus other accent addons: Orc and Warrior no longer always call you "brother"/"shield-brother" when you say "friend" — it now matches your own character's gender ("sister"/"shield-sister" too), using the game's own gender flag rather than guessing. This only ever affects words about *your own* character, never a guess about anyone else in the sentence. A new **Gender** dropdown in settings (auto/male/female) overrides the detected value, for anyone who'd rather not rely on it.
 - **1.12.0:** Replaced the Sarcastic personality with **Chaotic** — manic glee and bursts of laughter instead of dry deadpan, since sarcasm in a group's chat can land as genuinely hostile; anyone with Sarcastic picked is switched over automatically. `/hic export` now shows a copyable link straight to the GitHub "Slang submission" issue template, above the export-data box, so it's obvious where the data actually goes.
 - **1.11.0:** Personality voices can now *layer* on top of a race/class/form instead of only replacing it: a new global "Personality overlay" setting adds just the tone (openers, leads/tails, punctuation) without touching the base voice's vocabulary. All seven personalities now carry a disclaimer, since even the lighter overlay mode noticeably changes tone. Every voice (race, class and form) now has nicknames for the Alliance races too (human, dwarf, gnome, night elf), matching the style it already uses for Horde races. Fixed a word-order bug this surfaced: several voices (Bear, Cat, Chicken, Walrus, Tauren) have their own single-word swap for "night" ("dark time", "prowling hour", and so on) that ran before the race-name lookup, breaking "night elf" apart before it could be recognized as one phrase — nicknames now always run first.

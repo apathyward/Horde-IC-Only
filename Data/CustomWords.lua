@@ -1,6 +1,6 @@
 -- Player-defined word/phrase substitutions, created and managed in the settings panel.
--- Stored in HordeICOnlyDB.custom, which survives addon updates since ns.GetDB() only fills in
--- keys that are missing (see Data/Settings.lua's fill()).
+-- Stored account-wide in HordeICOnlyDB.custom (shared by every character), which survives addon
+-- updates since ns.GetAccountDB() only fills in keys that are missing (see Data/Settings.lua's fill()).
 --
 -- The category controls *where* an entry fires, not just how it is labeled:
 --   race        - only while the active voice is a race voice (Orc, Troll, Tauren, Undead, Skyborne)
@@ -24,7 +24,7 @@ local categorySet = {}
 for _, c in ipairs(ns.CustomCategories) do categorySet[c] = true end
 
 local function store()
-  local d = ns.GetDB()
+  local d = ns.GetAccountDB()
   d.custom = d.custom or {}
   d.custom.list = d.custom.list or {}
   d.custom.nextId = d.custom.nextId or 1
