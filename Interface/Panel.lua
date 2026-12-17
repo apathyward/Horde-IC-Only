@@ -3,7 +3,7 @@ local _, ns = ...
 local E = ns.Loom
 
 local panel
-local checks, raceDD, levelDD, personalityDD, previewOut, numChecks
+local checks, raceDD, genderDD, levelDD, personalityDD, previewOut, numChecks
 local customFrom, customTo, customCategoryDD, customStatus, customRows, customCategory = nil, nil, nil, nil, {}, "other"
 
 -- Each row is one chat channel: an on/off box and the voice used there.
@@ -48,6 +48,12 @@ local function voiceText(mode)
   if mode == "auto" then return "Auto (druid form, else race)" end
   if mode == "race" then return "Always my race" end
   return "Always " .. voiceLabel(mode)
+end
+
+local function genderLabelFor(mode)
+  if mode == "auto" then return "Auto (detect from character)" end
+  if mode == "male" then return "Male" end
+  return "Female"
 end
 
 local function setChannel(key, on)
@@ -119,6 +125,7 @@ function ns.RefreshPanel()
   local label = d.race == "auto" and ("Auto (" .. (ns.RaceVoice() and voiceLabel(ns.RaceVoice()) or "none") .. ")")
     or voiceLabel(d.race)
   UIDropDownMenu_SetText(raceDD, label)
+  UIDropDownMenu_SetText(genderDD, genderLabelFor(d.gender or "auto"))
   local lvl = ns.ActiveLevel(voice)
   local note = voice and ns.voices[voice].levelNotes and ns.voices[voice].levelNotes[lvl]
   -- A shapeshifted druid form takes priority over the race choice (see ActiveVoice), and some
@@ -189,7 +196,7 @@ local function build()
   local f = CreateFrame("Frame", "HordeICOnlyPanel", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
   -- 1140 reserved room for the longer "Custom words" explainer (two or three lines instead of
   -- one); +64 more here fits the Personality overlay dropdown and its explainer.
-  f:SetSize(380, 1204 - offset)
+  f:SetSize(380, 1262 - offset)
   f:SetPoint("CENTER")
   f:SetFrameStrata("DIALOG")
   f:SetMovable(true)
@@ -230,30 +237,36 @@ local function build()
     return k == "auto" and "Auto (druid form, else race)" or voiceLabel(k)
   end, function(k) d.race = k; ns.RefreshPanel() end)
 
+  local genderLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+  genderLabel:SetPoint("TOPLEFT", 26, yy(-186))
+  genderLabel:SetText("Gender (for words like \"brother\"/\"sister\")")
+  genderDD = dropdown(f, 24, yy(-204), 330, function() return { "auto", "male", "female" } end, genderLabelFor,
+    function(k) d.gender = k; ns.RefreshPanel() end)
+
   local levelLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  levelLabel:SetPoint("TOPLEFT", 26, yy(-186))
+  levelLabel:SetPoint("TOPLEFT", 26, yy(-244))
   levelLabel:SetText("Accent level")
-  levelDD = dropdown(f, 24, yy(-204), 330, function()
+  levelDD = dropdown(f, 24, yy(-262), 330, function()
     local voice = ns.ActiveVoice()
     return voice and ns.voices[voice].levels or {}
   end, function(lvl) return lvl end, function(lvl) d.level = lvl; ns.RefreshPanel() end)
 
   local personalityLabel2 = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  personalityLabel2:SetPoint("TOPLEFT", 26, yy(-224))
+  personalityLabel2:SetPoint("TOPLEFT", 26, yy(-282))
   personalityLabel2:SetText("Personality overlay")
   local personalitySub = f:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-  personalitySub:SetPoint("TOPLEFT", 26, yy(-240))
+  personalitySub:SetPoint("TOPLEFT", 26, yy(-298))
   personalitySub:SetText("Layers on top of the race/accent above (openers, tone) without changing its words. Pick one directly above instead for a full personality voice.")
   personalitySub:SetWidth(330)
   personalitySub:SetJustifyH("LEFT")
-  personalityDD = dropdown(f, 24, yy(-278), 330, personalityChoices, personalityLabel,
+  personalityDD = dropdown(f, 24, yy(-336), 330, personalityChoices, personalityLabel,
     function(k) d.personality = k; ns.RefreshPanel() end)
 
   local chLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  chLabel:SetPoint("TOPLEFT", 26, yy(-308))
+  chLabel:SetPoint("TOPLEFT", 26, yy(-366))
   chLabel:SetText("Channels: tick to use an accent, pick the voice for that channel")
   for i, c in ipairs(channelList) do
-    local y = yy(-326 - (i - 1) * 32)
+    local y = yy(-384 - (i - 1) * 32)
     local key = c[1]
     local row = { key = key }
     row.check = checkbox(f, c[2], 24, y, function(v) setChannel(key, v) end)
@@ -265,20 +278,20 @@ local function build()
   end
 
   local numLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  numLabel:SetPoint("TOPLEFT", 26, yy(-592))
+  numLabel:SetPoint("TOPLEFT", 26, yy(-650))
   numLabel:SetText("Numbered channels (/1 to /10): tick to use an accent")
   numChecks = {}
   for n = 1, 10 do
     local key = "CHANNEL" .. n
-    numChecks[n] = checkbox(f, tostring(n), 24 + (n - 1) * 34, yy(-608), function(v) setChannel(key, v) end)
+    numChecks[n] = checkbox(f, tostring(n), 24 + (n - 1) * 34, yy(-666), function(v) setChannel(key, v) end)
   end
 
   local pv = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  pv:SetPoint("TOPLEFT", 26, yy(-652))
+  pv:SetPoint("TOPLEFT", 26, yy(-710))
   pv:SetText("Preview")
   local input = CreateFrame("EditBox", nil, f, "InputBoxTemplate")
   input:SetSize(320, 22)
-  input:SetPoint("TOPLEFT", 30, yy(-670))
+  input:SetPoint("TOPLEFT", 30, yy(-728))
   input:SetAutoFocus(false)
   input:SetMaxLetters(200)
   input:SetScript("OnTextChanged", function(self) updatePreview(self:GetText()) end)
@@ -287,7 +300,7 @@ local function build()
   f.input = input
 
   previewOut = f:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-  previewOut:SetPoint("TOPLEFT", 28, yy(-700))
+  previewOut:SetPoint("TOPLEFT", 28, yy(-758))
   previewOut:SetWidth(324)
   previewOut:SetJustifyH("LEFT")
   previewOut:SetJustifyV("TOP")
@@ -295,46 +308,46 @@ local function build()
 
   -- Custom words: player-defined substitutions, gated by category to where they apply.
   local cwTitle = f:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
-  cwTitle:SetPoint("TOPLEFT", 26, yy(-770))
+  cwTitle:SetPoint("TOPLEFT", 26, yy(-828))
   cwTitle:SetText("Custom words")
   local cwSub = f:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-  cwSub:SetPoint("TOPLEFT", 26, yy(-786))
+  cwSub:SetPoint("TOPLEFT", 26, yy(-844))
   cwSub:SetText("Add your own swap below. These run before any voice's own rules, so they always win and a voice can never swap them back.")
   cwSub:SetWidth(330)
   cwSub:SetJustifyH("LEFT")
 
   local fromLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  fromLabel:SetPoint("TOPLEFT", 26, yy(-852))
+  fromLabel:SetPoint("TOPLEFT", 26, yy(-910))
   fromLabel:SetText("Replace:")
   customFrom = CreateFrame("EditBox", nil, f, "InputBoxTemplate")
   customFrom:SetSize(330, 22)
-  customFrom:SetPoint("TOPLEFT", 30, yy(-868))
+  customFrom:SetPoint("TOPLEFT", 30, yy(-926))
   customFrom:SetAutoFocus(false)
   customFrom:SetMaxLetters(60)
   customFrom:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
 
   local toLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  toLabel:SetPoint("TOPLEFT", 26, yy(-900))
+  toLabel:SetPoint("TOPLEFT", 26, yy(-958))
   toLabel:SetText("With:")
   customTo = CreateFrame("EditBox", nil, f, "InputBoxTemplate")
   customTo:SetSize(330, 22)
-  customTo:SetPoint("TOPLEFT", 30, yy(-916))
+  customTo:SetPoint("TOPLEFT", 30, yy(-974))
   customTo:SetAutoFocus(false)
   customTo:SetMaxLetters(60)
   customTo:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
 
   local catLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  catLabel:SetPoint("TOPLEFT", 26, yy(-948))
+  catLabel:SetPoint("TOPLEFT", 26, yy(-1006))
   catLabel:SetText("Applies to:")
   customCategory = "other"
-  customCategoryDD = dropdown(f, 24, yy(-966), 200, function() return ns.CustomCategories end,
+  customCategoryDD = dropdown(f, 24, yy(-1024), 200, function() return ns.CustomCategories end,
     function(c) return ns.CustomCategoryLabels[c] end,
     function(c) customCategory = c; UIDropDownMenu_SetText(customCategoryDD, ns.CustomCategoryLabels[c]) end)
   UIDropDownMenu_SetText(customCategoryDD, ns.CustomCategoryLabels.other)
 
   local addBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
   addBtn:SetSize(100, 22)
-  addBtn:SetPoint("TOPLEFT", 250, yy(-966))
+  addBtn:SetPoint("TOPLEFT", 250, yy(-1024))
   addBtn:SetText("Add")
   addBtn:SetScript("OnClick", function()
     local ok, info = ns.AddCustomWord(customFrom:GetText(), customTo:GetText(), customCategory)
@@ -348,27 +361,27 @@ local function build()
   end)
 
   customStatus = f:CreateFontString(nil, "ARTWORK", "GameFontRedSmall")
-  customStatus:SetPoint("TOPLEFT", 26, yy(-998))
+  customStatus:SetPoint("TOPLEFT", 26, yy(-1056))
   customStatus:SetWidth(330)
   customStatus:SetJustifyH("LEFT")
 
   local listLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  listLabel:SetPoint("TOPLEFT", 26, yy(-1014))
+  listLabel:SetPoint("TOPLEFT", 26, yy(-1072))
   listLabel:SetText("Your custom words")
   local cwScroll = CreateFrame("ScrollFrame", "HordeICOnlyCustomScroll", f, "UIPanelScrollFrameTemplate")
-  cwScroll:SetPoint("TOPLEFT", 26, yy(-1032))
+  cwScroll:SetPoint("TOPLEFT", 26, yy(-1090))
   cwScroll:SetSize(306, 90)
   local cwContent = CreateFrame("Frame", nil, cwScroll)
   cwContent:SetSize(290, 90)
   cwScroll:SetScrollChild(cwContent)
   f.customContent = cwContent
 
-  checks.feedback = checkbox(f, "Help improve the addon (saves word counts locally)", 24, yy(-1138), function(v)
+  checks.feedback = checkbox(f, "Help improve the addon (saves word counts locally)", 24, yy(-1196), function(v)
     d.feedback.enabled = v
   end)
   local exp = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
   exp:SetSize(110, 22)
-  exp:SetPoint("TOPLEFT", 26, yy(-1166))
+  exp:SetPoint("TOPLEFT", 26, yy(-1224))
   exp:SetText("Export")
   exp:SetScript("OnClick", function() ns.ShowExport() end)
   local clr = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")

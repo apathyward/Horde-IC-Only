@@ -459,6 +459,16 @@ do
   local femaleThick = E.Speak("orc", "thick", "You are a good friend.", 255, { ic = false })
   check("orc female thick friend -> clanmate", femaleThick:lower():find("clanmate"), femaleThick)
 
+  -- Settings' Gender dropdown overrides the detected UnitSex value either way.
+  UnitSex = function() return 2 end -- character is male...
+  ns.GetDB().gender = "female" -- ...but the player picked female in settings
+  local overridden = E.Speak("orc", "normal", "You are a good friend.", 255, { ic = false })
+  check("gender override beats UnitSex", overridden:find("sister"), overridden)
+  ns.GetDB().gender = "male"
+  local overridden2 = E.Speak("orc", "normal", "You are a good friend.", 255, { ic = false })
+  check("gender override works the other way too", overridden2:find("brother"), overridden2)
+  ns.GetDB().gender = "auto" -- restore default for any later test
+
   UnitSex = function() return 2 end -- restore default for any later test
 end
 
