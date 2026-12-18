@@ -1,12 +1,12 @@
 ## Interface: 16001
-## Title: Highkey Roleplay - IC Only
-## Notes: Keeps your chat in character: Horde and Alliance racial accents, class, druid-form and personality voices, and modern words turned into Azeroth terms. /hkrp or /hic
+## Title: RPMaxxer
+## Notes: Keeps your chat in character: Horde and Alliance racial accents, class, druid-form and personality voices, and modern words turned into Azeroth terms. /rpmaxxer
 ## Author: apathyward
 ## Version: 1.15.0
 ## Category: Roleplay
 ## IconTexture: Interface\Icons\Ability_Racial_BearForm
-## SavedVariables: HighkeyRoleplayDB, HordeICOnlyDB
-## SavedVariablesPerCharacter: HighkeyRoleplayCharDB, HordeICOnlyCharDB
+## SavedVariables: RPMaxxerDB
+## SavedVariablesPerCharacter: RPMaxxerCharDB
 
 Loom\Loom.lua
 Lexicon\Fixes.lua

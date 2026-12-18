@@ -10,12 +10,12 @@ SlashCmdList = {}
 
 -- Load in the order the .toc lists them (non-UI files only).
 local files = {}
-for line in io.lines("HighkeyRoleplay.toc") do
+for line in io.lines("RPMaxxer.toc") do
   if line:match("%.lua%s*$") and not line:find("Interface\\", 1, true) then
     files[#files + 1] = (line:gsub("\\", "/"):gsub("%s+$", ""))
   end
 end
-for _, f in ipairs(files) do assert(loadfile(f))("HighkeyRoleplay", ns) end
+for _, f in ipairs(files) do assert(loadfile(f))("RPMaxxer", ns) end
 
 local fails = 0
 local function check(name, cond, info)
@@ -220,7 +220,7 @@ check("feedback skips links and short words", not ns.GetAccountDB().feedback.wor
 p("fuzzywuzz the dead walk", "SAY")
 check("flag last line", ns.FlagLast("odd"))
 local ex = ns.BuildExport()
-check("export format", ex:find("^HIC1\n") and ex:find("w fuzzywuzz 2") and ex:find("\nf undead"), ex)
+check("export format", ex:find("^RPM1\n") and ex:find("w fuzzywuzz 2") and ex:find("\nf undead"), ex)
 ns.ClearFeedback()
 check("clear", next(ns.GetAccountDB().feedback.words) == nil and #ns.GetAccountDB().feedback.flags == 0)
 ns.GetAccountDB().feedback.enabled = false
@@ -318,7 +318,7 @@ end
 
 -- SavedVariables must survive an addon version upgrade: existing values are kept, new defaults are added
 do
-  HighkeyRoleplayCharDB = { enabled = false, level = "thick", channels = { SAY = false } }
+  RPMaxxerCharDB = { enabled = false, level = "thick", channels = { SAY = false } }
   ns.db = nil -- force GetDB() to re-run fill() against this "stale" saved table
   local d = ns.GetDB()
   check("upgrade keeps existing enabled", d.enabled == false)
@@ -327,7 +327,7 @@ do
   check("upgrade backfills new channel default", d.channels.GUILD == false and d.channels.WHISPER == true)
   check("upgrade backfills channelVoice table", type(d.channelVoice) == "table")
 
-  HighkeyRoleplayDB = { minimap = { hide = true }, custom = { list = { { from = "x", to = "y" } } } }
+  RPMaxxerDB = { minimap = { hide = true }, custom = { list = { { from = "x", to = "y" } } } }
   ns.accountDb = nil
   local a = ns.GetAccountDB()
   check("account upgrade keeps minimap hide", a.minimap.hide == true)
@@ -337,16 +337,16 @@ do
   check("account upgrade backfills feedback table", a.feedback ~= nil and a.feedback.enabled == false)
 end
 
--- Per-character vs account-wide split: voice/channel picks live only in HighkeyRoleplayCharDB, while
--- minimap, feedback and custom words live only in HighkeyRoleplayDB. Pre-1.14 per-character keys left
+-- Per-character vs account-wide split: voice/channel picks live only in RPMaxxerCharDB, while
+-- minimap, feedback and custom words live only in RPMaxxerDB. Pre-1.14 per-character keys left
 -- in the account table are pruned, and never seed the character table (each character starts fresh).
 do
-  HighkeyRoleplayDB = { enabled = false, race = "troll", level = "thick", channels = { SAY = false },
+  RPMaxxerDB = { enabled = false, race = "troll", level = "thick", channels = { SAY = false },
     channelVoice = { SAY = "bear" }, minimap = { angle = 90 } }
-  HighkeyRoleplayCharDB = nil
+  RPMaxxerCharDB = nil
   ns.db, ns.accountDb = nil, nil
   local d, a = ns.GetDB(), ns.GetAccountDB()
-  check("char db is its own table", d ~= a and d == HighkeyRoleplayCharDB and a == HighkeyRoleplayDB)
+  check("char db is its own table", d ~= a and d == RPMaxxerCharDB and a == RPMaxxerDB)
   check("char db starts from defaults, not old account values", d.enabled == true and d.race == "auto" and d.level == "normal" and d.channels.SAY == true)
   check("char db has no account-wide keys", d.minimap == nil and d.feedback == nil and d.custom == nil)
   check("account db keeps account-wide values", a.minimap.angle == 90)
@@ -354,24 +354,24 @@ do
     a.enabled == nil and a.race == nil and a.level == nil and a.channels == nil and a.channelVoice == nil)
   check("account db has all account-wide tables", a.minimap and a.feedback and a.custom)
   ns.db, ns.accountDb = nil, nil
-  HighkeyRoleplayDB, HighkeyRoleplayCharDB = nil, nil
+  RPMaxxerDB, RPMaxxerCharDB = nil, nil
 end
--- Horde IC Only saved tables (pre-1.15) are adopted under the Highkey Roleplay names
+-- Horde IC Only saved tables (pre-1.15) are adopted under the RPMaxxer names
 do
   HordeICOnlyCharDB = { level = "thick", race = "troll" }
   HordeICOnlyDB = { minimap = { angle = 12 } }
-  HighkeyRoleplayDB, HighkeyRoleplayCharDB = nil, nil
+  RPMaxxerDB, RPMaxxerCharDB = nil, nil
   ns.db, ns.accountDb = nil, nil
   local d, a = ns.GetDB(), ns.GetAccountDB()
-  check("migrates old char db", d.level == "thick" and d.race == "troll" and d == HighkeyRoleplayCharDB)
-  check("migrates old account db", a.minimap.angle == 12 and a == HighkeyRoleplayDB)
+  check("migrates old char db", d.level == "thick" and d.race == "troll" and d == RPMaxxerCharDB)
+  check("migrates old account db", a.minimap.angle == 12 and a == RPMaxxerDB)
   check("old tables cleared", HordeICOnlyDB == nil and HordeICOnlyCharDB == nil)
-  HighkeyRoleplayCharDB = { level = "normal" }
+  RPMaxxerCharDB = { level = "normal" }
   HordeICOnlyCharDB = { level = "thick" }
   ns.db = nil
   check("new db wins over old", ns.GetDB().level == "normal")
   ns.db, ns.accountDb = nil, nil
-  HighkeyRoleplayDB, HighkeyRoleplayCharDB, HordeICOnlyDB, HordeICOnlyCharDB = nil, nil, nil, nil
+  RPMaxxerDB, RPMaxxerCharDB, HordeICOnlyDB, HordeICOnlyCharDB = nil, nil, nil, nil
 end
 local to = E.Speak("orc", "thick", "I don't know anything", 255, { ic = false }); check("orc runs", to ~= nil)
 local bd = E.Speak("bear", "normal", "i need to eat", 255, { ic = false }); check("bear drops to", bd:find("need eat"), bd)

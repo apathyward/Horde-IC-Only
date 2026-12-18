@@ -1,4 +1,4 @@
-# Highkey Roleplay - IC Only
+# RPMaxxer
 
 A WoW **Forever** (Interface 16001) addon that puts your chat in character. Formerly *Horde IC Only* — it now covers both factions.
 
@@ -8,13 +8,13 @@ Your race is detected automatically, so there's nothing to set up — just talk.
 
 ## Install
 
-1. Go to the [latest release](https://github.com/apathyward/Highkey-Roleplay/releases/latest) and download **`HighkeyRoleplay.zip`** (not "Source code").
-2. Unzip it into `_forever_/Interface/AddOns/`. The zip already contains a single `HighkeyRoleplay/` folder, so you don't need to rename anything.
-3. Make sure the file ends up at `_forever_/Interface/AddOns/HighkeyRoleplay/HighkeyRoleplay.toc`, then restart the game.
+1. Go to the [latest release](https://github.com/apathyward/RPMaxxer/releases/latest) and download **`RPMaxxer.zip`** (not "Source code").
+2. Unzip it into `_forever_/Interface/AddOns/`. The zip already contains a single `RPMaxxer/` folder, so you don't need to rename anything.
+3. Make sure the file ends up at `_forever_/Interface/AddOns/RPMaxxer/RPMaxxer.toc`, then restart the game.
 
-> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `Highkey-Roleplay-1.15.0`) to exactly `HighkeyRoleplay` — the folder name has to match the `.toc` file's name or WoW won't load it.
+> Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `RPMaxxer-1.15.0`) to exactly `RPMaxxer` — the folder name has to match the `.toc` file's name or WoW won't load it.
 
-> **Upgrading from Horde IC Only?** Delete the old `HordeICOnly` folder first. WoW stores saved settings under the addon folder's name, so the rename means settings start from defaults — re-pick your voices once. (If you'd rather keep them, rename `WTF/Account/<account>/SavedVariables/HordeICOnly.lua` and each `WTF/Account/<account>/<realm>/<character>/SavedVariables/HordeICOnly.lua` to `HighkeyRoleplay.lua` before launching, and the addon adopts them.)
+> **Upgrading from Horde IC Only?** Delete the old `HordeICOnly` folder first. WoW stores saved settings under the addon folder's name, so the rename means settings start from defaults — re-pick your voices once. (If you'd rather keep them, rename `WTF/Account/<account>/SavedVariables/HordeICOnly.lua` and each `WTF/Account/<account>/<realm>/<character>/SavedVariables/HordeICOnly.lua` to `RPMaxxer.lua` before launching, and the addon adopts them.)
 
 ## Voices
 
@@ -59,9 +59,9 @@ The Thalassian (Skyborne) phrases are from memory and unchecked.
 
 ## Settings
 
-Click the bear on the minimap, or type `/hkrp` (`/hic` still works). Right-click the bear to turn the addon on or off.
+Click the bear on the minimap, or type `/rpmaxxer`. Right-click the bear to turn the addon on or off.
 
-- **Faction-aware menus:** an Alliance character sees Human, Dwarf, Gnome, Night Elf and Skyborne Elf in the race pickers; a Horde character sees Orc, Troll, Tauren, Undead and Skyborne Elf. Hidden voices can still be typed into `/hkrp race` or `/hkrp voice`.
+- **Faction-aware menus:** an Alliance character sees Human, Dwarf, Gnome, Night Elf and Skyborne Elf in the race pickers; a Horde character sees Orc, Troll, Tauren, Undead and Skyborne Elf. Hidden voices can still be typed into `/rpmaxxer race` or `/rpmaxxer voice`.
 - **Per channel:** turn the accent on/off and pick a voice — **Auto** (your form if shapeshifted, else your race), **Always my race**, or any fixed voice (including classes). Guild chat is off by default. `/1`–`/3` are on, `/4`–`/10` (e.g. an OOC channel on `/6`) are off — toggle any of them here.
 - **Personality overlay:** a single global dropdown (not per channel) that layers a personality's tone on top of whatever race/class/form voice is active — openers, leads/tails and punctuation only, never its words. Pick "None" to turn it off, or pick a personality directly in the per-channel voice dropdown above instead for the full, heavier rewrite.
 - **Out of character:** start a message with `(` or `//` to send it untouched.
@@ -70,29 +70,29 @@ Click the bear on the minimap, or type `/hkrp` (`/hic` still works). Right-click
 
 ### Custom words
 
-Type what you want replaced and what to replace it with, then pick where it applies: your race voice, your class voice, a form/nickname voice, a personality voice, out-of-character `(...)` lines only, or always. These run *before* any voice's own rules, so your replacement always wins — a voice can't quietly swap it back. Entries are listed with a remove button and are included in `/hkrp export`.
+Type what you want replaced and what to replace it with, then pick where it applies: your race voice, your class voice, a form/nickname voice, a personality voice, out-of-character `(...)` lines only, or always. These run *before* any voice's own rules, so your replacement always wins — a voice can't quietly swap it back. Entries are listed with a remove button and are included in `/rpmaxxer export`.
 
 ## Commands
 
 | Command | Does |
 |---|---|
-| `/hkrp on` / `off` / `status` / `help` | Turn the addon on/off, or check status |
-| `/hkrp race <auto\|orc\|troll\|tauren\|undead\|skyborne\|human\|dwarf\|gnome\|nightelf\|bear\|cat\|walrus\|chicken>` | Set your race/form accent |
-| `/hkrp level <normal\|thick\|apothecary>` | Set accent strength |
-| `/hkrp channel <say\|yell\|party\|raid\|guild\|officer\|whisper\|instance\|emote\|1-10> [on\|off]` | Toggle a channel |
-| `/hkrp voice <channel> <auto\|race\|voice>` | Set a channel's voice (channel `1`–`10` also works) |
-| `/hkrp forms [on\|off]` | Toggle automatic form voices |
-| `/hkrp guild [on\|off]`, `/hkrp ic [on\|off]` | Toggle guild chat, Azeroth-word conversion |
-| `/hkrp test <text>` | Preview a translation without sending it |
-| `/hkrp feedback [on\|off]`, `/hkrp flag [note]`, `/hkrp export`, `/hkrp clear` | See "Help improve the addon" below |
+| `/rpmaxxer on` / `off` / `status` / `help` | Turn the addon on/off, or check status |
+| `/rpmaxxer race <auto\|orc\|troll\|tauren\|undead\|skyborne\|human\|dwarf\|gnome\|nightelf\|bear\|cat\|walrus\|chicken>` | Set your race/form accent |
+| `/rpmaxxer level <normal\|thick\|apothecary>` | Set accent strength |
+| `/rpmaxxer channel <say\|yell\|party\|raid\|guild\|officer\|whisper\|instance\|emote\|1-10> [on\|off]` | Toggle a channel |
+| `/rpmaxxer voice <channel> <auto\|race\|voice>` | Set a channel's voice (channel `1`–`10` also works) |
+| `/rpmaxxer forms [on\|off]` | Toggle automatic form voices |
+| `/rpmaxxer guild [on\|off]`, `/rpmaxxer ic [on\|off]` | Toggle guild chat, Azeroth-word conversion |
+| `/rpmaxxer test <text>` | Preview a translation without sending it |
+| `/rpmaxxer feedback [on\|off]`, `/rpmaxxer flag [note]`, `/rpmaxxer export`, `/rpmaxxer clear` | See "Help improve the addon" below |
 
 ## Help improve the addon (optional, off by default)
 
 Turn on "Help improve the addon" in settings. While on, it saves **word counts only** to your own saved variables — words you type in public say/yell/channel chat. It never saves full sentences, player names, whispers, party, raid, or guild chat.
 
-- `/hkrp flag` marks your last line as a bad translation.
-- `/hkrp export` shows a copyable submission link (`github.com/apathyward/Highkey-Roleplay/issues/new?template=slang-submission.yml`) plus a block to paste into it. Nothing is sent automatically — WoW addons can't use the network.
-- `/hkrp clear` deletes everything saved.
+- `/rpmaxxer flag` marks your last line as a bad translation.
+- `/rpmaxxer export` shows a copyable submission link (`github.com/apathyward/RPMaxxer/issues/new?template=slang-submission.yml`) plus a block to paste into it. Nothing is sent automatically — WoW addons can't use the network.
+- `/rpmaxxer clear` deletes everything saved.
 
 Maintainers run `tools/propose.sh <issue numbers>` to turn submissions into a tested PR; nothing merges on its own.
 
@@ -100,7 +100,7 @@ Check your game's addon rules before turning this on. The beta client may not lo
 
 ## Changelog
 
-- **1.15.0:** Renamed to **Highkey Roleplay - IC Only** (folder `HighkeyRoleplay`, slash `/hkrp`; `/hic` and `/hordeic` still work) because it isn't Horde-only any more: four **Alliance race voices** — Human, Dwarf, Gnome and Night Elf — join Orc, Troll, Tauren, Undead and the shared Skyborne Elf, each with its own greetings, everyday replies, nicknames and thick accent. Race pickers now show only your own faction's races plus Skyborne Elf (Chicken travel form works for Skyborne druids on either side). Two new personalities: **Warm** (orders become requests, insults soften, reassurance tails) and **Cold** (filler, flattery and "!" stripped; thick cuts lines at ten words and sometimes answers "..."). Everyday replies gained question groups (why/what/how long/who/anyone there), voice tag-ons for more variety (Troll ", mon", Dwarf ", lad", Cold "..."), and a personality overlay now also answers stand-alone remarks in its own idiom before the race voice accents them. More typing habits are cleaned up first: "yall"/"ya'll"/"yal"/"youse"/"yinz"/"you guys" → "you all" (every voice then addresses the group its own way), any dropped-g word ("lookin", "killin", "healin"…) is restored before translation (so a Troll always gets "lookin'" rather than a mix), plus "cmon", "aint", "sup", "fr", "lmk", "hbu" and friends. The tidy pass now collapses doubled helper verbs ("be be", "is are") and doubled marks ("??", "?.").
+- **1.15.0:** Renamed to **RPMaxxer** (folder `RPMaxxer`, slash `/rpmaxxer`) because it isn't Horde-only any more: four **Alliance race voices** — Human, Dwarf, Gnome and Night Elf — join Orc, Troll, Tauren, Undead and the shared Skyborne Elf, each with its own greetings, everyday replies, nicknames and thick accent. Race pickers now show only your own faction's races plus Skyborne Elf (Chicken travel form works for Skyborne druids on either side). Two new personalities: **Warm** (orders become requests, insults soften, reassurance tails) and **Cold** (filler, flattery and "!" stripped; thick cuts lines at ten words and sometimes answers "..."). Everyday replies gained question groups (why/what/how long/who/anyone there), voice tag-ons for more variety (Troll ", mon", Dwarf ", lad", Cold "..."), and a personality overlay now also answers stand-alone remarks in its own idiom before the race voice accents them. More typing habits are cleaned up first: "yall"/"ya'll"/"yal"/"youse"/"yinz"/"you guys" → "you all" (every voice then addresses the group its own way), any dropped-g word ("lookin", "killin", "healin"…) is restored before translation (so a Troll always gets "lookin'" rather than a mix), plus "cmon", "aint", "sup", "fr", "lmk", "hbu" and friends. The tidy pass now collapses doubled helper verbs ("be be", "is are") and doubled marks ("??", "?.").
 - **1.14.0:** Settings are now saved **per character** instead of account-wide: on/off, race, accent level, personality, gender and every per-channel toggle/voice pick belong to the character you set them on, so an Orc warrior and a Troll priest on the same account no longer fight over one config. Each character starts from defaults on first login after this update (the old account-wide picks are not carried over, so re-pick your voice once). Custom words, the minimap button position and feedback data stay shared across the account. The settings window is now two columns (voice and channel settings on the left; preview, custom words and feedback on the right) so it fits on screen, with a working close button in the top-right corner. Bear form no longer says "cub cub" for "you guys"/"you all"/"you are a friend" — those now come out as "cubs", "all cubs" or "<name> like cub". Greetings and partings ("hello", "hey", "yo", "bye", "good morning"...) are now in each voice's own idiom instead of the generic "greetings"/"ho"/"farewell" — a Troll says "Hey mon", an Orc "Throm-ka", a Cat "mrrp", a Bear "rawr, hello cub" — across every race, class, form and personality. Beyond greetings, every voice now has its own replies for the everyday chat players actually type — yes/no/ok, ty/yw, gg/wp/grats, brb/afk/back, lol, heal me/oom, wait/hold on, ready, where are you, follow me/omw/incoming, careful/behind you, sorry, good luck, gotta go and more (including the forms the built-in lexicon normalizes them to), so a Troll answers "Ya mon", an Orc "Dabu, I march" and a Bear "bear smash" instead of all voices falling back to the same neutral phrasing. These whole-remark replies only fire when the phrase stands alone or as its own clause, so "I'm sure that's right" is left intact.
 - **1.13.0:** Gender-aware self-reference, closing a gap versus other accent addons: Orc and Warrior no longer always call you "brother"/"shield-brother" when you say "friend" — it now matches your own character's gender ("sister"/"shield-sister" too), using the game's own gender flag rather than guessing. This only ever affects words about *your own* character, never a guess about anyone else in the sentence. A new **Gender** dropdown in settings (auto/male/female) overrides the detected value, for anyone who'd rather not rely on it.
 - **1.12.0:** Replaced the Sarcastic personality with **Chaotic** — manic glee and bursts of laughter instead of dry deadpan, since sarcasm in a group's chat can land as genuinely hostile; anyone with Sarcastic picked is switched over automatically. `/hic export` now shows a copyable link straight to the GitHub "Slang submission" issue template, above the export-data box, so it's obvious where the data actually goes.

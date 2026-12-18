@@ -1,9 +1,9 @@
 -- Saved settings and the currently selected voice.
 --
 -- Settings are split across two saved tables:
---   HighkeyRoleplayCharDB (SavedVariablesPerCharacter) - voice, accent, channel and gender picks,
+--   RPMaxxerCharDB (SavedVariablesPerCharacter) - voice, accent, channel and gender picks,
 --                                                    so each character keeps its own setup
---   HighkeyRoleplayDB     (SavedVariables, account-wide) - minimap button, feedback data, custom words
+--   RPMaxxerDB     (SavedVariables, account-wide) - minimap button, feedback data, custom words
 local _, ns = ...
 local E = ns.Loom
 
@@ -47,12 +47,12 @@ end
 function ns.GetDB()
   if not ns.db then
     -- The addon was Horde IC Only before 1.15.0: adopt that saved table on first load.
-    HighkeyRoleplayCharDB = HighkeyRoleplayCharDB or HordeICOnlyCharDB or {}
+    RPMaxxerCharDB = RPMaxxerCharDB or HordeICOnlyCharDB or {}
     HordeICOnlyCharDB = nil
-    fill(HighkeyRoleplayCharDB, charDefaults)
+    fill(RPMaxxerCharDB, charDefaults)
     -- Sarcastic was replaced by Chaotic (1.12.0): carry over anyone's existing pick.
-    renameVoiceKey(HighkeyRoleplayCharDB, "sarcastic", "chaotic")
-    ns.db = HighkeyRoleplayCharDB
+    renameVoiceKey(RPMaxxerCharDB, "sarcastic", "chaotic")
+    ns.db = RPMaxxerCharDB
   end
   return ns.db
 end
@@ -60,18 +60,18 @@ end
 -- Account-wide settings (minimap button, feedback data, custom words).
 function ns.GetAccountDB()
   if not ns.accountDb then
-    HighkeyRoleplayDB = HighkeyRoleplayDB or HordeICOnlyDB or {}
+    RPMaxxerDB = RPMaxxerDB or HordeICOnlyDB or {}
     HordeICOnlyDB = nil
-    fill(HighkeyRoleplayDB, accountDefaults)
+    fill(RPMaxxerDB, accountDefaults)
     -- Before 1.14.0 every setting lived here account-wide. Those keys are now per character
-    -- (HighkeyRoleplayCharDB), so drop the stale copies rather than carry dead data forever.
-    for k in pairs(charDefaults) do HighkeyRoleplayDB[k] = nil end
-    ns.accountDb = HighkeyRoleplayDB
+    -- (RPMaxxerCharDB), so drop the stale copies rather than carry dead data forever.
+    for k in pairs(charDefaults) do RPMaxxerDB[k] = nil end
+    ns.accountDb = RPMaxxerDB
   end
   return ns.accountDb
 end
 
-function ns.Say(msg) print("|cffc41f3bHighkey Roleplay|r: " .. msg) end
+function ns.Say(msg) print("|cffc41f3bRPMaxxer|r: " .. msg) end
 
 -- Skyborne elves turn into a chicken in travel form; everyone else becomes a cat.
 local function isSkyborne()

@@ -3,12 +3,10 @@
 Copy/paste values for setting up the CurseForge project page. Written plain and short on purpose.
 
 ## Name
-Highkey Roleplay - IC Only
-
-Alternative names considered (pick one, or keep the above): see "Name variants" at the bottom.
+RPMaxxer
 
 ## Summary (one line, ~150 characters max)
-Highkey roleplay, zero effort: type normally and your chat comes out in your race's, class's, form's or personality's voice. Horde and Alliance.
+Makes your chat sound in-character. Type normally and it comes out in your race's, class's, form's or personality's voice. Horde and Alliance.
 
 ## Categories
 - Chat & Communication
@@ -54,11 +52,11 @@ A Dwarf might say: `Well met, lad, are ye gonnae the raid the night?`
 
 **Commands**
 
-Type `/hkrp help` (or `/hic help`) in game for the full list, or click the minimap bear to open settings.
+Type `/rpmaxxer help` in game for the full list, or click the minimap bear to open settings.
 
 **Source / issues**
 
-https://github.com/apathyward/Highkey-Roleplay
+https://github.com/apathyward/RPMaxxer
 
 ## Images to prepare
 - A screenshot of the settings window
@@ -67,12 +65,3 @@ https://github.com/apathyward/Highkey-Roleplay
 
 ## Changelog on CurseForge
 Point it at the repo's `README.md` Changelog section, or copy the latest entry for each release.
-
-## Name variants
-The addon shipped as "Highkey Roleplay - IC Only". Variants to consider for the store listing:
-- Highkey Roleplay – IC Only (current)
-- Highkey RP: IC Only Chat
-- Highkey IC – Roleplay Chat Translator
-- Highkey In Character – Roleplay Filter
-- Highkey Roleplay (Stay IC)
-- Highkey RP – No Cap, Just IC

@@ -1,4 +1,4 @@
--- /hkrp (alias /hic)
+-- /rpmaxxer
 local _, ns = ...
 local E = ns.Loom
 
@@ -29,7 +29,7 @@ local function handle(msg)
   elseif cmd == "status" then
     status()
   elseif cmd == "help" then
-    ns.Say("/hkrp (settings window) | on|off | race <auto|" .. table.concat(ns.ListedVoices(), "|") .. "> | level <normal|thick|apothecary> | forms [on|off] | guild [on|off] | voice <channel> <auto|race|voice> | channel <name> [on|off] | ic [on|off] | feedback [on|off] | flag [note] | export | clear | minimap | test <text>")
+    ns.Say("/rpmaxxer (settings window) | on|off | race <auto|" .. table.concat(ns.ListedVoices(), "|") .. "> | level <normal|thick|apothecary> | forms [on|off] | guild [on|off] | voice <channel> <auto|race|voice> | channel <name> [on|off] | ic [on|off] | feedback [on|off] | flag [note] | export | clear | minimap | test <text>")
   elseif cmd == "on" or cmd == "off" then
     d.enabled = cmd == "on"; status()
   elseif cmd == "forms" then
@@ -69,7 +69,7 @@ local function handle(msg)
       ns.Say(key .. " voice: " .. mode)
       if ns.RefreshPanel then ns.RefreshPanel() end
     else
-      ns.Say("/hkrp voice <say|yell|party|raid|guild|officer|whisper|instance|emote|1-10> <auto|race|" .. table.concat(ns.ListedVoices(), "|") .. ">")
+      ns.Say("/rpmaxxer voice <say|yell|party|raid|guild|officer|whisper|instance|emote|1-10> <auto|race|" .. table.concat(ns.ListedVoices(), "|") .. ">")
     end
   elseif cmd == "feedback" then
     local fb = ns.GetAccountDB().feedback
@@ -77,7 +77,7 @@ local function handle(msg)
     ns.Say("Feedback (word counts, saved locally only): " .. (fb.enabled and "on" or "off"))
     if ns.RefreshPanel then ns.RefreshPanel() end
   elseif cmd == "flag" then
-    if ns.FlagLast(arg) then ns.Say("Flagged your last line. /hkrp export to share.")
+    if ns.FlagLast(arg) then ns.Say("Flagged your last line. /rpmaxxer export to share.")
     else ns.Say("Nothing to flag yet.") end
   elseif cmd == "export" then
     ns.ShowExport()
@@ -91,7 +91,7 @@ local function handle(msg)
     if not voice then ns.Say("No race selected.") return end
     ns.Say(E.Speak(voice, ns.ActiveLevel(voice), arg, 255, { ic = d.ic, personality = ns.ActivePersonality() }) or arg)
   else
-    ns.Say("Unknown command. Type /hkrp help")
+    ns.Say("Unknown command. Type /rpmaxxer help")
   end
 end
 
@@ -111,13 +111,11 @@ f:SetScript("OnEvent", function(_, event)
       -- Isolated in its own pcall: a failure here must not block the
       -- slash-command/minimap/chat-hook setup that follows it.
       pcall(function() math.randomseed(time()) end)
-      SLASH_HIGHKEYRP1 = "/hkrp"
-      SLASH_HIGHKEYRP2 = "/highkey"
-      SLASH_HIGHKEYRP3 = "/hic"
-      SLASH_HIGHKEYRP4 = "/hordeic"
-      SlashCmdList["HIGHKEYRP"] = handle
+      SLASH_RPMAXXER1 = "/rpmaxxer"
+      SLASH_RPMAXXER2 = "/rpm"
+      SlashCmdList["RPMAXXER"] = handle
       if ns.BuildMinimap then ns.BuildMinimap() end
-      ns.Say("Type /hkrp help for commands.")
+      ns.Say("Type /rpmaxxer help for commands.")
     end
     ns.HookChatBoxes()
   end)

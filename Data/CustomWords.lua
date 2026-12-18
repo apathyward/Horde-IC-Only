@@ -1,5 +1,5 @@
 -- Player-defined word/phrase substitutions, created and managed in the settings panel.
--- Stored account-wide in HighkeyRoleplayDB.custom (shared by every character), which survives addon
+-- Stored account-wide in RPMaxxerDB.custom (shared by every character), which survives addon
 -- updates since ns.GetAccountDB() only fills in keys that are missing (see Data/Settings.lua's fill()).
 --
 -- The category controls *where* an entry fires, not just how it is labeled:
