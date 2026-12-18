@@ -16,13 +16,13 @@ local rows = {}
 
 local function raceChoices()
   local list = { "auto" }
-  for _, k in ipairs(ns.voiceOrder) do list[#list + 1] = k end
+  for _, k in ipairs(ns.ListedVoices()) do list[#list + 1] = k end
   return list
 end
 
 local function voiceChoices()
   local list = { "auto", "race" }
-  for _, k in ipairs(ns.voiceOrder) do list[#list + 1] = k end
+  for _, k in ipairs(ns.ListedVoices()) do list[#list + 1] = k end
   return list
 end
 

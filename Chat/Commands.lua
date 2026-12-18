@@ -29,7 +29,7 @@ local function handle(msg)
   elseif cmd == "status" then
     status()
   elseif cmd == "help" then
-    ns.Say("/rpmaxxer (settings window) | on|off | race <auto|orc|troll|tauren|undead|skyborne|bear|cat|walrus|chicken> | level <normal|thick|apothecary> | forms [on|off] | guild [on|off] | voice <channel> <auto|race|voice> | channel <name> [on|off] | ic [on|off] | feedback [on|off] | flag [note] | export | clear | minimap | test <text>")
+    ns.Say("/rpmaxxer (settings window) | on|off | race <auto|" .. table.concat(ns.ListedVoices(), "|") .. "> | level <normal|thick|apothecary> | forms [on|off] | guild [on|off] | voice <channel> <auto|race|voice> | channel <name> [on|off] | ic [on|off] | feedback [on|off] | flag [note] | export | clear | minimap | test <text>")
   elseif cmd == "on" or cmd == "off" then
     d.enabled = cmd == "on"; status()
   elseif cmd == "forms" then
@@ -44,7 +44,7 @@ local function handle(msg)
   elseif cmd == "race" then
     arg = arg:lower()
     if arg == "auto" or ns.voices[arg] then d.race = arg; status()
-    else ns.Say("Races: auto, " .. table.concat(ns.voiceOrder, ", ")) end
+    else ns.Say("Races: auto, " .. table.concat(ns.ListedVoices(), ", ")) end
   elseif cmd == "level" then
     arg = arg:lower()
     local voice = ns.ActiveVoice()
@@ -69,7 +69,7 @@ local function handle(msg)
       ns.Say(key .. " voice: " .. mode)
       if ns.RefreshPanel then ns.RefreshPanel() end
     else
-      ns.Say("/rpmaxxer voice <say|yell|party|raid|guild|officer|whisper|instance|emote|1-10> <auto|race|" .. table.concat(ns.voiceOrder, "|") .. ">")
+      ns.Say("/rpmaxxer voice <say|yell|party|raid|guild|officer|whisper|instance|emote|1-10> <auto|race|" .. table.concat(ns.ListedVoices(), "|") .. ">")
     end
   elseif cmd == "feedback" then
     local fb = ns.GetAccountDB().feedback

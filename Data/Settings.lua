@@ -46,7 +46,9 @@ end
 -- Per-character settings (voice, accent, channels, gender).
 function ns.GetDB()
   if not ns.db then
-    RPMaxxerCharDB = RPMaxxerCharDB or {}
+    -- The addon was Horde IC Only before 1.15.0: adopt that saved table on first load.
+    RPMaxxerCharDB = RPMaxxerCharDB or HordeICOnlyCharDB or {}
+    HordeICOnlyCharDB = nil
     fill(RPMaxxerCharDB, charDefaults)
     -- Sarcastic was replaced by Chaotic (1.12.0): carry over anyone's existing pick.
     renameVoiceKey(RPMaxxerCharDB, "sarcastic", "chaotic")
@@ -58,7 +60,8 @@ end
 -- Account-wide settings (minimap button, feedback data, custom words).
 function ns.GetAccountDB()
   if not ns.accountDb then
-    RPMaxxerDB = RPMaxxerDB or {}
+    RPMaxxerDB = RPMaxxerDB or HordeICOnlyDB or {}
+    HordeICOnlyDB = nil
     fill(RPMaxxerDB, accountDefaults)
     -- Before 1.14.0 every setting lived here account-wide. Those keys are now per character
     -- (RPMaxxerCharDB), so drop the stale copies rather than carry dead data forever.

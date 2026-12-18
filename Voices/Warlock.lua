@@ -4,7 +4,72 @@
 local _, ns = ...
 local E = ns.Loom
 
-local normal = E.Compile({
+-- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
+-- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+local everyday = {
+  _tails = { ", mortal", ", the shadows agree" },
+  yes = { "Yes", "Oh, yes", "Indeed" },
+  no = { "No", "I think not", "No, pet" },
+  ok = { "Very well", "As you wish", "Fine" },
+  nice = { "Delicious", "Delightful", "How wicked", "Most pleasing" },
+  laugh = { "Heh heh", "*laughs darkly*", "Hah" },
+  careful = { "Careful", "Mind yourself, the shadows bite", "Caution" },
+  behind = { "Behind you, mortal" },
+  heal = { "I require healing", "Mend me, I have souls to collect", "Heal me, mortal" },
+  mana = { "My mana wanes", "I need to tap", "Low on mana, a moment" },
+  back = { "I have returned", "Back from the Nether" },
+  brb = { "Back shortly, the demons can wait", "A moment" },
+  afk = { "Away a moment", "Stepping into the shadows a moment" },
+  wp = { "Well done", "Wicked work", "The void is pleased" },
+  yw = { "You are welcome", "Think nothing of it, mortal" },
+  idk = { "I do not know", "Even the demons do not know" },
+  agree = { "Agreed", "Indeed", "Quite so" },
+  maybe = { "Perhaps", "For a price, perhaps" },
+  ofcourse = { "Of course", "Naturally" },
+  noway = { "Never", "Not even for a soul" },
+  really = { "Really?", "Oh, really?" },
+  wow = { "My, my", "The void stirs" },
+  damn = { "Curses", "Blast", "Nether take it" },
+  ohno = { "Oh dear", "This bodes ill" },
+  stop = { "Stop", "Hold, mortal" },
+  go = { "Let us go", "Come, the shadows wait", "Onward" },
+  attack = { "Attack", "Burn them", "Let the shadows feast" },
+  run = { "Fall back", "Retreat", "Flee, mortals" },
+  whatever = { "Whatever", "It matters not to the void" },
+  friend = { "friend", "mortal" },
+  friends = { "friends", "mortals" },
+  please = { "Please", "If you would, mortal" },
+  wait = { "Wait", "One moment", "Patience" },
+  help = { "Help", "Aid me", "I require assistance" },
+  ready = { "Ready", "The demons are ready", "Prepared" },
+  where = { "Where are you?", "Where have you all gone?" },
+  follow = { "Follow me", "This way, mortals" },
+  omw = { "On my way", "I come" },
+  inc = { "Incoming", "They approach, fresh souls" },
+  sorry = { "My apologies", "Forgive me", "A regrettable error" },
+  wb = { "Welcome back", "You return, good" },
+  welcome = { "Welcome", "Welcome to the shadows" },
+  goodluck = { "Good fortune", "May the void favor you" },
+  gtg = { "I must go", "The Nether calls" },
+  fight = { "To battle", "Let the shadows loose" },
+  why = { "Why?", "Why indeed?", "Explain yourself" },
+  what = { "What?", "What now?", "What has happened, hm?" },
+  howlong = { "How long?", "How long must I suffer this wait?" },
+  who = { "Who is that?", "Who dares?" },
+  anyone = { "Is anyone there?", "Anyone? Or only the shadows?" },
+}
+-- Greetings and partings in this voice's own idiom. They go first in the table so they win
+-- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
+local greetHello = { "A pleasure, I'm sure", "Greetings, mortal", "Ah, another soul", "Well met... for now" }
+local greetBye = { "Until the pact calls again", "Farewell. Guard your soul", "Go. The void remembers you" }
+local greetMorning, greetEvening, greetNight = { "Good morning, though the dark suits me better" }, { "Good evening. The shadows lengthen beautifully" }, { "Good night. Something always watches", "Rest, if you dare" }
+local greetWhatNews = { "what do you want of me", "speak your bargain", "what brings you to my circle", "what is it now", "name your price" }
+local normal = E.Compile(E.Everyday(everyday, {
+  { "you all", { "all of you", "the lot of you" } }, -- yall / y'all / you guys arrive here as "you all"
+  { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
+  { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
+  { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
+  { "what news", greetWhatNews }, { "how fare you", greetWhatNews },
   { "hello there", "A pleasure, I'm sure" }, { "hello", "A pleasure, I'm sure" }, { "hi", "Greetings" },
   { "greetings", "A pleasure, I'm sure" }, { "goodbye", "Until the pact calls again" }, { "farewell", "Until the pact calls again" },
   { "bye", "Until the pact calls again" },
@@ -31,7 +96,7 @@ local normal = E.Compile({
   { "happy", "delighted, truly" }, { "tired", "drained" }, { "weary", "drained" },
   { "gold", "tribute" }, { "money", "tribute" }, { "hurry", "swiftly, before I lose patience" },
   { "afraid", "wary, as you should be" }, { "scared", "wary, as you should be" },
-})
+}))
 
 local thick = E.Compile({
   { "i am", "I am, by my pact," }, { "i will", "I shall" }, { "i think", "my sources tell me" },

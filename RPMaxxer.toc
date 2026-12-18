@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: RPMaxxer
-## Notes: Keeps your chat in character: racial accents (Orc, Troll, Tauren, Undead, Skyborne Elf) and modern words turned into Azeroth terms. /rpmaxxer
+## Notes: Keeps your chat in character: Horde and Alliance racial accents, class, druid-form and personality voices, and modern words turned into Azeroth terms. /rpmaxxer
 ## Author: apathyward
-## Version: 1.14.0
+## Version: 1.15.0
 ## Category: Roleplay
 ## IconTexture: Interface\Icons\Ability_Racial_BearForm
 ## SavedVariables: RPMaxxerDB
@@ -22,6 +22,10 @@ Voices\Troll.lua
 Voices\Tauren.lua
 Voices\Undead.lua
 Voices\Skyborne.lua
+Voices\Human.lua
+Voices\Dwarf.lua
+Voices\Gnome.lua
+Voices\NightElf.lua
 Voices\Bear.lua
 Voices\Cat.lua
 Voices\Walrus.lua
@@ -43,6 +47,8 @@ Voices\Hype.lua
 Voices\Gloomy.lua
 Voices\Chaotic.lua
 Voices\Paranoid.lua
+Voices\Warm.lua
+Voices\Cold.lua
 Data\Settings.lua
 Data\Feedback.lua
 Data\CustomWords.lua

@@ -4,7 +4,72 @@
 local _, ns = ...
 local E = ns.Loom
 
-local words = E.Compile({
+-- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
+-- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+local everyday = {
+  _tails = { ", pack-mate", ", *ears flat*" },
+  yes = { "*huffs* yes", "yes, the spirits agree", "*nods* yes" },
+  no = { "*growls low* no", "no, the spirits say no" },
+  ok = { "*huffs* fine", "very well, the spirits allow" },
+  nice = { "*tail wags* good", "the spirits are pleased", "*howls softly* good" },
+  laugh = { "*huffs amused*", "*wolfish grin*", "*yips*" },
+  careful = { "*ears prick* careful", "watch out, the spirits whisper danger", "careful, pack" },
+  behind = { "*snarls* behind you" },
+  heal = { "*whimpers* heal me", "the spirits wane, heal me", "*limps* heal" },
+  mana = { "my spirit runs thin", "*pants* no mana" },
+  back = { "*pads back* here", "the wolf returns" },
+  brb = { "*fades* back soon", "back soon, pack" },
+  afk = { "*lies down* away a moment", "the wolf rests a moment" },
+  wp = { "*howls* well done", "good hunt, pack", "the spirits honor that" },
+  yw = { "*huffs* welcome", "the pack provides" },
+  idk = { "*tilts head*", "the spirits have not shown me" },
+  agree = { "*nods* same", "the pack agrees", "*huffs* agreed" },
+  maybe = { "perhaps, the winds shift", "maybe, *sniffs*" },
+  ofcourse = { "of course, pack", "*huffs* of course" },
+  noway = { "*growls* no way", "never, the spirits forbid" },
+  really = { "*ears perk* really?", "truly?" },
+  wow = { "*howls*", "by the spirits" },
+  damn = { "*snarls*", "*growls*", "spirits curse it" },
+  ohno = { "*whines* oh no", "the spirits warn, oh no" },
+  stop = { "*growls* stop", "hold, pack" },
+  go = { "*lopes ahead* let's go", "run with me", "*howls* come on" },
+  attack = { "*lunges*", "*snarls* attack", "fangs out, pack" },
+  run = { "*bolts* run", "scatter, pack", "flee, quickly" },
+  whatever = { "*huffs* whatever", "the winds do not care" },
+  friend = { "friend", "packmate" },
+  friends = { "friends", "the pack" },
+  please = { "*whines* please", "please, pack" },
+  wait = { "*sits* wait", "hold, pack", "*waits* one moment" },
+  help = { "*howls* help", "help, pack" },
+  ready = { "*crouches* ready", "the wolf is ready", "ready, pack" },
+  where = { "*sniffs* where are you?", "where is the pack?" },
+  follow = { "*lopes off* follow", "run with me, pack" },
+  omw = { "*padding over*", "the wolf comes" },
+  inc = { "*snarls* incoming", "the spirits warn, incoming" },
+  sorry = { "*ears droop* sorry", "*whines* sorry" },
+  wb = { "*tail wags* welcome back", "the pack is whole again" },
+  welcome = { "*huffs* welcome", "welcome to the pack" },
+  goodluck = { "good hunting", "spirits run with you" },
+  gtg = { "*fades* must go", "the wolf must run" },
+  fight = { "*snarls* fight", "fangs out" },
+  why = { "why?", "*whines* why?", "why, pack-mate?" },
+  what = { "what?", "*ears up* what?", "what happen?" },
+  howlong = { "how long?", "how long must the wolf wait?" },
+  who = { "who dat?", "*sniffs the wind* who?" },
+  anyone = { "anyone there?", "*howls* anyone?" },
+}
+-- Greetings and partings in this voice's own idiom. They go first in the table so they win
+-- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
+local greetHello = { "the spirits greet you", "well met, spirit-kin", "hoy", "the ancestors see you" }
+local greetBye = { "run with the ancestors", "until the spirits call again", "the winds carry you" }
+local greetMorning, greetEvening, greetNight = { "the sun spirit rises, good morning" }, { "the spirits gather at dusk, good evening" }, { "rest, the ancestors keep watch", "good night, spirit-kin" }
+local greetWhatNews = { "what calls the spirit", "what stirs the wind", "what do the ancestors say", "speak, packmate", "what troubles the pack" }
+local words = E.Compile(E.Everyday(everyday, {
+  { "you all", { "all of you", "the pack" } }, -- yall / y'all / you guys arrive here as "you all"
+  { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
+  { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
+  { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
+  { "what news", greetWhatNews }, { "how fare you", greetWhatNews },
   { "hello", { "the spirits greet you", "well met, spirit-kin" } },
   { "hello there", { "the spirits greet you", "well met, spirit-kin" } },
   { "hi", "hoy" }, { "hey", "hoy" }, { "greetings", "the spirits greet you" },
@@ -35,7 +100,7 @@ local words = E.Compile({
   { "happy", "howling with joy" }, { "tired", "spirit-worn" }, { "weary", "spirit-worn" },
   { "gold", "trinkets" }, { "coin", "trinkets" }, { "money", "trinkets" },
   { "hurry", "run with the wind" }, { "afraid", "spirit-shaken" }, { "scared", "spirit-shaken" },
-})
+}))
 
 local closers = {
   ["!"] = { "*howls*", "Aooooo!", "*bares teeth to the wind*" },

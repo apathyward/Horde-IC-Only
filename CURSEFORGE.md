@@ -6,7 +6,7 @@ Copy/paste values for setting up the CurseForge project page. Written plain and 
 RPMaxxer
 
 ## Summary (one line, ~150 characters max)
-Makes your chat sound in-character. Type normally — it comes out as your race's (or class's) accent, automatically.
+Makes your chat sound in-character. Type normally and it comes out in your race's, class's, form's or personality's voice. Horde and Alliance.
 
 ## Categories
 - Chat & Communication
@@ -28,21 +28,23 @@ See `LICENSE` in the repo.
 
 **What it does**
 
-Type a normal chat message and it comes out sounding like your race, class, or current shapeshift form — no typing in an accent yourself, no macros. Your race is detected automatically. Works in say, yell, party, raid, guild, whisper, emote, and numbered channels; you choose which ones per channel in settings.
+Type a normal chat message and it comes out sounding like your race (Horde or Alliance), class, personality, or current shapeshift form — no typing in an accent yourself, no macros. Your race is detected automatically. Works in say, yell, party, raid, guild, whisper, emote, and numbered channels; you choose which ones per channel in settings.
 
 **Example**
 
 You type: `Hello, are you going to the raid tonight?`
 An Orc might say: `Dabu, you go to the war band tonight?`
+A Dwarf might say: `Well met, lad, are ye gonnae the raid the night?`
 
 **Features**
 
 - Automatic race detection — nothing to configure to get started
-- Every classic race has its own voice: Orc, Troll, Tauren, Skyborne (Blood) Elf, Undead (three accents)
+- Every classic race has its own voice — Horde: Orc, Troll, Tauren, Undead (three accents); Alliance: Human, Dwarf, Gnome, Night Elf; and Skyborne (Blood) Elf for both factions. Menus only show your own faction's races.
 - Every classic class has its own voice too (Warrior, Paladin, Hunter, Rogue, Priest, Shaman, Mage, Warlock, Druid) — pick one per channel if you want
 - Druid shapeshift forms (Bear, Cat, aquatic form, travel form) and Shaman Ghost Wolf form automatically take over while you're shifted
-- Seven optional personality voices (Flirty, Aggressive, Cutesy, Hype Teammate, Gloomy, Chaotic, Paranoid) — swap in for a channel, or layer just the tone on top of your race/class/form voice
-- Modern slang becomes Azeroth-flavored speech ("logging off" → "retiring to the inn")
+- Nine optional personality voices (Flirty, Aggressive, Cutesy, Hype Teammate, Gloomy, Chaotic, Paranoid, Warm, Cold) — swap in for a channel, or layer just the tone on top of your race/class/form voice
+- Modern slang becomes Azeroth-flavored speech ("logging off" → "retiring to the inn"), and typing habits are cleaned up first ("yall", "lookin", "cmon", "aint")
+- Every voice answers everyday chat (yes/no/ok, lol, brb, gg, heal me, wait, where are you, why...) in its own idiom instead of a shared neutral phrasing
 - Add your own custom word/phrase replacements, sorted by where they apply (race, class, form, personality, OOC, or always) — these always override the built-in voice
 - Settings window and round minimap button; `(` or `//` sends a line untouched
 - Fully local — no network access, nothing sent anywhere automatically
