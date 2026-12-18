@@ -126,8 +126,8 @@ ns.RegisterVoice({
     s = E.Apply(s, E.Nicknames("hunter"))
     if level == "thick" then
       s = E.Apply(s, thick)
-      if ctx.extras then s = terse(s, 0.25) end
     end
+    if ctx.extras then s = terse(s, level == "thick" and 0.25 or 0.05) end
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     return s

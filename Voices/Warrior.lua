@@ -87,8 +87,14 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "sorry", "my mistake" }, { "my apologies", "my mistake" },
   { "good luck", "fight well" }, { "see you later", "until the next fight" },
   { "wow", "by my scars" }, { "ha", "hah" }, { "ha ha", "hah" }, { "heh", "hah" },
-  { "friend", function() return ns.PlayerIsFemale() and "shield-sister" or "shield-brother" end },
-  { "friends", function() return ns.PlayerIsFemale() and "shield-sisters" or "shield-brothers" end },
+  { "friend", function()
+    local g = ns.PlayerGender()
+    return g == "female" and "shield-sister" or g == "neutral" and "shield-sibling" or "shield-brother"
+  end },
+  { "friends", function()
+    local g = ns.PlayerGender()
+    return g == "female" and "shield-sisters" or g == "neutral" and "shield-siblings" or "shield-brothers"
+  end },
   { "enemy", "foe" }, { "enemies", "foes" },
   { "everyone", "the whole line" }, { "people", "the line" }, { "home", "the hold" }, { "house", "the hold" },
   { "fast", "fast as a charge" }, { "quickly", "fast as a charge" }, { "run", "charge" }, { "fight", "battle" },
@@ -126,7 +132,7 @@ ns.RegisterVoice({
     end
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
-    if ctx.extras and level == "thick" and math.random() < 0.15 then
+    if ctx.extras and math.random() < (level == "thick" and 0.15 or 0.03) then
       s = E.Pick(openers) .. " " .. s
     end
     return s

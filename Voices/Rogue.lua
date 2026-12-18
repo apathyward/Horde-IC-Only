@@ -116,9 +116,9 @@ ns.RegisterVoice({
     s = E.Apply(s, E.Nicknames("rogue"))
     if level == "thick" then
       s = E.Apply(s, thick)
-      if ctx.extras and math.random() < 0.2 and E.EndsWithMark(s) then
-        s = s:gsub("[%.!%?]$", "...")
-      end
+    end
+    if ctx.extras and E.EndsWithMark(s) and math.random() < (level == "thick" and 0.2 or 0.04) then
+      s = s:gsub("[%.!%?]$", "...")
     end
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)

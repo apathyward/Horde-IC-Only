@@ -1,6 +1,9 @@
 -- Skyborne Elf: refined, aristocratic, never slangy; no contractions. Words are swapped for more elevated ones.
 -- Normal: courtly wording. Thick: "shall", "wish", "require", open disdain and a few Thalassian words.
 -- Thalassian is kept to the few well-known words (Quel'Thalas, Anar'alah belore, Dath'Remar).
+-- Skyborne trace their line to the Highborne of Eldre'Thalas, not the Sunwell: their blessings
+-- lean on wind and open sky rather than sun and light, so a few lines nod to that (Eldre'Thalas,
+-- the wind's favor) alongside the Thalassian every quel'dorei voice shares.
 local _, ns = ...
 local E = ns.Loom
 
@@ -49,7 +52,7 @@ local everyday = {
   sorry = { "My apologies", "Forgive me", "Pardon me" },
   wb = { "Welcome back", "You return" },
   welcome = { "Welcome", "Be welcome" },
-  goodluck = { "Good fortune", "Belore guide you" },
+  goodluck = { "Good fortune", "Belore guide you", "May the wind favor your path" },
   gtg = { "I must take my leave", "I must be off" },
   fight = { "To battle", "Let us fight" },
   why = { "Why?", "Pray, why?", "For what reason?" },
@@ -60,8 +63,8 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "Greetings, friend of Quel'Thalas", "Anu belore dela'na", "Bal'a dash, malanore", "Well met", "Selama ashal'anore" }
-local greetBye = { "Anar'alah belore", "Al diel shala", "Until we meet again", "Shorel'aran" }
+local greetHello = { "Greetings, friend of Quel'Thalas", "Anu belore dela'na", "Bal'a dash, malanore", "Well met", "Selama ashal'anore", "The wind favors our meeting", "Well met beneath open sky" }
+local greetBye = { "Anar'alah belore", "Al diel shala", "Until we meet again", "Shorel'aran", "May the wind carry you safely", "Until the sky brings us together again" }
 local greetMorning, greetEvening, greetNight = { "Good morning. The sun guides us", "A fine morning, is it not" }, { "Good evening", "A pleasant evening to you" }, { "Good night. May the sun rise on you again", "Al diel shala; rest well" }
 local greetWhatNews = { "what occupies you", "what troubles your thoughts", "what business is this", "what do you require", "what brings you here" }
 local normal = E.Compile(E.Everyday(everyday, {
@@ -113,6 +116,8 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "come here", "approach" }, { "go away", "begone" }, { "shut up", "silence" }, { "leave", "depart" },
   { "mom", "mother" }, { "mum", "mother" }, { "dad", "father" }, { "kids", "children" }, { "kid", "child" },
   { "baby", "infant" }, { "food", "fare" }, { "eat", "dine" }, { "sleep", "slumber" }, { "chance", "opportunity" },
+  -- wind and sky: Skyborne's own blessings, set apart from a Quel'dorei's usual sun and light
+  { "free", "unbound" }, { "freedom", "the open sky" },
   { "yay", "delightful" }, { "uh oh", "dear me" }, { "gold", "coin" },
 }))
 
@@ -124,7 +129,7 @@ local thick = E.Compile({
   { "buy", "procure" }, { "idea", "notion" },
   { "goodbye", "Anar'alah belore" }, { "farewell", "Anar'alah belore" }, { "until we meet again", "Anar'alah belore" },
   { "humans", "the short-lived" }, { "human", "short-lived one" },
-  { "home", "Quel'Thalas" }, { "magic", "the arcane" }, { "mana", "arcane essence" }, { "dear", "darling" },
+  { "home", { "Quel'Thalas", "Eldre'Thalas" } }, { "magic", "the arcane" }, { "mana", "arcane essence" }, { "dear", "darling" },
   { "friend", "dear friend" }, { "friends", "dear friends" },
   { "ugh", "tsk" }, { "problem", "inconvenience" }, { "job", "occupation" },
   { "mage", "magister" }, { "mages", "magisters" }, { "wizard", "magister" }, { "wizards", "magisters" },

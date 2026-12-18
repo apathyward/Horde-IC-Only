@@ -88,17 +88,23 @@ function ns.PlayerClass()
   return token
 end
 
--- True if the player's character is female. Used only for self-referential words a voice
--- swaps in for the player's own character (e.g. "friend" -> "shield-brother"/"shield-sister"),
--- never to guess the gender of someone else the player is talking about. Settings' "Gender"
--- dropdown overrides the detected value for anyone who'd rather not rely on UnitSex (e.g. it
--- comes back wrong for some customized character models, or they just prefer a different word).
-function ns.PlayerIsFemale()
+-- "male", "female" or "neutral", for self-referential words a voice swaps in for the player's
+-- own character (e.g. "friend" -> "shield-brother"/"shield-sister"/"shield-sibling"), never to
+-- guess the gender of someone else the player is talking about. Settings' "Gender" dropdown
+-- overrides the detected value for anyone who'd rather not rely on UnitSex (e.g. it comes back
+-- wrong for some customized character models, they're playing they/them, or they just prefer a
+-- different word); "auto" falls back to UnitSex, which only ever reports male or female.
+function ns.PlayerGender()
   local mode = ns.GetDB().gender
-  if mode == "male" then return false end
-  if mode == "female" then return true end
-  if not UnitSex then return false end
-  return UnitSex("player") == 3
+  if mode == "male" or mode == "female" or mode == "neutral" then return mode end
+  if not UnitSex then return "male" end
+  return UnitSex("player") == 3 and "female" or "male"
+end
+
+-- True if the player's character is female. Kept for voices that only distinguish two words;
+-- "neutral" reads as not-female here, same as "male" does.
+function ns.PlayerIsFemale()
+  return ns.PlayerGender() == "female"
 end
 
 -- Which form voices a class can ever take. Only druids shapeshift into bear/cat/aquatic/travel

@@ -111,6 +111,9 @@ local sentenceStyles = {
   suggestive = { lead = { "I propose we", "Logically, we should" }, chance = 0.25 },
 }
 
+-- Academic footnotes: the Kirin Tor habit of hedging every claim with a precise qualifier.
+local footnotes = { "(approximately)", "(per my calculations)", "(assuming standard conditions)", "(pending peer review)" }
+
 ns.RegisterVoice({
   key = "mage", label = "Mage", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
@@ -121,6 +124,9 @@ ns.RegisterVoice({
     if level == "thick" then s = E.Apply(s, thick) end
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
+    if ctx.extras and math.random() < (level == "thick" and 0.12 or 0.03) then
+      s = s .. " " .. E.Pick(footnotes)
+    end
     return s
   end,
 })

@@ -122,7 +122,7 @@ ns.RegisterVoice({
     if level == "thick" then s = E.Apply(s, thick) end
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
-    if ctx.extras and level == "thick" and math.random() < 0.12 then
+    if ctx.extras and math.random() < (level == "thick" and 0.12 or 0.03) then
       s = s .. " " .. E.Pick(chuckles)
     end
     return s
