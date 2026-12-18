@@ -316,12 +316,12 @@ local genderSwaps = {
 
 ns.RegisterVoice({
   key = "undead", label = "Undead", kind = "race", raceTokens = { "Scourge", "Undead" }, faction = "Horde",
-  levels = { "normal", "thick", "apothecary" },
+  levels = { "light", "heavy", "apothecary" },
   levelNotes = { normal = "Locked jaw", thick = "Gutterspeak (clicks and clacks)", apothecary = "Royal Apothecary Society" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s
-    if level == "thick" then s = thickSpeech(text, ctx, kind)
+    if level == "heavy" then s = thickSpeech(text, ctx, kind)
     elseif level == "apothecary" then s = apothecarySpeech(text, ctx, kind)
     else s = normalSpeech(text, ctx, kind) end
     if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end

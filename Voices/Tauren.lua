@@ -178,19 +178,19 @@ local genderSwaps = {
 }
 
 ns.RegisterVoice({
-  key = "tauren", label = "Tauren", kind = "race", raceTokens = { "Tauren" }, faction = "Horde", levels = { "normal", "thick" },
+  key = "tauren", label = "Tauren", kind = "race", raceTokens = { "Tauren" }, faction = "Horde", levels = { "light", "heavy" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     -- Nicknames run first so a multi-word race name (e.g. "night elf") is locked in before
     -- Tauren's own single-word swaps below (e.g. "night" -> "moon") can break it up.
     s = E.Apply(s, E.Nicknames("tauren"))
-    if level == "thick" then s = E.Apply(s, thick) end
+    if level == "heavy" then s = E.Apply(s, thick) end
     s = E.Apply(s, normal)
-    if level == "thick" and ctx.extras and math.random() < 0.6 then s = pause(s) end
+    if level == "heavy" and ctx.extras and math.random() < 0.6 then s = pause(s) end
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
-    if level == "thick" and ctx.extras and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end
+    if level == "heavy" and ctx.extras and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end
     if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,

@@ -63,7 +63,9 @@ local function phrasesFor(name)
     anyone = { "anyone here?", "*sniffs around* anyone?" },
   }
   cache[name] = E.Compile(E.Everyday(everyday, {
-    { "you all", { "all cubs", "cubs", "all of you" } }, -- yall / y'all / you guys arrive here as "you all"
+    -- yall / y'all / you guys arrive here as "you all", handled by the deterministic
+    -- "you all" -> "all cubs" rule further down (never a random choice, so it can never leak
+    -- the untranslated "all of you" back out - that used to be one of the random options here).
     -- Greetings in bear-speak, ahead of the lexicon's generic forms (greetings/ho/hail/farewell).
     { "hello there", { "rawr, hello", "hello cub", n .. " sniff cub, hello", "*grunts* hello" } }, { "hello", { "rawr, hello", "hello cub", n .. " sniff cub, hello", "*grunts* hello" } },
     { "hi there", { "rawr, hello", "hello cub" } }, { "hi", { "rawr, hello", "hello cub", "*grunts* hello" } }, { "hiya", { "rawr, hello", "hello cub" } },
@@ -207,7 +209,7 @@ local genderSwaps = {
 }
 
 ns.RegisterVoice({
-  key = "bear", label = "Bear form", kind = "form", raceTokens = {}, levels = { "normal" }, allLower = true,
+  key = "bear", label = "Bear form", kind = "form", raceTokens = {}, levels = { "light" }, allLower = true,
   translate = function(text, _, ctx)
     local kind = E.SentenceType(text)
     local name = myName()

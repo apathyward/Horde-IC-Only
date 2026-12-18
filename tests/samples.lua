@@ -160,7 +160,7 @@ for _, c in ipairs(cases) do
         -- other voice must still start each line capitalised (or with "*" / a quote).
         if ns.voices[voice].allLower then
           if out:find("^%u") then flag(voice, level, src, out, "form voice should stay lowercase") end
-        elseif not out:find("^[%*\"%u]") and out ~= "..." then -- Cold may answer with silence
+        elseif not out:find("^[%*\"%u]") and out ~= "..." and not out:find("^%.%.%.%s+%u") then -- Cold may answer with silence, or trail off before a capitalised word
           flag(voice, level, src, out, "does not start capitalised")
         end
       end
@@ -185,7 +185,7 @@ if arg and arg[1] == "all" then
   for i = 1, math.min(limit, #lines) do
     local src = lines[i]
     print("> " .. src)
-    print("  " .. E.Speak(arg[2] or "orc", arg[3] or "normal", src, 255, { ic = true }))
+    print("  " .. E.Speak(arg[2] or "orc", arg[3] or "light", src, 255, { ic = true }))
   end
 end
 if problems > 0 then os.exit(1) end

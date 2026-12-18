@@ -189,7 +189,7 @@ local sentenceStyles = {
 }
 
 ns.RegisterVoice({
-  key = "orc", label = "Orc", kind = "race", raceTokens = { "Orc" }, faction = "Horde", levels = { "normal", "thick" },
+  key = "orc", label = "Orc", kind = "race", raceTokens = { "Orc" }, faction = "Horde", levels = { "light", "heavy" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
@@ -197,7 +197,7 @@ ns.RegisterVoice({
     -- below (e.g. "human" -> "pinkskin").
     s = E.Apply(s, E.Nicknames("orc"))
     s = E.Apply(s, normal)
-    if level == "thick" then
+    if level == "heavy" then
       s = E.Apply(s, thick)
       s = s:gsub(",", ".")
       if ctx.extras then
@@ -210,7 +210,7 @@ ns.RegisterVoice({
     end
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
-    if ctx.extras and level == "thick" and math.random() < 0.12 and not s:find("^Throm") then
+    if ctx.extras and level == "heavy" and math.random() < 0.12 and not s:find("^Throm") then
       s = E.Pick(openers) .. " " .. s
     end
     return s

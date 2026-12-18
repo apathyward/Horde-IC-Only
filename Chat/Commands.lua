@@ -29,7 +29,7 @@ local function handle(msg)
   elseif cmd == "status" then
     status()
   elseif cmd == "help" then
-    ns.Say("/rpmaxxer (settings window) | on|off | race <auto|" .. table.concat(ns.ListedVoices(), "|") .. "> | level <normal|thick|apothecary> | forms [on|off] | guild [on|off] | voice <channel> <auto|race|voice> | channel <name> [on|off] | ic [on|off] | feedback [on|off] | flag [note] | export | clear | minimap | test <text>")
+    ns.Say("/rpmaxxer (settings window) | on|off | race <auto|" .. table.concat(ns.ListedVoices(), "|") .. "> | level <light|heavy|apothecary> | forms [on|off] | guild [on|off] | voice <channel> <auto|race|voice> | channel <name> [on|off] | ic [on|off] | feedback [on|off] | flag [note] | export | clear | minimap | test <text>")
   elseif cmd == "on" or cmd == "off" then
     d.enabled = cmd == "on"; status()
   elseif cmd == "forms" then

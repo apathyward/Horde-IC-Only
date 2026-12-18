@@ -174,19 +174,19 @@ local genderSwaps = {
 }
 
 ns.RegisterVoice({
-  key = "troll", label = "Troll", kind = "race", raceTokens = { "Troll" }, faction = "Horde", levels = { "normal", "thick" },
+  key = "troll", label = "Troll", kind = "race", raceTokens = { "Troll" }, faction = "Horde", levels = { "light", "heavy" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = text
     -- Nicknames run first so race-name words aren't shadowed by Troll's own single-word swaps
     -- below (e.g. "human" -> "pinkskin").
     s = E.Apply(s, E.Nicknames("troll"))
-    if level == "thick" then s = E.Apply(s, thick) end
+    if level == "heavy" then s = E.Apply(s, thick) end
     s = E.Apply(s, normal)
     s = E.MapWords(s, function(w) return dropGs(w) or thWords(w) end)
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
-    if ctx.extras and level == "thick" and math.random() < 0.2 then s = E.Pick(openers) .. " " .. s end
+    if ctx.extras and level == "heavy" and math.random() < 0.2 then s = E.Pick(openers) .. " " .. s end
     if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,

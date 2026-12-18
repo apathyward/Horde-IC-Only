@@ -347,8 +347,8 @@ function E.Tidy(s)
       return prev .. "," .. sp .. that .. sp2 .. nxt
     end
   end)
-  -- collapse accidental repeats ("pod-mate pod-mate"), but keep legitimate "had had" / "that that",
-  -- and doubled helper verbs two rules produced together ("ya be is", "me do does")
+  -- collapse accidental repeats ("pod-mate pod-mate", "lad lad", "mon mon"), but keep legitimate
+  -- "had had" / "that that", and doubled helper verbs two rules produced together ("ya be is", "me do does")
   do
     local out, prev, pos = {}, nil, 1
     while true do
@@ -358,9 +358,9 @@ function E.Tidy(s)
       local gap = s:sub(pos, a - 1)
       local lw = word:lower()
       local family = auxFamily[lw]
-      if prev == lw and #lw > 3 and lw ~= "that" and gap:find("^%s+$") then
+      if prev == lw and #lw >= 3 and lw ~= "that" and lw ~= "had" and gap:find("^%s+$") then
         -- drop the repeat and its gap
-      elseif family and prev and auxFamily[prev] == family and gap:find("^%s+$") then
+      elseif family and prev and prev ~= lw and auxFamily[prev] == family and gap:find("^%s+$") then
         -- "is be" / "be is" -> the dialect form if either is, else the first one
         if lw == "be" or lw == "been" then
           out[#out] = out[#out]:gsub("[%w'%-]+$", word)
@@ -580,7 +580,7 @@ function E.Speak(raceKey, level, text, max, opts)
   opts = opts or {}
   local race = ns.voices[raceKey]
   if not race or text:find("^%s*$") then return text end
-  if not E.LevelValid(raceKey, level) then level = "normal" end
+  if not E.LevelValid(raceKey, level) then level = "light" end
   local protected, saved = E.Protect(text)
   local base = ns.Normalize(protected)
   -- Custom player substitutions run first and are stashed (like links/colour codes) so that
@@ -602,7 +602,7 @@ function E.Speak(raceKey, level, text, max, opts)
     -- tone - openers, sentence leads/tails, punctuation shifts - without touching vocabulary
     -- already settled by the race/class/form voice above.
     if personality and personality.overlay and personality ~= race then
-      local pLevel = E.LevelValid(opts.personality, level) and level or "normal"
+      local pLevel = E.LevelValid(opts.personality, level) and level or "light"
       out = E.Tidy(personality.overlay(out, pLevel, { extras = extras }))
     end
     -- Druid forms don't capitalize: a bear or a chicken never learned its letters.

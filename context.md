@@ -30,7 +30,7 @@ lua5.1 tests/run.lua        # unit-style checks, fast
 lua5.1 tests/samples.lua    # golden-corpus audit across every voice/level
 ```
 `tests/run.lua` has a handful of pre-existing flaky/failing cases unrelated to any one change
-(`im -> I am (orc)`, `nightelf/normal 5 variants`, `bear no cub cub: y'all ready`,
+(`im -> I am (orc)`, `nightelf/light 5 variants`, `bear no cub cub: y'all ready`,
 `dwarf yes is aye`, `tidy keeps had had`) — don't be alarmed if they're still failing after an
 unrelated edit; only treat *new* failures as regressions.
 

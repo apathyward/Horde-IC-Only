@@ -70,7 +70,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
-  { "what news", greetWhatNews }, { "how fare you", greetWhatNews }, { "what's up", greetWhatNews },
+  { "what news", greetWhatNews }, { "how fare you", greetWhatNews }, { "what's up", greetWhatNews }, { "what is up", greetWhatNews },
   { "how are you", greetHowAreYou }, { "how are you today", greetHowAreYou }, { "how are you doing", greetHowAreYou }, { "how's it going", greetHowAreYou },
   { "nice to meet you", greetMeet }, { "pleased to meet you", greetMeet },
   { "my name is", { "I am called", "I am", "I am known as", "the name I carry is", "you may call me" } },
@@ -129,17 +129,17 @@ local genderSwaps = {
 }
 
 ns.RegisterVoice({
-  key = "nightelf", label = "Night Elf", kind = "race", raceTokens = { "NightElf" }, faction = "Alliance", levels = { "normal", "thick" },
+  key = "nightelf", label = "Night Elf", kind = "race", raceTokens = { "NightElf" }, faction = "Alliance", levels = { "light", "heavy" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     -- Nicknames run first so race-name words aren't shadowed by Night Elf's own single-word swaps.
     s = E.Apply(s, E.Nicknames("nightelf"))
-    if level == "thick" then s = E.Apply(s, thick) end
+    if level == "heavy" then s = E.Apply(s, thick) end
     s = E.Apply(s, normal)
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
-    if ctx.extras and level == "thick" and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end
+    if ctx.extras and level == "heavy" and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end
     if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,

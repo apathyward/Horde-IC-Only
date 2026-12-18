@@ -172,7 +172,7 @@ local genderSwaps = {
 }
 
 ns.RegisterVoice({
-  key = "skyborne", label = "Skyborne Elf", kind = "race", raceTokens = { "BloodElf", "Skyborne" }, levels = { "normal", "thick" },
+  key = "skyborne", label = "Skyborne Elf", kind = "race", raceTokens = { "BloodElf", "Skyborne" }, levels = { "light", "heavy" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
@@ -180,10 +180,10 @@ ns.RegisterVoice({
     -- swaps below (e.g. "human" -> "short-lived one").
     s = E.Apply(s, E.Nicknames("skyborne"))
     s = E.Apply(s, normal)
-    if level == "thick" then s = E.Apply(s, thick) end
+    if level == "heavy" then s = E.Apply(s, thick) end
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
-    if ctx.extras and level == "thick" and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end
+    if ctx.extras and level == "heavy" and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end
     if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,

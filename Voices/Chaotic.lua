@@ -121,18 +121,18 @@ local sentenceStyles = {
 -- on its already-translated text.
 local function applyTone(s, kind, level, ctx)
   if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
-  if ctx.extras and math.random() < (level == "thick" and 0.35 or 0.15) then
+  if ctx.extras and math.random() < (level == "heavy" and 0.35 or 0.15) then
     if not E.EndsWithMark(s) then s = s .. "." end
     s = s .. " " .. E.Pick(laughs) .. "!"
   end
-  if ctx.extras and level == "thick" and math.random() < 0.15 then
+  if ctx.extras and level == "heavy" and math.random() < 0.15 then
     s = E.Pick(openers) .. " " .. s
   end
   return s
 end
 
 ns.RegisterVoice({
-  key = "chaotic", label = "Chaotic", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  key = "chaotic", label = "Chaotic", kind = "personality", raceTokens = {}, levels = { "light", "heavy" },
   everyday = E.Compile(E.Everyday(everyday)),
   disclaimer = "Chaotic rewrites your message with manic glee and bursts of laughter as your main voice - check the preview, since it can come across as unhinged or threatening out of context, and group chat is not the place to find out the hard way. Layered on top of a race/class voice, it only adds the occasional laugh, lead/tail and giddy opener.",
   translate = function(text, level, ctx)
@@ -140,7 +140,7 @@ ns.RegisterVoice({
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("chaotic"))
-    if level == "thick" then s = E.Apply(s, thick) end
+    if level == "heavy" then s = E.Apply(s, thick) end
     s = applyTone(s, kind, level, ctx)
     return E.Tidy(s)
   end,

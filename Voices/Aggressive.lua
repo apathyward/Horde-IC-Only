@@ -41,7 +41,7 @@ local everyday = {
   whatever = { "Whatever", "Don't care" },
   friend = { "pal" },
   friends = { "everyone", "you lot" },
-  please = { "Please. There, I said it", "Just do it" },
+  please = { "Oh, manners. There, I said it", "Just do it" },
   wait = { "Wait", "Hold on", "Hang on, damn it" },
   help = { "Help, now", "Need a hand here", "Help me, come on" },
   ready = { "Ready", "Been ready", "Ready, let's go" },
@@ -118,16 +118,16 @@ local sentenceStyles = {
 -- exclamation) plus lead/tail/opener flavor. Used both at the end of a full Aggressive
 -- translation and, layered on top of another voice, on its already-translated text.
 local function applyTone(s, kind, level, ctx)
-  if level == "thick" then s = s:gsub("%.$", "!") end
+  if level == "heavy" then s = s:gsub("%.$", "!") end
   if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
-  if ctx.extras and level == "thick" and math.random() < 0.15 then
+  if ctx.extras and level == "heavy" and math.random() < 0.15 then
     s = E.Pick(openers) .. " " .. s
   end
   return s
 end
 
 ns.RegisterVoice({
-  key = "aggressive", label = "Aggressive", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  key = "aggressive", label = "Aggressive", kind = "personality", raceTokens = {}, levels = { "light", "heavy" },
   everyday = E.Compile(E.Everyday(everyday)),
   disclaimer = "Aggressive rewrites your message with a sharp, confrontational edge as your main voice - check the preview before sending anything you don't want to sound like a threat. Layered on top of a race/class voice, it only adds blunt leads/tails and sharper punctuation.",
   translate = function(text, level, ctx)
@@ -135,7 +135,7 @@ ns.RegisterVoice({
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("aggressive"))
-    if level == "thick" then s = E.Apply(s, thick) end
+    if level == "heavy" then s = E.Apply(s, thick) end
     s = applyTone(s, kind, level, ctx)
     return E.Tidy(s)
   end,

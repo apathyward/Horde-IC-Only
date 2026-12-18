@@ -122,12 +122,12 @@ local genderSwaps = {
 }
 
 ns.RegisterVoice({
-  key = "ghostwolf", label = "Ghost Wolf form", kind = "form", raceTokens = {}, levels = { "normal", "thick" },
+  key = "ghostwolf", label = "Ghost Wolf form", kind = "form", raceTokens = {}, levels = { "light", "heavy" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, words)
     s = E.Apply(s, E.Nicknames("ghostwolf"))
-    local isThick = level == "thick"
+    local isThick = level == "heavy"
     -- the spirit trance drags: commas become a trailing pause on deeper trance (thick)
     if isThick and ctx.extras then
       s = s:gsub(",%s", function() return math.random() < 0.3 and "... " or ", " end)

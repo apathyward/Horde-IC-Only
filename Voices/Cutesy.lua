@@ -114,7 +114,7 @@ local sentenceStyles = {
 -- lead/tail/opener flavor. Used both at the end of a full Cutesy translation and, layered on
 -- top of another voice, on its already-translated text.
 local function applyTone(s, kind, level, ctx)
-  if level == "thick" then s = s:gsub("%.$", "~") end
+  if level == "heavy" then s = s:gsub("%.$", "~") end
   if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
   if ctx.extras and math.random() < 0.12 then
     s = E.Pick(openers) .. " " .. s
@@ -123,7 +123,7 @@ local function applyTone(s, kind, level, ctx)
 end
 
 ns.RegisterVoice({
-  key = "cutesy", label = "Cutesy", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  key = "cutesy", label = "Cutesy", kind = "personality", raceTokens = {}, levels = { "light", "heavy" },
   everyday = E.Compile(E.Everyday(everyday)),
   allLower = true,
   disclaimer = "Cutesy rewrites your message with giggly baby-talk as your main voice - check the preview if you want to stay readable. Layered on top of a race/class voice, it only adds the odd giggle, tilde and soft tail.",
@@ -132,7 +132,7 @@ ns.RegisterVoice({
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("cutesy"))
-    if level == "thick" then s = E.Apply(s, thick) end
+    if level == "heavy" then s = E.Apply(s, thick) end
     s = applyTone(s, kind, level, ctx)
     return E.Tidy(s)
   end,

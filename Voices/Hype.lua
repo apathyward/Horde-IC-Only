@@ -116,7 +116,7 @@ local sentenceStyles = {
 -- exclamation) plus lead/tail/opener flavor. Used both at the end of a full Hype translation
 -- and, layered on top of another voice, on its already-translated text.
 local function applyTone(s, kind, level, ctx)
-  if level == "thick" then s = s:gsub("%.$", "!") end
+  if level == "heavy" then s = s:gsub("%.$", "!") end
   if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
   if ctx.extras and math.random() < 0.15 then
     s = E.Pick(openers) .. " " .. s
@@ -125,7 +125,7 @@ local function applyTone(s, kind, level, ctx)
 end
 
 ns.RegisterVoice({
-  key = "hype", label = "Hype Teammate", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  key = "hype", label = "Hype Teammate", kind = "personality", raceTokens = {}, levels = { "light", "heavy" },
   everyday = E.Compile(E.Everyday(everyday)),
   disclaimer = "Hype Teammate rewrites your message with relentless cheerleader energy as your main voice - check the preview before anything serious goes out. Layered on top of a race/class voice, it only adds hype leads/tails and exclamation points.",
   translate = function(text, level, ctx)
@@ -133,7 +133,7 @@ ns.RegisterVoice({
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("hype"))
-    if level == "thick" then s = E.Apply(s, thick) end
+    if level == "heavy" then s = E.Apply(s, thick) end
     s = applyTone(s, kind, level, ctx)
     return E.Tidy(s)
   end,

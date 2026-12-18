@@ -126,7 +126,7 @@ local function applyTone(s, kind, level, ctx)
 end
 
 ns.RegisterVoice({
-  key = "paranoid", label = "Paranoid", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  key = "paranoid", label = "Paranoid", kind = "personality", raceTokens = {}, levels = { "light", "heavy" },
   everyday = E.Compile(E.Everyday(everyday)),
   disclaimer = "Paranoid rewrites your message with suspicious, conspiracy-brained phrasing as your main voice - check the preview before sending anything important. Layered on top of a race/class voice, it only adds wary leads/tails and the odd glance over its shoulder.",
   translate = function(text, level, ctx)
@@ -134,7 +134,7 @@ ns.RegisterVoice({
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("paranoid"))
-    if level == "thick" then s = E.Apply(s, thick) end
+    if level == "heavy" then s = E.Apply(s, thick) end
     s = applyTone(s, kind, level, ctx)
     return E.Tidy(s)
   end,

@@ -125,14 +125,14 @@ local sentenceStyles = {
 -- a full Flirty translation and, layered on top of another voice, on its already-translated text.
 local function applyTone(s, kind, level, ctx)
   if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
-  if ctx.extras and level == "thick" and math.random() < 0.15 then
+  if ctx.extras and level == "heavy" and math.random() < 0.15 then
     s = E.Pick(openers) .. " " .. s
   end
   return s
 end
 
 ns.RegisterVoice({
-  key = "flirty", label = "Flirty", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  key = "flirty", label = "Flirty", kind = "personality", raceTokens = {}, levels = { "light", "heavy" },
   everyday = E.Compile(E.Everyday(everyday)),
   disclaimer = "Flirty rewrites your message with heavy pet names and euphemism as your main voice - check the preview before sending anything serious. Layered on top of a race/class voice, it only adds pet names, leads/tails and the occasional wink.",
   translate = function(text, level, ctx)
@@ -140,7 +140,7 @@ ns.RegisterVoice({
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("flirty"))
-    if level == "thick" then s = E.Apply(s, thick) end
+    if level == "heavy" then s = E.Apply(s, thick) end
     s = applyTone(s, kind, level, ctx)
     return E.Tidy(s)
   end,

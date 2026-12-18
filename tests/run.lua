@@ -73,18 +73,18 @@ local function many(key, lvl, s, pat)
   end
   return false
 end
-check("troll da", many("troll", "normal", "the thing", "[Dd]a"))
-check("troll dropped g", many("troll", "normal", "walking", "[Ww]alkin'"))
-check("tauren winters", many("tauren", "normal", "ten years", "winters"))
-check("skyborne no contractions", many("skyborne", "normal", "I can't go", "cannot"))
-check("undead jaw", many("undead", "normal", "that is right", "[Tt]het"))
+check("troll da", many("troll", "light", "the thing", "[Dd]a"))
+check("troll dropped g", many("troll", "light", "walking", "[Ww]alkin'"))
+check("tauren winters", many("tauren", "light", "ten years", "winters"))
+check("skyborne no contractions", many("skyborne", "light", "I can't go", "cannot"))
+check("undead jaw", many("undead", "light", "that is right", "[Tt]het"))
 check("undead apothecary", many("undead", "apothecary", "yes, I'm sick", "[Yy]esss"))
-check("undead thick readable", many("undead", "thick", "the dead walk tonight", "[Dd]kead"))
-check("undead thick drops articles", not E.Speak("undead", "thick", "the dead", 255, { ic = false }):lower():find("^the"))
+check("undead thick readable", many("undead", "heavy", "the dead walk tonight", "[Dd]kead"))
+check("undead thick drops articles", not E.Speak("undead", "heavy", "the dead", 255, { ic = false }):lower():find("^the"))
 
 -- Bear: third person, no articles/be-verbs/plurals/adverbs, cubs, everybear
 UnitName = function() return "Barry" end
-local function bear(s) return E.Speak("bear", "normal", s, 255, { ic = true }) end
+local function bear(s) return E.Speak("bear", "light", s, 255, { ic = true }) end
 local function bearHas(s, pat)
   for _ = 1, 40 do if bear(s):find(pat) then return true end end
   return false
@@ -111,17 +111,20 @@ check("lets + verb", az("lets go"):find("[Ll]et's go") == nil and ns.Normalize("
 
 -- shorthand repair: each voice renders the fixed text in its own style
 local function sp(k, l, s) return E.Speak(k, l, s, 255, { ic = true }) end
-check("im -> I am (orc)", sp("orc", "normal", "im ready"):find("I am") ~= nil, sp("orc", "normal", "im ready"))
-check("dont fixed", not sp("orc", "normal", "i dont know"):find("dont"))
-check("lone i capital", not sp("tauren", "normal", "i walk"):find("%f[%a]i%f[%A]"))
-check("elongation", not sp("orc", "normal", "hellooooo friend"):find("ooo"))
-check("cuz -> because", sp("orc", "normal", "run cuz fire"):lower():find("because") ~= nil)
-check("life dictionary", sp("orc", "normal", "my phone and my car"):find("speaking stone") ~= nil)
-check("texting dictionary", not sp("orc", "normal", "omg tbh"):lower():find("omg"))
-check("gaming dictionary", sp("orc", "normal", "we wiped on the boss"):find("fell as one") ~= nil)
+-- "im ready" is deliberately not used here: it's an exact match for the "ready" everyday
+-- group's whole-clause trigger ("i am ready"), so it always resolves to one of Orc's canned
+-- "ready" replies (which don't include "I am") instead of exercising the plain im -> I am fix.
+check("im -> I am (orc)", sp("orc", "light", "im here"):find("I am") ~= nil, sp("orc", "light", "im here"))
+check("dont fixed", not sp("orc", "light", "i dont know"):find("dont"))
+check("lone i capital", not sp("tauren", "light", "i walk"):find("%f[%a]i%f[%A]"))
+check("elongation", not sp("orc", "light", "hellooooo friend"):find("ooo"))
+check("cuz -> because", sp("orc", "light", "run cuz fire"):lower():find("because") ~= nil)
+check("life dictionary", sp("orc", "light", "my phone and my car"):find("speaking stone") ~= nil)
+check("texting dictionary", not sp("orc", "light", "omg tbh"):lower():find("omg"))
+check("gaming dictionary", sp("orc", "light", "we wiped on the boss"):find("fell as one") ~= nil)
 
 -- Cat
-for _, lvl in ipairs({ "normal", "thick" }) do
+for _, lvl in ipairs({ "light", "heavy" }) do
   for _ = 1, 20 do
     local out = E.Speak("cat", lvl, "Hello friend, the enemy is near!", 255, { ic = true })
     check("cat " .. lvl, #out > 0 and #out <= 255, out)
@@ -229,40 +232,40 @@ ns.GetDB().enabled = false
 check("disabled", p("hello friend", "SAY") == "hello friend")
 
 -- race vocabulary swaps (replace words, no tacked-on closers)
-check("orc dabu swap", E.Speak("orc", "normal", "I understand", 255, { ic = false }):find("^Dabu"))
-check("orc no closer", not E.Speak("orc", "normal", "we will fight", 255, { ic = true }):find("Lok'tar"))
-check("troll luck is juju", E.Speak("troll", "normal", "good luck", 255, { ic = false }):lower():find("juju"))
-check("tauren time", E.Speak("tauren", "normal", "see you tomorrow", 255, { ic = false }):find("sun rises"))
-check("skyborne feelings", E.Speak("skyborne", "normal", "that is annoying", 255, { ic = false }):find("tiresome"))
-local sp = E.Speak("skyborne", "normal", "no problem", 255, { ic = false }); check("skyborne no problem", sp:lower():find("not at all"), sp)
+check("orc dabu swap", E.Speak("orc", "light", "I understand", 255, { ic = false }):find("^Dabu"))
+check("orc no closer", not E.Speak("orc", "light", "we will fight", 255, { ic = true }):find("Lok'tar"))
+check("troll luck is juju", E.Speak("troll", "light", "good luck", 255, { ic = false }):lower():find("juju"))
+check("tauren time", E.Speak("tauren", "light", "see you tomorrow", 255, { ic = false }):find("sun rises"))
+check("skyborne feelings", E.Speak("skyborne", "light", "that is annoying", 255, { ic = false }):find("tiresome"))
+local sp = E.Speak("skyborne", "light", "no problem", 255, { ic = false }); check("skyborne no problem", sp:lower():find("not at all"), sp)
 check("a to an", E.Tidy("a idle oathbreaker and a one") == "An idle oathbreaker and a one")
-check("walrus orca", E.Speak("walrus", "normal", "the enemy is here", 255, { ic = false }):find("orca"))
-local cg = E.Speak("cat", "normal", "good luck", 255, { ic = false }); check("cat good hunting", cg:lower():find("hunting"), cg)
-local ch = E.Speak("chicken", "thick", "that is excellent", 255, { ic = false }); check("chicken no stutter in egg-cellent", not ch:find("e%-egg"), ch)
-local bt = E.Speak("bear", "normal", "thank you", 255, { ic = false }); check("bear thank", bt:find("thank cub"), bt)
+check("walrus orca", E.Speak("walrus", "light", "the enemy is here", 255, { ic = false }):find("orca"))
+local cg = E.Speak("cat", "light", "good luck", 255, { ic = false }); check("cat good hunting", cg:lower():find("hunting"), cg)
+local ch = E.Speak("chicken", "heavy", "that is excellent", 255, { ic = false }); check("chicken no stutter in egg-cellent", not ch:find("e%-egg"), ch)
+local bt = E.Speak("bear", "light", "thank you", 255, { ic = false }); check("bear thank", bt:find("thank cub"), bt)
 -- nicknames: a voice names the other playable races, never its own
-check("bear nickname orc", E.Speak("bear", "normal", "the orc is here", 255, { ic = false }):lower():find("toofman"))
-check("bear nickname undead", E.Speak("bear", "normal", "the undead walk", 255, { ic = false }):lower():find("boneman"))
-check("bear nickname blood elf", E.Speak("bear", "normal", "the blood elf ran", 255, { ic = false }):lower():find("lost elf"))
-check("orc nickname troll", E.Speak("orc", "normal", "the troll laughed", 255, { ic = false }):lower():find("juju%-boy"))
-check("walrus nickname tauren", E.Speak("walrus", "normal", "that tauren waved", 255, { ic = false }):lower():find("landwhale"))
-check("tauren keeps own race word", not E.Speak("tauren", "normal", "the tauren spoke", 255, { ic = false }):lower():find("bone%-walker"))
+check("bear nickname orc", E.Speak("bear", "light", "the orc is here", 255, { ic = false }):lower():find("toofman"))
+check("bear nickname undead", E.Speak("bear", "light", "the undead walk", 255, { ic = false }):lower():find("boneman"))
+check("bear nickname blood elf", E.Speak("bear", "light", "the blood elf ran", 255, { ic = false }):lower():find("lost elf"))
+check("orc nickname troll", E.Speak("orc", "light", "the troll laughed", 255, { ic = false }):lower():find("juju%-boy"))
+check("walrus nickname tauren", E.Speak("walrus", "light", "that tauren waved", 255, { ic = false }):lower():find("landwhale"))
+check("tauren keeps own race word", not E.Speak("tauren", "light", "the tauren spoke", 255, { ic = false }):lower():find("bone%-walker"))
 -- druid forms never capitalize
-local lb = E.Speak("bear", "normal", "Hello Friend", 255, { ic = true }); check("bear all lowercase", lb == lb:lower(), lb)
-local lc = E.Speak("cat", "thick", "Hello Friend", 255, { ic = true }); check("cat all lowercase", lc == lc:lower(), lc)
-local lw = E.Speak("walrus", "thick", "Hello Friend", 255, { ic = true }); check("walrus all lowercase", lw == lw:lower(), lw)
-local lh = E.Speak("chicken", "thick", "Hello Friend", 255, { ic = true }); check("chicken all lowercase", lh == lh:lower(), lh)
-check("race voice keeps capitals", E.Speak("orc", "normal", "Hello friend", 255, { ic = true }):find("^[A-Z]"))
+local lb = E.Speak("bear", "light", "Hello Friend", 255, { ic = true }); check("bear all lowercase", lb == lb:lower(), lb)
+local lc = E.Speak("cat", "heavy", "Hello Friend", 255, { ic = true }); check("cat all lowercase", lc == lc:lower(), lc)
+local lw = E.Speak("walrus", "heavy", "Hello Friend", 255, { ic = true }); check("walrus all lowercase", lw == lw:lower(), lw)
+local lh = E.Speak("chicken", "heavy", "Hello Friend", 255, { ic = true }); check("chicken all lowercase", lh == lh:lower(), lh)
+check("race voice keeps capitals", E.Speak("orc", "light", "Hello friend", 255, { ic = true }):find("^[A-Z]"))
 -- "how are you today" style greetings get a voice-flavored answer, not a literal translation
-check("bear how are you today", many("bear", "normal", "how are you today", "cub"))
-check("undead how are you", many("undead", "normal", "how are you", "standing") or many("undead", "normal", "how are you", "upright"))
+check("bear how are you today", many("bear", "light", "how are you today", "cub"))
+check("undead how are you", many("undead", "light", "how are you", "standing") or many("undead", "light", "how are you", "upright"))
 local dd = E.Tidy("thanks pod-mate pod-mate, orrk orrk"); check("dedupe repeats", dd == "Thanks pod-mate, orrk", dd)
 check("clause comma", E.Tidy("my apologies I am late"):find("apologies,"))
 local vc = E.Tidy("well fought friends that was mighty"); check("vocative comma", vc:find("friends, that was"), vc)
 local nv = E.Tidy("i know that is true"); check("no false comma", not nv:find(","), nv)
-local sv = E.Speak("skyborne", "thick", "if I were you I would wait", 255, { ic = false })
+local sv = E.Speak("skyborne", "heavy", "if I were you I would wait", 255, { ic = false })
 check("skyborne wait as verb", not sv:find("would one moment"), sv)
-local tc = E.Speak("troll", "thick", "I can't believe you did that", 255, { ic = false })
+local tc = E.Speak("troll", "heavy", "I can't believe you did that", 255, { ic = false })
 check("troll believe phrase intact", tc:find("b'lieve"), tc)
 
 -- greeting/intro phrase variety: each of these keys should offer exactly 5 choices per voice
@@ -318,11 +321,11 @@ end
 
 -- SavedVariables must survive an addon version upgrade: existing values are kept, new defaults are added
 do
-  RPMaxxerCharDB = { enabled = false, level = "thick", channels = { SAY = false } }
+  RPMaxxerCharDB = { enabled = false, level = "heavy", channels = { SAY = false } }
   ns.db = nil -- force GetDB() to re-run fill() against this "stale" saved table
   local d = ns.GetDB()
   check("upgrade keeps existing enabled", d.enabled == false)
-  check("upgrade keeps existing level", d.level == "thick")
+  check("upgrade keeps existing level", d.level == "heavy")
   check("upgrade keeps existing channel override", d.channels.SAY == false)
   check("upgrade backfills new channel default", d.channels.GUILD == false and d.channels.WHISPER == true)
   check("upgrade backfills channelVoice table", type(d.channelVoice) == "table")
@@ -341,13 +344,13 @@ end
 -- minimap, feedback and custom words live only in RPMaxxerDB. Pre-1.14 per-character keys left
 -- in the account table are pruned, and never seed the character table (each character starts fresh).
 do
-  RPMaxxerDB = { enabled = false, race = "troll", level = "thick", channels = { SAY = false },
+  RPMaxxerDB = { enabled = false, race = "troll", level = "heavy", channels = { SAY = false },
     channelVoice = { SAY = "bear" }, minimap = { angle = 90 } }
   RPMaxxerCharDB = nil
   ns.db, ns.accountDb = nil, nil
   local d, a = ns.GetDB(), ns.GetAccountDB()
   check("char db is its own table", d ~= a and d == RPMaxxerCharDB and a == RPMaxxerDB)
-  check("char db starts from defaults, not old account values", d.enabled == true and d.race == "auto" and d.level == "normal" and d.channels.SAY == true)
+  check("char db starts from defaults, not old account values", d.enabled == true and d.race == "auto" and d.level == "light" and d.channels.SAY == true)
   check("char db has no account-wide keys", d.minimap == nil and d.feedback == nil and d.custom == nil)
   check("account db keeps account-wide values", a.minimap.angle == 90)
   check("account db prunes stale per-character keys",
@@ -358,37 +361,37 @@ do
 end
 -- Old HordeICOnly saved tables (pre-1.15) are adopted under the RPMaxxer names
 do
-  HordeICOnlyCharDB = { level = "thick", race = "troll" }
+  HordeICOnlyCharDB = { level = "heavy", race = "troll" }
   HordeICOnlyDB = { minimap = { angle = 12 } }
   RPMaxxerDB, RPMaxxerCharDB = nil, nil
   ns.db, ns.accountDb = nil, nil
   local d, a = ns.GetDB(), ns.GetAccountDB()
-  check("migrates old char db", d.level == "thick" and d.race == "troll" and d == RPMaxxerCharDB)
+  check("migrates old char db", d.level == "heavy" and d.race == "troll" and d == RPMaxxerCharDB)
   check("migrates old account db", a.minimap.angle == 12 and a == RPMaxxerDB)
   check("old tables cleared", HordeICOnlyDB == nil and HordeICOnlyCharDB == nil)
-  RPMaxxerCharDB = { level = "normal" }
-  HordeICOnlyCharDB = { level = "thick" }
+  RPMaxxerCharDB = { level = "light" }
+  HordeICOnlyCharDB = { level = "heavy" }
   ns.db = nil
-  check("new db wins over old", ns.GetDB().level == "normal")
+  check("new db wins over old", ns.GetDB().level == "light")
   ns.db, ns.accountDb = nil, nil
   RPMaxxerDB, RPMaxxerCharDB, HordeICOnlyDB, HordeICOnlyCharDB = nil, nil, nil, nil
 end
-local to = E.Speak("orc", "thick", "I don't know anything", 255, { ic = false }); check("orc runs", to ~= nil)
-local bd = E.Speak("bear", "normal", "i need to eat", 255, { ic = false }); check("bear drops to", bd:find("need eat"), bd)
+local to = E.Speak("orc", "heavy", "I don't know anything", 255, { ic = false }); check("orc runs", to ~= nil)
+local bd = E.Speak("bear", "light", "i need to eat", 255, { ic = false }); check("bear drops to", bd:find("need eat"), bd)
 -- "what are you doing" gets a bear-flavoured phrase instead of the literal "what cub doing".
 for _ = 1, 20 do
-  local out = E.Speak("bear", "normal", "what are you doing", 255, { ic = true })
+  local out = E.Speak("bear", "light", "what are you doing", 255, { ic = true })
   check("bear what are you doing", not out:find("cub doing") and (out:find("cub do") or out:find("cub up to") or out:find("cub busy")), out)
 end
 -- Bear turns "you" and group words into "cub", so group forms of "you" must not double up.
 for _, line in ipairs({ "what are you all doing", "what are you guys doing", "all of you ready", "y'all ready" }) do
   for _ = 1, 10 do
-    local out = E.Speak("bear", "normal", line, 255, { ic = true })
+    local out = E.Speak("bear", "light", line, 255, { ic = true })
     check("bear no cub cub: " .. line, not out:find("cub cub") and out:find("cubs"), out)
   end
 end
-local ns2 = E.Speak("undead", "normal", "i'm not sure", 255, { ic = false }); check("not sure stays sensible", not ns2:find("not indeed"), ns2)
-local ct = E.Speak("cat", "thick", "i will go", 255, { ic = false }); check("cat i will reads", ct:find("deign to go"), ct)
+local ns2 = E.Speak("undead", "light", "i'm not sure", 255, { ic = false }); check("not sure stays sensible", not ns2:find("not indeed"), ns2)
+local ct = E.Speak("cat", "heavy", "i will go", 255, { ic = false }); check("cat i will reads", ct:find("deign to go"), ct)
 
 -- custom word/phrase substitutions: validation, functional category gating, export
 do
@@ -423,23 +426,23 @@ do
   -- when the custom replacement text happens to collide with another trigger word downstream
   local collideOk, collideId = ns.AddCustomWord("friend", "pal", "race")
   check("accepts collision entry", collideOk == true)
-  local collide = E.Speak("orc", "normal", "friend", 255, { ic = true })
+  local collide = E.Speak("orc", "light", "friend", 255, { ic = true })
   check("custom word survives orc's own friend->brother swap", collide:lower():find("pal") ~= nil, collide)
   check("voice swap did not re-fire on custom output", not collide:lower():find("brother"), collide)
   ns.RemoveCustomWord(collideId)
 
   -- race-category word only fires while speaking as a race voice
-  check("race word fires for orc", E.Speak("orc", "normal", "gizmo", 255, { ic = false }):lower():find("sprocket"))
-  check("race word silent for warrior", not E.Speak("warrior", "normal", "gizmo", 255, { ic = false }):lower():find("sprocket"))
+  check("race word fires for orc", E.Speak("orc", "light", "gizmo", 255, { ic = false }):lower():find("sprocket"))
+  check("race word silent for warrior", not E.Speak("warrior", "light", "gizmo", 255, { ic = false }):lower():find("sprocket"))
   -- class-category word only fires while speaking as a class voice
-  check("class word fires for warrior", E.Speak("warrior", "normal", "gizmo", 255, { ic = false }):lower():find("trinket"))
-  check("class word silent for orc", not E.Speak("orc", "normal", "gizmo", 255, { ic = false }):lower():find("trinket"))
+  check("class word fires for warrior", E.Speak("warrior", "light", "gizmo", 255, { ic = false }):lower():find("trinket"))
+  check("class word silent for orc", not E.Speak("orc", "light", "gizmo", 255, { ic = false }):lower():find("trinket"))
   -- nickname-category word only fires while speaking as a form voice
-  check("nickname word fires for bear", E.Speak("bear", "normal", "stormtalon", 255, { ic = false }):lower():find("windrider"))
-  check("nickname word silent for orc", not E.Speak("orc", "normal", "stormtalon", 255, { ic = false }):lower():find("windrider"))
+  check("nickname word fires for bear", E.Speak("bear", "light", "stormtalon", 255, { ic = false }):lower():find("windrider"))
+  check("nickname word silent for orc", not E.Speak("orc", "light", "stormtalon", 255, { ic = false }):lower():find("windrider"))
   -- other-category word fires regardless of voice
-  check("other word fires for orc", E.Speak("orc", "normal", "thingamajig", 255, { ic = false }):lower():find("contraption"))
-  check("other word fires for bear", E.Speak("bear", "normal", "thingamajig", 255, { ic = false }):lower():find("contraption"))
+  check("other word fires for orc", E.Speak("orc", "light", "thingamajig", 255, { ic = false }):lower():find("contraption"))
+  check("other word fires for bear", E.Speak("bear", "light", "thingamajig", 255, { ic = false }):lower():find("contraption"))
 
   -- ooc-category word only fires on a parenthetical line, which otherwise bypasses translation
   ns.GetDB().enabled = true
@@ -455,7 +458,7 @@ do
   check("remove existing id", ns.RemoveCustomWord(oocId) == true)
   check("remove unknown id is a no-op", ns.RemoveCustomWord(999999) == false)
   check("list shrank by one", #ns.ListCustomWords() == 4)
-  check("removed word no longer fires", not E.Speak("orc", "normal", "floob", 255, { ic = false }):lower():find("glorp"))
+  check("removed word no longer fires", not E.Speak("orc", "light", "floob", 255, { ic = false }):lower():find("glorp"))
 
   local exp = ns.BuildExport()
   check("export includes custom words", exp:find("\nc race | gizmo | sprocket%-bit"), exp)
@@ -498,42 +501,42 @@ end
 -- never a guess about who else is in the sentence.
 do
   UnitSex = function() return 2 end -- male
-  local male = E.Speak("orc", "normal", "You are a good friend.", 255, { ic = false })
+  local male = E.Speak("orc", "light", "You are a good friend.", 255, { ic = false })
   check("orc male friend -> brother", male:find("brother"), male)
-  local maleWarrior = E.Speak("warrior", "normal", "You are a good friend.", 255, { ic = false })
+  local maleWarrior = E.Speak("warrior", "light", "You are a good friend.", 255, { ic = false })
   check("warrior male friend -> shield-brother", maleWarrior:find("shield%-brother"), maleWarrior)
 
   UnitSex = function() return 3 end -- female
-  local female = E.Speak("orc", "normal", "You are a good friend.", 255, { ic = false })
+  local female = E.Speak("orc", "light", "You are a good friend.", 255, { ic = false })
   check("orc female friend -> sister", female:find("sister"), female)
-  local femaleWarrior = E.Speak("warrior", "normal", "You are a good friend.", 255, { ic = false })
+  local femaleWarrior = E.Speak("warrior", "light", "You are a good friend.", 255, { ic = false })
   check("warrior female friend -> shield-sister", femaleWarrior:find("shield%-sister"), femaleWarrior)
 
   -- Orc thick level neutralizes to "clanmate" regardless of gender; both must still work.
   UnitSex = function() return 2 end
-  local maleThick = E.Speak("orc", "thick", "You are a good friend.", 255, { ic = false })
+  local maleThick = E.Speak("orc", "heavy", "You are a good friend.", 255, { ic = false })
   check("orc male thick friend -> clanmate", maleThick:lower():find("clanmate"), maleThick)
   UnitSex = function() return 3 end
-  local femaleThick = E.Speak("orc", "thick", "You are a good friend.", 255, { ic = false })
+  local femaleThick = E.Speak("orc", "heavy", "You are a good friend.", 255, { ic = false })
   check("orc female thick friend -> clanmate", femaleThick:lower():find("clanmate"), femaleThick)
 
   -- Settings' Gender dropdown overrides the detected UnitSex value either way.
   UnitSex = function() return 2 end -- character is male...
   ns.GetDB().gender = "female" -- ...but the player picked female in settings
-  local overridden = E.Speak("orc", "normal", "You are a good friend.", 255, { ic = false })
+  local overridden = E.Speak("orc", "light", "You are a good friend.", 255, { ic = false })
   check("gender override beats UnitSex", overridden:find("sister"), overridden)
   ns.GetDB().gender = "male"
-  local overridden2 = E.Speak("orc", "normal", "You are a good friend.", 255, { ic = false })
+  local overridden2 = E.Speak("orc", "light", "You are a good friend.", 255, { ic = false })
   check("gender override works the other way too", overridden2:find("brother"), overridden2)
   ns.GetDB().gender = "auto" -- restore default for any later test
 
   -- Neutral (they/them) is a settings-only pick; UnitSex never reports it on its own.
   ns.GetDB().gender = "neutral"
-  local neutral = E.Speak("orc", "normal", "You are a good friend.", 255, { ic = false })
+  local neutral = E.Speak("orc", "light", "You are a good friend.", 255, { ic = false })
   check("orc neutral friend -> sibling", neutral:find("sibling"), neutral)
-  local neutralWarrior = E.Speak("warrior", "normal", "You are a good friend.", 255, { ic = false })
+  local neutralWarrior = E.Speak("warrior", "light", "You are a good friend.", 255, { ic = false })
   check("warrior neutral friend -> shield-sibling", neutralWarrior:find("shield%-sibling"), neutralWarrior)
-  local neutralThick = E.Speak("orc", "thick", "You are a good friend.", 255, { ic = false })
+  local neutralThick = E.Speak("orc", "heavy", "You are a good friend.", 255, { ic = false })
   check("orc neutral thick friend -> clanmate", neutralThick:lower():find("clanmate"), neutralThick)
   ns.GetDB().gender = "auto" -- restore default for any later test
 
@@ -544,7 +547,7 @@ end
 -- Everyday replies (E.Everyday): short chat phrases come out in the voice's idiom, including the
 -- lexicon's neutral forms (ty -> thanks, brb -> back shortly, gg -> well fought)
 do
-  local function says(voice, text, ic) return E.Speak(voice, "normal", text, 255, { ic = ic ~= false }) end
+  local function says(voice, text, ic) return E.Speak(voice, "light", text, 255, { ic = ic ~= false }) end
   for _ = 1, 10 do
     local t = says("troll", "sure"); check("troll sure: " .. t, t:lower():find("mon", 1, true) ~= nil)
     t = says("troll", "brb"); check("troll brb: " .. t, t:lower():find("mon", 1, true) ~= nil)
@@ -582,15 +585,15 @@ do
   -- a layered personality supplies the everyday remark, then the base voice accents it
   local seen = {}
   for _ = 1, 30 do
-    local t = E.Speak("troll", "normal", "ok", 255, { ic = true, personality = "gloomy" })
+    local t = E.Speak("troll", "light", "ok", 255, { ic = true, personality = "gloomy" })
     seen[t] = true
   end
   local plain = {}
-  for _ = 1, 30 do plain[E.Speak("troll", "normal", "ok", 255, { ic = true })] = true end
+  for _ = 1, 30 do plain[E.Speak("troll", "light", "ok", 255, { ic = true })] = true end
   local differs = false
   for t in pairs(seen) do if not plain[t] then differs = true end end
   check("gloomy overlay colours troll ok", differs)
-  local sentence = E.Speak("troll", "normal", "I think it is ok to wait here", 255, { ic = false, personality = "gloomy" })
+  local sentence = E.Speak("troll", "light", "I think it is ok to wait here", 255, { ic = false, personality = "gloomy" })
   check("gloomy overlay leaves mid-sentence ok alone: " .. sentence, sentence:lower():find("irie") or sentence:lower():find("ok") or sentence:lower():find("fine"))
 end
 
@@ -599,17 +602,17 @@ do
   local function say(voice, level, text, personality)
     return E.Speak(voice, level, text, 255, { ic = false, personality = personality })
   end
-  local out = say("cold", "normal", "that was really amazing! I love it so much!")
+  local out = say("cold", "light", "that was really amazing! I love it so much!")
   check("cold drops exclamation", not out:find("!"), out)
   check("cold strips filler and warmth", not out:lower():find("really") and not out:lower():find("amazing") and not out:lower():find("love"), out)
-  local long = say("cold", "thick", "we should head over to the dungeon entrance before the others arrive there and start without us")
+  local long = say("cold", "heavy", "we should head over to the dungeon entrance before the others arrive there and start without us")
   local n = 0
   for _ in long:gmatch("%S+") do n = n + 1 end
   check("cold thick truncates with ellipsis", n <= 11 and long:find("%.%.%.$"), long)
-  check("cold overlay strips exclamation", not say("orc", "normal", "for the horde!", "cold"):find("!"))
-  local w = say("warm", "normal", "shut up and give me the loot, idiot.")
+  check("cold overlay strips exclamation", not say("orc", "light", "for the horde!", "cold"):find("!"))
+  local w = say("warm", "light", "shut up and give me the loot, idiot.")
   check("warm softens orders and insults", w:lower():find("hush") and w:lower():find("could i have") and w:lower():find("silly goose"), w)
-  local wt = say("warm", "thick", "I need a heal, friend.")
+  local wt = say("warm", "heavy", "I need a heal, friend.")
   check("warm thick dear heart", wt:lower():find("dear heart") and wt:lower():find("grateful"), wt)
   for _, k in ipairs({ "warm", "cold" }) do
     check(k .. " registered as personality", ns.voices[k].kind == "personality" and ns.voices[k].everyday ~= nil)
@@ -670,7 +673,7 @@ end
 
 -- Greetings come out in each voice's own idiom instead of the lexicon's generic "greetings"/"ho"/"farewell"
 do
-  local function says(voice, text) return E.Speak(voice, "normal", text, 255, { ic = true }) end
+  local function says(voice, text) return E.Speak(voice, "light", text, 255, { ic = true }) end
   for _ = 1, 10 do
     local t = says("troll", "hello"); check("troll hello is troll-ish: " .. t, t:lower():find("mon", 1, true) ~= nil)
     t = says("troll", "hey"); check("troll hey not bare ho: " .. t, t:lower():find("mon", 1, true) ~= nil)
@@ -685,9 +688,9 @@ do
       check(v .. " hello not bare generic: " .. t, t ~= "greetings" and t ~= "ho" and t ~= "hail")
     end
   end
-  local b = E.Speak("bear", "normal", "hello", 255, { ic = true, name = "Grom" })
+  local b = E.Speak("bear", "light", "hello", 255, { ic = true, name = "Grom" })
   check("bear hello is bearish: " .. b, b:find("hello") or b:find("rawr"))
-  b = E.Speak("bear", "normal", "bye", 255, { ic = true, name = "Grom" })
+  b = E.Speak("bear", "light", "bye", 255, { ic = true, name = "Grom" })
   check("bear bye not farewell: " .. b, not b:find("farewell"))
 end
 
@@ -696,20 +699,20 @@ end
 -- lowercasing the standalone pronoun "I" into a stray "i".
 do
   math.randomseed(7)
-  local warriorAm = E.Speak("warrior", "thick", "I am about to quit.", 255, { ic = false })
+  local warriorAm = E.Speak("warrior", "heavy", "I am about to quit.", 255, { ic = false })
   check("warrior keeps am: " .. warriorAm, warriorAm:find("I'm") ~= nil, warriorAm)
-  local aggroAm = E.Speak("aggressive", "thick", "I am about to quit.", 255, { ic = false })
+  local aggroAm = E.Speak("aggressive", "heavy", "I am about to quit.", 255, { ic = false })
   check("aggressive keeps am: " .. aggroAm, aggroAm:find("I'm") ~= nil, aggroAm)
 
-  local humanHorde = E.Speak("human", "thick", "I hate the horde.", 255, { ic = false })
+  local humanHorde = E.Speak("human", "heavy", "I hate the horde.", 255, { ic = false })
   check("human no doubled article: " .. humanHorde, not humanHorde:lower():find("the the horde"), humanHorde)
   check("human horde still capitalized: " .. humanHorde, humanHorde:find("the Horde") ~= nil, humanHorde)
-  local nightelfHorde = E.Speak("nightelf", "thick", "I hate the horde.", 255, { ic = false })
+  local nightelfHorde = E.Speak("nightelf", "heavy", "I hate the horde.", 255, { ic = false })
   check("nightelf no doubled article: " .. nightelfHorde, not nightelfHorde:lower():find("the the horde"), nightelfHorde)
 
   local sawPreface = false
   for _ = 1, 200 do
-    local out = E.Speak("paladin", "thick", "I will heal you.", 255, { ic = false, extras = true })
+    local out = E.Speak("paladin", "heavy", "I will heal you.", 255, { ic = false, extras = true })
     if out:find("^By the Light, ") then
       sawPreface = true
       check("paladin preface keeps capital I: " .. out, out:find("^By the Light, I ") ~= nil, out)
@@ -722,12 +725,12 @@ end
 -- whoever the line is actually for (a whisper target or current player /target), and is left
 -- alone (today's "lad"-by-default wording) when that isn't known.
 do
-  local unknown = E.Speak("dwarf", "thick", "Hello there, friend.", 255, { ic = false })
+  local unknown = E.Speak("dwarf", "heavy", "Hello there, friend.", 255, { ic = false })
   check("dwarf defaults to lad with no known target: " .. unknown, unknown:lower():find("lad") ~= nil, unknown)
-  local female = E.Speak("dwarf", "thick", "Hello there, friend.", 255, { ic = false, targetGender = "female" })
+  local female = E.Speak("dwarf", "heavy", "Hello there, friend.", 255, { ic = false, targetGender = "female" })
   check("dwarf says lass for a known female target: " .. female, female:lower():find("lass") ~= nil, female)
   check("dwarf drops lad for a known female target: " .. female, not female:lower():find("%f[%a]lad%f[%A]"), female)
-  local male = E.Speak("dwarf", "thick", "Hello there, friend.", 255, { ic = false, targetGender = "male" })
+  local male = E.Speak("dwarf", "heavy", "Hello there, friend.", 255, { ic = false, targetGender = "male" })
   check("dwarf still says lad for a known male target: " .. male, male:lower():find("lad") ~= nil, male)
 
   check("ns.TargetGender nil with nothing to go on", ns.TargetGender() == nil)
@@ -741,6 +744,14 @@ do
   UnitIsPlayer = function() return false end
   check("ns.TargetGender ignores a non-player /target", ns.TargetGender() == nil)
   UnitExists, UnitIsPlayer, UnitSex = nil, nil, function() return 2 end -- restore defaults for any later test
+
+  -- Gendered address is now resolved for every channel (not just whispers), so a SAY/EMOTE/party
+  -- line with no real player targeted - the overwhelming common case - must still translate
+  -- cleanly instead of erroring, exactly like it always did before this was widened.
+  local say = ns.ProcessInput("hello friend", "SAY")
+  check("SAY with no target doesn't error and still translates: " .. tostring(say), type(say) == "string" and say ~= "", say)
+  local emote = ns.ProcessInput("hello friend", "EMOTE")
+  check("EMOTE with no target doesn't error: " .. tostring(emote), type(emote) == "string", emote)
 end
 
 -- Every race/class/form voice (not just Dwarf) now carries its own gendered term of address,
@@ -756,18 +767,18 @@ do
   check("E.AddressForTarget leaves text alone with an unknown target gender",
     E.AddressForTarget("brother", nil, { female = { brother = "sister" } }) == "brother")
 
-  local taurenF = E.Speak("tauren", "normal", "brother", 255, { ic = false, targetGender = "female" })
+  local taurenF = E.Speak("tauren", "light", "brother", 255, { ic = false, targetGender = "female" })
   check("tauren swaps brother -> sister for a known female target: " .. taurenF, taurenF:lower():find("sister") ~= nil, taurenF)
-  local mageM = E.Speak("mage", "normal", "madam", 255, { ic = false, targetGender = "male" })
+  local mageM = E.Speak("mage", "light", "madam", 255, { ic = false, targetGender = "male" })
   check("mage swaps madam -> sir for a known male target: " .. mageM, mageM:lower():find("%f[%a]sir%f[%A]") ~= nil, mageM)
-  local trollF = E.Speak("troll", "normal", "bruddah", 255, { ic = false, targetGender = "female" })
+  local trollF = E.Speak("troll", "light", "bruddah", 255, { ic = false, targetGender = "female" })
   check("troll swaps bruddah -> sistah for a known female target: " .. trollF, trollF:lower():find("sistah") ~= nil, trollF)
 end
 
 -- "Lag" is translated the same consistent, RP-friendly way everywhere (no in-game jargon),
 -- regardless of which lexicon bucket a line's other words happen to come from.
 do
-  local out = E.Speak("human", "normal", "the lag is killing me", 255, { ic = true })
+  local out = E.Speak("human", "light", "the lag is killing me", 255, { ic = true })
   check("lag becomes turbulence: " .. out, out:lower():find("turbulence") ~= nil, out)
   check("lag wording never leaks through: " .. out, not out:lower():find("%f[%a]lag%f[%A]"), out)
 end

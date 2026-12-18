@@ -147,14 +147,14 @@ local genderSwaps = {
 }
 
 ns.RegisterVoice({
-  key = "cat", label = "Cat form", kind = "form", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
+  key = "cat", label = "Cat form", kind = "form", raceTokens = {}, levels = { "light", "heavy" }, allLower = true,
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     -- Nicknames run first so a multi-word race name (e.g. "night elf") is locked in before any
     -- of Cat's own single-word swaps below (e.g. "night" -> "prowling hour") can break it up.
     local s = E.Apply(text, E.Nicknames("cat"))
     s = E.Apply(s, normal)
-    local isThick = level == "thick"
+    local isThick = level == "heavy"
     if isThick then s = E.Apply(s, thick) end
     s = E.MapWords(s, function(w) return (isThick and drag(w)) or roll(w, isThick and 0.4 or 0.05) end)
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end

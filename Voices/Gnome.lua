@@ -125,17 +125,17 @@ local genderSwaps = {
 }
 
 ns.RegisterVoice({
-  key = "gnome", label = "Gnome", kind = "race", raceTokens = { "Gnome", "Mechagnome" }, faction = "Alliance", levels = { "normal", "thick" },
+  key = "gnome", label = "Gnome", kind = "race", raceTokens = { "Gnome", "Mechagnome" }, faction = "Alliance", levels = { "light", "heavy" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = text
     -- Nicknames run first so race-name words aren't shadowed by Gnome's own single-word swaps.
     s = E.Apply(s, E.Nicknames("gnome"))
-    if level == "thick" then s = E.Apply(s, thick) end
+    if level == "heavy" then s = E.Apply(s, thick) end
     s = E.Apply(s, normal)
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
-    if ctx.extras and level == "thick" and math.random() < 0.2 then s = E.Pick(openers) .. " " .. s end
+    if ctx.extras and level == "heavy" and math.random() < 0.2 then s = E.Pick(openers) .. " " .. s end
     if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,

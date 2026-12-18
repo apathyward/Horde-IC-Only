@@ -130,7 +130,7 @@ local function applyTone(s, kind, level, ctx)
     if not s:find("^I%f[%A]") then s = s:gsub("^%u", string.lower) end
     s = E.Pick(openers) .. " " .. s
   end
-  if ctx.extras and level == "thick" and kind ~= "question" and math.random() < 0.2 then
+  if ctx.extras and level == "heavy" and kind ~= "question" and math.random() < 0.2 then
     s = s:gsub("%s*$", "")
     if not s:find("[%.!%?]$") then s = s .. "." end
     s = s .. " " .. E.Pick(reassurance)
@@ -139,14 +139,14 @@ local function applyTone(s, kind, level, ctx)
 end
 
 ns.RegisterVoice({
-  key = "warm", label = "Warm", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  key = "warm", label = "Warm", kind = "personality", raceTokens = {}, levels = { "light", "heavy" },
   everyday = E.Compile(E.Everyday(everyday)),
   disclaimer = "Warm rewrites your message to be gentle and encouraging as your main voice - orders become requests and sharp words soften, so check the preview if you need to be blunt. Layered on top of a race/class voice, it only adds kind leads/tails and the occasional reassurance.",
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, normal)
     s = E.Apply(s, E.Nicknames("warm"))
-    if level == "thick" then s = E.Apply(s, thick) end
+    if level == "heavy" then s = E.Apply(s, thick) end
     s = applyTone(s, kind, level, ctx)
     return E.Tidy(s)
   end,

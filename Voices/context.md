@@ -11,12 +11,14 @@ Warm, Cold). Every file registers itself with the shared engine in `Loom/Loom.lu
   `_tails` suffix phrases, etc.) consumed by `E.Everyday` for one-word/short chat triggers. Entries
   can be a plain string, an array of random choices, or (for gender-dependent wording like
   "brother"/"sister"/"sibling") a function called with no args that reads `ns.PlayerGender()`.
-- `normal` / `thick` rule tables: ordered `{ from, to }` pairs compiled once via `E.Compile` and
-  applied via `E.Apply`. "Normal" is light flavoring; "thick" is heavier accent/grammar rewriting
-  (dropped helper verbs, phonetic spelling, etc.). Put a longer/more-specific multi-word rule
-  *before* (so it's checked ahead of) a shorter rule that's a substring of it — `E.Compile` buckets
-  by first word, so `{"the horde", ...}` and `{"horde", ...}` don't fight as long as the longer one
-  is a genuine separate rule (see Human.lua/NightElf.lua for the "the Horde" double-article fix).
+- `normal` / `thick` rule tables (variable names only - the two levels a voice actually reports to
+  the engine are the string keys `"light"` and `"heavy"`, checked as `level == "heavy"`): ordered
+  `{ from, to }` pairs compiled once via `E.Compile` and applied via `E.Apply`. "Light" is light
+  flavoring; "heavy" is heavier accent/grammar rewriting (dropped helper verbs, phonetic spelling,
+  etc.). Put a longer/more-specific multi-word rule *before* (so it's checked ahead of) a shorter
+  rule that's a substring of it — `E.Compile` buckets by first word, so `{"the horde", ...}` and
+  `{"horde", ...}` don't fight as long as the longer one is a genuine separate rule (see
+  Human.lua/NightElf.lua for the "the Horde" double-article fix).
 - `translate(s, level, ctx)` function: the entry point `Loom/Loom.lua` calls. Runs lexicon fixes,
   then the voice's own rule table, then any voice-specific post-processing (preface lines, case
   fixups, etc.).

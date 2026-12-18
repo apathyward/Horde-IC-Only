@@ -120,19 +120,19 @@ local sentenceStyles = {
 }
 
 ns.RegisterVoice({
-  key = "warrior", label = "Warrior", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
+  key = "warrior", label = "Warrior", kind = "class", raceTokens = {}, levels = { "light", "heavy" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("warrior"))
-    if level == "thick" then
+    if level == "heavy" then
       s = E.Apply(s, thick)
       s = s:gsub("%.$", "!")
     end
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
-    if ctx.extras and math.random() < (level == "thick" and 0.15 or 0.03) then
+    if ctx.extras and math.random() < (level == "heavy" and 0.15 or 0.03) then
       s = E.Pick(openers) .. " " .. s
     end
     return s

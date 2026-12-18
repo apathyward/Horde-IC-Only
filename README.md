@@ -20,14 +20,14 @@ Your race is detected automatically, so there's nothing to set up — just talk.
 
 Every voice has its own vocabulary and grammar, and reacts differently depending on whether you asked a question, gave a command, made a suggestion, or shouted something.
 
-**Races** (normal and thick accent, picked automatically from your character; the menus only list your own faction's races, plus Skyborne Elf, which both factions can play):
+**Races** (light and heavy accent, picked automatically from your character; the menus only list your own faction's races, plus Skyborne Elf, which both factions can play):
 
 Horde:
 - **Orc** — "me" speech, clipped commands. "okay" → "dabu"
 - **Troll** — patois, double negatives ("don't know nuttin'"). "luck" → "juju"
 - **Tauren** — formal, long pauses. "tomorrow" → "when the sun rises again"
 - **Skyborne Elf** — no contractions, dramatic phrasing. "annoying" → "tiresome"
-- **Undead** — three accents: normal (locked jaw), thick ("Gutterspeak", clicks and clacks — invented for this addon, not real lore), and apothecary (Royal Apothecary Society)
+- **Undead** — three accents: light (locked jaw), heavy ("Gutterspeak", clicks and clacks — invented for this addon, not real lore), and apothecary (Royal Apothecary Society)
 
 Alliance:
 - **Human** — Stormwind courtesy, "aye"/"nay", "Light be with you". "tomorrow" → "on the morrow"
@@ -53,7 +53,7 @@ The Thalassian (Skyborne) phrases are from memory and unchecked.
 - **Chaotic** ⚠️ — manic glee, bursts of laughter, treats everything like a joke; rewrites heavily
 - **Paranoid** ⚠️ — convinced someone's always listening; rewrites heavily
 - **Warm** ⚠️ — kind and patient: orders become requests, insults soften to teasing, and there's always a word of reassurance; rewrites heavily
-- **Cold** ⚠️ — clipped and unbothered: filler, flattery and exclamation marks are cut, short remarks shrink to a word or to "...", and thick cuts long lines short; rewrites heavily
+- **Cold** ⚠️ — clipped and unbothered: filler, flattery and exclamation marks are cut, short remarks shrink to a word or to "...", and heavy cuts long lines short; rewrites heavily
 
 ⚠️ Every personality dramatically changes what you typed, not just the flavor text — the settings UI marks them "(dramatic rewrite)" wherever you pick a voice, as a reminder to check the preview before you send. Picked as the global **Personality overlay** instead (layered on a race/class/form), the effect is much lighter: it only adds openers, leads/tails and punctuation shifts, never its own vocabulary, so the race/class/form voice's words stay intact.
 
@@ -78,7 +78,7 @@ Type what you want replaced and what to replace it with, then pick where it appl
 |---|---|
 | `/rpmaxxer on` / `off` / `status` / `help` | Turn the addon on/off, or check status |
 | `/rpmaxxer race <auto\|orc\|troll\|tauren\|undead\|skyborne\|human\|dwarf\|gnome\|nightelf\|bear\|cat\|walrus\|chicken>` | Set your race/form accent |
-| `/rpmaxxer level <normal\|thick\|apothecary>` | Set accent strength |
+| `/rpmaxxer level <light\|heavy\|apothecary>` | Set accent strength |
 | `/rpmaxxer channel <say\|yell\|party\|raid\|guild\|officer\|whisper\|instance\|emote\|1-10> [on\|off]` | Toggle a channel |
 | `/rpmaxxer voice <channel> <auto\|race\|voice>` | Set a channel's voice (channel `1`–`10` also works) |
 | `/rpmaxxer forms [on\|off]` | Toggle automatic form voices |

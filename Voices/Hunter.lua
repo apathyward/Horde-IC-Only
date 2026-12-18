@@ -123,16 +123,16 @@ local genderSwaps = {
 }
 
 ns.RegisterVoice({
-  key = "hunter", label = "Hunter", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
+  key = "hunter", label = "Hunter", kind = "class", raceTokens = {}, levels = { "light", "heavy" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("hunter"))
-    if level == "thick" then
+    if level == "heavy" then
       s = E.Apply(s, thick)
     end
-    if ctx.extras then s = terse(s, level == "thick" and 0.25 or 0.05) end
+    if ctx.extras then s = terse(s, level == "heavy" and 0.25 or 0.05) end
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end

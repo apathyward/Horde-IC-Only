@@ -123,17 +123,17 @@ local sentenceStyles = {
 }
 
 ns.RegisterVoice({
-  key = "human", label = "Human", kind = "race", raceTokens = { "Human", "KulTiran" }, faction = "Alliance", levels = { "normal", "thick" },
+  key = "human", label = "Human", kind = "race", raceTokens = { "Human", "KulTiran" }, faction = "Alliance", levels = { "light", "heavy" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = text
     -- Nicknames run first so race-name words aren't shadowed by Human's own single-word swaps.
     s = E.Apply(s, E.Nicknames("human"))
-    if level == "thick" then s = E.Apply(s, thick) end
+    if level == "heavy" then s = E.Apply(s, thick) end
     s = E.Apply(s, normal)
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
-    if ctx.extras and level == "thick" and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end
+    if ctx.extras and level == "heavy" and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end
     return s
   end,
 })

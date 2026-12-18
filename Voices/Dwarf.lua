@@ -7,7 +7,7 @@ local E = ns.Loom
 -- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
 local everyday = {
   _tails = { ", lad", ", by me beard" },
-  yes = { "Aye", "Aye, lad", "Och aye", "That I will" },
+  yes = { "Aye", "Aye, lad", "Och aye", "Aye, that I will" },
   no = { "Nae", "Nae, lad", "Not on yer life" },
   ok = { "Aye, fine", "Right ye are", "Fair enough" },
   nice = { "Grand", "Braw", "Now that's a fine thing", "Bonnie" },
@@ -144,18 +144,18 @@ local genderSwaps = {
 }
 
 ns.RegisterVoice({
-  key = "dwarf", label = "Dwarf", kind = "race", raceTokens = { "Dwarf", "DarkIronDwarf", "EarthenDwarf" }, faction = "Alliance", levels = { "normal", "thick" },
+  key = "dwarf", label = "Dwarf", kind = "race", raceTokens = { "Dwarf", "DarkIronDwarf", "EarthenDwarf" }, faction = "Alliance", levels = { "light", "heavy" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = text
     -- Nicknames run first so race-name words aren't shadowed by Dwarf's own single-word swaps.
     s = E.Apply(s, E.Nicknames("dwarf"))
-    if level == "thick" then s = E.Apply(s, thick) end
+    if level == "heavy" then s = E.Apply(s, thick) end
     s = E.Apply(s, normal)
     s = E.MapWords(s, dropGs)
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
-    if ctx.extras and level == "thick" and math.random() < 0.2 then s = E.Pick(openers) .. " " .. s end
+    if ctx.extras and level == "heavy" and math.random() < 0.2 then s = E.Pick(openers) .. " " .. s end
     if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,

@@ -113,16 +113,16 @@ local genderSwaps = {
 }
 
 ns.RegisterVoice({
-  key = "rogue", label = "Rogue", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
+  key = "rogue", label = "Rogue", kind = "class", raceTokens = {}, levels = { "light", "heavy" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)
     s = E.Apply(s, normal)
     s = E.Apply(s, E.Nicknames("rogue"))
-    if level == "thick" then
+    if level == "heavy" then
       s = E.Apply(s, thick)
     end
-    if ctx.extras and E.EndsWithMark(s) and math.random() < (level == "thick" and 0.2 or 0.04) then
+    if ctx.extras and E.EndsWithMark(s) and math.random() < (level == "heavy" and 0.2 or 0.04) then
       s = s:gsub("[%.!%?]$", "...")
     end
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end

@@ -8,7 +8,7 @@ local _, ns = ...
 local E = ns.Loom
 
 local charDefaults = {
-  enabled = true, ic = true, forms = true, race = "auto", level = "normal", personality = "none", gender = "auto",
+  enabled = true, ic = true, forms = true, race = "auto", level = "light", personality = "none", gender = "auto",
   channels = { SAY = true, YELL = true, PARTY = true, RAID = true, GUILD = false, OFFICER = false,
     WHISPER = true, INSTANCE_CHAT = true, EMOTE = false,
     -- numbered channels (/1 to /10): General, Trade and so on are on, the rest (such as an OOC channel) are off
@@ -49,6 +49,10 @@ function ns.GetDB()
     -- RPMaxxer was named HordeICOnly before 1.15.0: adopt that saved table on first load.
     RPMaxxerCharDB = RPMaxxerCharDB or HordeICOnlyCharDB or {}
     HordeICOnlyCharDB = nil
+    -- Accent levels were renamed "normal"/"thick" -> "light"/"heavy": carry over anyone's
+    -- existing pick (apothecary, Undead's third level, is unaffected).
+    if RPMaxxerCharDB.level == "normal" then RPMaxxerCharDB.level = "light"
+    elseif RPMaxxerCharDB.level == "thick" then RPMaxxerCharDB.level = "heavy" end
     fill(RPMaxxerCharDB, charDefaults)
     -- Sarcastic was replaced by Chaotic (1.12.0): carry over anyone's existing pick.
     renameVoiceKey(RPMaxxerCharDB, "sarcastic", "chaotic")
@@ -217,7 +221,7 @@ end
 function ns.ActiveLevel(voice)
   local lvl = ns.GetDB().level
   if voice and E.LevelValid(voice, lvl) then return lvl end
-  return "normal"
+  return "light"
 end
 
 -- Global personality overlay for a channel, or nil if none should apply. Returns nil when no

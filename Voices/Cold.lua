@@ -71,7 +71,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "how are you today", { "fine", "I'm fine. You?", "fine. Next", "alive", "fine, as always" } },
   { "how are you doing", { "fine", "I'm fine. You?", "fine. Next", "alive", "fine, as always" } },
   { "how's it going", { "fine", "it goes", "fine. Next", "alive", "fine, as always" } },
-  { "what's up", { "nothing", "speak", "what", "nothing. You?", "what is it" } }, { "what news", "speak" }, { "how fare you", "fine" },
+  { "what's up", { "nothing", "speak", "what", "nothing. You?", "what is it" } }, { "what is up", { "nothing", "speak", "what", "nothing. You?", "what is it" } }, { "what news", "speak" }, { "how fare you", "fine" },
   { "nice to meet you", { "mm", "noted", "we've met now", "sure", "fine" } }, { "pleased to meet you", { "mm", "noted", "we've met now", "sure", "fine" } },
   { "my name is", { "I'm", "name's", "call me", "I'm called", "it's" } },
   -- filler goes
@@ -101,7 +101,10 @@ local function applyTone(s, kind, level, ctx)
   s = s:gsub("!+", ".")
   s = s:gsub("%?%?+", "?")
   s = s:gsub("%.%.%.%.+", "...")
-  if level == "thick" then
+  -- a trailed-off "..." reaction reads better without the comma the rest of the line still
+  -- carries ("..., nice mount" -> "... nice mount"), since the ellipsis already does the pause's job.
+  s = s:gsub("^(%.%.%.),%s*", "%1 ")
+  if level == "heavy" then
     local words, cut = {}, false
     for w in s:gmatch("%S+") do
       if #words >= maxWordsThick then cut = true; break end
@@ -111,14 +114,14 @@ local function applyTone(s, kind, level, ctx)
     -- a short remark sometimes gets nothing but silence back
     if ctx.extras and #words <= 3 and kind ~= "question" and math.random() < 0.2 then s = "..." end
   end
-  if ctx.extras and level == "thick" and kind == "exclamation" and math.random() < 0.3 then
+  if ctx.extras and level == "heavy" and kind == "exclamation" and math.random() < 0.3 then
     s = s:gsub("[%.]*$", "") .. ". That is all."
   end
   return s
 end
 
 ns.RegisterVoice({
-  key = "cold", label = "Cold", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  key = "cold", label = "Cold", kind = "personality", raceTokens = {}, levels = { "light", "heavy" },
   everyday = E.Compile(E.Everyday(everyday)),
   disclaimer = "Cold cuts your message down - filler, warmth and exclamation marks are removed and short remarks shrink to a word or to \"...\" - so check the preview before anything that needs to land gently. Layered on top of a race/class voice, it only strips exclamation marks and (in thick) trims long lines.",
   translate = function(text, level, ctx)

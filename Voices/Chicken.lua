@@ -137,10 +137,10 @@ local genderSwaps = {
 }
 
 ns.RegisterVoice({
-  key = "chicken", label = "Chicken (travel form)", kind = "form", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
+  key = "chicken", label = "Chicken (travel form)", kind = "form", raceTokens = {}, levels = { "light", "heavy" }, allLower = true,
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
-    local isThick = level == "thick"
+    local isThick = level == "heavy"
     -- Nicknames run first so a multi-word race name (e.g. "night elf") is locked in before any
     -- of Chicken's own single-word swaps below (e.g. "night" -> "roosting time") can break it up.
     local s = E.Apply(text, E.Nicknames("chicken"))
