@@ -132,7 +132,7 @@ ns.RegisterVoice({
     end
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
-    if ctx.extras and level == "thick" and math.random() < 0.15 then
+    if ctx.extras and math.random() < (level == "thick" and 0.15 or 0.03) then
       s = E.Pick(openers) .. " " .. s
     end
     return s
