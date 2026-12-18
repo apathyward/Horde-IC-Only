@@ -9,6 +9,8 @@ local E = ns.Loom
 
 local charDefaults = {
   enabled = true, ic = true, forms = true, race = "auto", level = "light", personality = "none", gender = "auto",
+  -- OOC-gloss WoW racial sayings ("Lok'tar ogar") with a plain-English aside right after them.
+  racialGloss = false,
   channels = { SAY = true, YELL = true, PARTY = true, RAID = true, GUILD = false, OFFICER = false,
     WHISPER = true, INSTANCE_CHAT = true, EMOTE = false,
     -- numbered channels (/1 to /10): General, Trade and so on are on, the rest (such as an OOC channel) are off

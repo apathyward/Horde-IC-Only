@@ -400,6 +400,47 @@ function E.EndsWithMark(s)
   return s:find("[%.!%?][\"']?$") ~= nil
 end
 
+---------------------------------------------------------------------------
+-- Racial saying OOC gloss: when the player opts in (Data/Settings.lua's d.racialGloss),
+-- an in-universe phrase like "Lok'tar ogar" gets a plain-English aside in parentheses right
+-- after it - "Lok'tar ogar (victory or death)!" - and the rest of the line continues normally
+-- past the closing ")". Off (the default) leaves sayings untranslated.
+-- Longest phrase first: "Lok'tar ogar" is tried before the shorter "Lok'tar" it contains, so
+-- the short entry can't match first and leave " ogar" stranded outside the gloss.
+local racialSayings = {
+  { "Lok'tar ogar", "victory or death" },
+  { "Throm-ka", "well met" },
+  { "Aka'Magosh", "peace be with you until we meet again" },
+  { "zug zug", "understood" },
+  { "Gol'kosh", "curse it" },
+  { "Lok'tar", "victory" },
+  { "dabu", "it is done" },
+  { "Ishnu-alah", "may the stars watch over you" },
+  { "Elune-adore", "blessings of Elune" },
+  { "Ande'thoras-ethil", "the trees watch over you" },
+  { "Anar'alah belore", "by the light of the sun" },
+  { "Al diel shala", "rest well" },
+  { "Shorel'aran", "until our paths cross again" },
+  { "Anu belore dela'na", "the sun shines upon you" },
+  { "Bal'a dash, malanore", "well met, dear one" },
+  { "Selama ashal'anore", "peace be upon you" },
+  { "Irie, mon", "all is well, friend" },
+}
+
+function E.GlossRacials(text)
+  local saved, n = {}, 0
+  for _, pair in ipairs(racialSayings) do
+    local pat = "%f[%a]" .. ci(pair[1]) .. "%f[%A]"
+    text = text:gsub(pat, function(m)
+      n = n + 1
+      saved[n] = m .. " (" .. pair[2] .. ")"
+      return "\1g" .. n .. "\2"
+    end)
+  end
+  for i = 1, n do text = text:gsub("\1g" .. i .. "\2", (saved[i]:gsub("%%", "%%%%"))) end
+  return text
+end
+
 function E.Pick(list) return list[random(#list)] end
 
 -- Lowercases a sentence's first letter, for tucking it after a mid-sentence preface ("By the
@@ -608,9 +649,11 @@ function E.Speak(raceKey, level, text, max, opts)
     -- Druid forms don't capitalize: a bear or a chicken never learned its letters.
     if race.allLower then out = out:lower() end
     out = E.Restore(out, saved)
+    if opts.racialGloss then out = E.GlossRacials(out) end
     if not max or #out <= max then return out end
   end
   local plain = E.Restore(E.Tidy(base), saved)
+  if opts.racialGloss then plain = E.GlossRacials(plain) end
   if not max or #plain <= max then return plain end
   return text
 end

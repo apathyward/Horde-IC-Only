@@ -24,6 +24,13 @@ calls, which is what makes it runnable under plain `lua5.1` outside the game (se
 - `E.Speak(voiceName, level, text, maxLen, opts)` — the actual public entry point called by
   `Chat/Intercept.lua`. Builds the `ctx` table passed to a voice's `translate()` (includes `ic`,
   `name`, `extras`, and `targetGender`), truncates to `maxLen` bytes, and returns the final string.
+- `E.GlossRacials(text)` / `opts.racialGloss` — when the player opts in (`Data/Settings.lua`'s
+  `d.racialGloss`, off by default), appends a plain-English parenthetical right after an
+  in-universe saying like "Lok'tar ogar" so the rest of the line still reads naturally past the
+  closing paren. Uses the same stash-and-placeholder technique as `E.Protect`/`E.Restore` and
+  matches the glossary longest-phrase-first so a short entry ("Lok'tar") can't also fire inside a
+  longer one it's a prefix of ("Lok'tar ogar"). Applied in `E.Speak` after `E.Restore`, at every
+  return point.
 
 ## Editing guidance
 Changes here affect every voice at once — prefer putting voice-specific wording in `Voices/` and

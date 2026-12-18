@@ -5,6 +5,10 @@ Saved settings and player-facing persisted state. No WoW UI widgets live here (t
 
 - `Settings.lua` — `ns.GetDB()` (per-character settings: enabled, race/level, channels, etc.) and
   `ns.GetAccountDB()` (account-wide: minimap position, feedback opt-in, custom words). Also:
+  - `d.racialGloss` — off by default; when on, `Loom.lua`'s `E.GlossRacials` appends a
+    plain-English parenthetical right after in-universe sayings like "Lok'tar ogar". Read by every
+    `E.Speak` call site (`Chat/Intercept.lua`, `Chat/Commands.lua`, `Interface/Panel.lua`'s
+    preview) as `opts.racialGloss`.
   - `ns.PlayerGender()` / `ns.PlayerIsFemale()` — the *speaker's* gender (from `UnitSex("player")`
     or a settings override), used by voices for self-referential wording ("brother"/"sister").
   - `ns.TargetGender(whisperTarget)` — the *listener's* gender, used for address terms like

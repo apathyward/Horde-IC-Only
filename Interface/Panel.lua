@@ -92,7 +92,7 @@ local function updatePreview(text)
   local d = ns.GetDB()
   local voice = ns.ActiveVoice()
   if not voice or not text or text == "" then previewOut:SetText(""); return end
-  previewOut:SetText(E.Speak(voice, ns.ActiveLevel(voice), text, nil, { ic = d.ic, personality = ns.ActivePersonality() }) or "")
+  previewOut:SetText(E.Speak(voice, ns.ActiveLevel(voice), text, nil, { ic = d.ic, personality = ns.ActivePersonality(), racialGloss = d.racialGloss }) or "")
 end
 
 local function refreshCustomList()
@@ -133,6 +133,7 @@ function ns.RefreshPanel()
   local voice = ns.ActiveVoice()
   checks.enabled:SetChecked(d.enabled)
   checks.ic:SetChecked(d.ic)
+  checks.racialGloss:SetChecked(d.racialGloss)
   if checks.forms then checks.forms:SetChecked(d.forms) end
   checks.feedback:SetChecked(ns.GetAccountDB().feedback.enabled)
   for _, row in ipairs(rows) do
@@ -317,13 +318,16 @@ local function build()
   checks.ic = checkbox(gp, "Turn modern words into Azeroth terms", 4, -38, function(v)
     d.ic = v; ns.RefreshPanel()
   end)
-  local formsY = -68
+  checks.racialGloss = checkbox(gp, "Add an OOC translation after racial sayings (e.g. \"Lok'tar ogar (victory or death)\")", 4, -68, function(v)
+    d.racialGloss = v; ns.RefreshPanel()
+  end)
+  local formsY = -98
   if hasForms then
     checks.forms = checkbox(gp, formsLabelByClass[class], 4, formsY, function(v)
       d.forms = v; ns.RefreshPanel()
     end)
   end
-  local afterToggles = hasForms and -106 or -76
+  local afterToggles = hasForms and -136 or -106
 
   local raceLabel = gp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
   raceLabel:SetPoint("TOPLEFT", 6, afterToggles)

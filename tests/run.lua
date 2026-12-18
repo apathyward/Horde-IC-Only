@@ -783,5 +783,26 @@ do
   check("lag wording never leaks through: " .. out, not out:lower():find("%f[%a]lag%f[%A]"), out)
 end
 
+-- OOC gloss of in-universe racial sayings: off by default (sayings untranslated), and when
+-- opted in via opts.racialGloss, a plain-English aside is appended right after the saying while
+-- the rest of the line keeps going normally past the closing paren.
+do
+  local off = E.Speak("orc", "light", "Lok'tar ogar, friend!", 255, { ic = false })
+  check("racial gloss off leaves saying untouched: " .. off, not off:find("%(victory or death%)"), off)
+
+  local on = E.Speak("orc", "light", "Lok'tar ogar, friend!", 255, { ic = false, racialGloss = true })
+  check("racial gloss on adds OOC aside: " .. on, on:find("Lok'tar ogar %(victory or death%),") ~= nil, on)
+
+  -- The longer "Lok'tar ogar" must win over the shorter "Lok'tar" it contains, so the short
+  -- entry's gloss can't also sneak in and leave a double/garbled parenthetical.
+  check("no double-gloss on an overlapping shorter phrase: " .. on, select(2, on:gsub("%(", "")) == 1, on)
+
+  local shortOn = E.Speak("orc", "light", "Lok'tar, for the Horde!", 255, { ic = false, racialGloss = true })
+  check("shorter saying still glosses on its own: " .. shortOn, shortOn:find("Lok'tar %(victory%)") ~= nil, shortOn)
+
+  local dabuOn = E.GlossRacials("Dabu, it is done.")
+  check("dabu glosses case-insensitively: " .. dabuOn, dabuOn:find("Dabu %(it is done%)") ~= nil, dabuOn)
+end
+
 if fails == 0 then print("All tests passed") else os.exit(1) end
 
