@@ -1,9 +1,9 @@
 -- Saved settings and the currently selected voice.
 --
 -- Settings are split across two saved tables:
---   HordeICOnlyCharDB (SavedVariablesPerCharacter) - voice, accent, channel and gender picks,
+--   HighkeyRoleplayCharDB (SavedVariablesPerCharacter) - voice, accent, channel and gender picks,
 --                                                    so each character keeps its own setup
---   HordeICOnlyDB     (SavedVariables, account-wide) - minimap button, feedback data, custom words
+--   HighkeyRoleplayDB     (SavedVariables, account-wide) - minimap button, feedback data, custom words
 local _, ns = ...
 local E = ns.Loom
 
@@ -46,11 +46,13 @@ end
 -- Per-character settings (voice, accent, channels, gender).
 function ns.GetDB()
   if not ns.db then
-    HordeICOnlyCharDB = HordeICOnlyCharDB or {}
-    fill(HordeICOnlyCharDB, charDefaults)
+    -- The addon was Horde IC Only before 1.15.0: adopt that saved table on first load.
+    HighkeyRoleplayCharDB = HighkeyRoleplayCharDB or HordeICOnlyCharDB or {}
+    HordeICOnlyCharDB = nil
+    fill(HighkeyRoleplayCharDB, charDefaults)
     -- Sarcastic was replaced by Chaotic (1.12.0): carry over anyone's existing pick.
-    renameVoiceKey(HordeICOnlyCharDB, "sarcastic", "chaotic")
-    ns.db = HordeICOnlyCharDB
+    renameVoiceKey(HighkeyRoleplayCharDB, "sarcastic", "chaotic")
+    ns.db = HighkeyRoleplayCharDB
   end
   return ns.db
 end
@@ -58,17 +60,18 @@ end
 -- Account-wide settings (minimap button, feedback data, custom words).
 function ns.GetAccountDB()
   if not ns.accountDb then
-    HordeICOnlyDB = HordeICOnlyDB or {}
-    fill(HordeICOnlyDB, accountDefaults)
+    HighkeyRoleplayDB = HighkeyRoleplayDB or HordeICOnlyDB or {}
+    HordeICOnlyDB = nil
+    fill(HighkeyRoleplayDB, accountDefaults)
     -- Before 1.14.0 every setting lived here account-wide. Those keys are now per character
-    -- (HordeICOnlyCharDB), so drop the stale copies rather than carry dead data forever.
-    for k in pairs(charDefaults) do HordeICOnlyDB[k] = nil end
-    ns.accountDb = HordeICOnlyDB
+    -- (HighkeyRoleplayCharDB), so drop the stale copies rather than carry dead data forever.
+    for k in pairs(charDefaults) do HighkeyRoleplayDB[k] = nil end
+    ns.accountDb = HighkeyRoleplayDB
   end
   return ns.accountDb
 end
 
-function ns.Say(msg) print("|cffc41f3bHorde IC Only|r: " .. msg) end
+function ns.Say(msg) print("|cffc41f3bHighkey Roleplay|r: " .. msg) end
 
 -- Skyborne elves turn into a chicken in travel form; everyone else becomes a cat.
 local function isSkyborne()

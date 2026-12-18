@@ -7,7 +7,72 @@
 local _, ns = ...
 local E = ns.Loom
 
-local normal = E.Compile({
+-- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
+-- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+local everyday = {
+  _tails = { ", now", ", and don't make me repeat it" },
+  yes = { "Yeah", "Damn right", "Yes, obviously" },
+  no = { "No", "Hell no", "Not happening" },
+  ok = { "Fine", "Whatever, fine", "Alright, alright" },
+  nice = { "Finally", "About time", "Not bad, for once" },
+  laugh = { "Ha", "Hah, pathetic", "*snorts*" },
+  careful = { "Watch it", "Don't screw this up", "Careful, idiot" },
+  behind = { "Behind you, move" },
+  heal = { "Heal me, now", "Where are my heals", "Heal me, damn it" },
+  mana = { "Out of mana, hold on", "Need mana, wait" },
+  back = { "Back. Miss me?", "I'm back, move" },
+  brb = { "Back in a sec, don't die", "Hold on, back shortly" },
+  afk = { "Stepping away, don't touch anything", "Away a sec" },
+  wp = { "Good. Finally", "About damn time", "Not bad" },
+  yw = { "Yeah, yeah", "Don't mention it. Ever" },
+  idk = { "How should I know", "No idea, figure it out" },
+  agree = { "Obviously", "Yeah, same", "For once, agreed" },
+  maybe = { "Maybe", "Doubt it" },
+  ofcourse = { "Of course", "Obviously" },
+  noway = { "No way", "Not a chance in hell" },
+  really = { "Really?", "Seriously?" },
+  wow = { "Huh", "Well, damn" },
+  damn = { "Damn it", "Ugh", "Blast" },
+  ohno = { "Great, just great", "Oh, perfect" },
+  stop = { "Stop", "Knock it off" },
+  go = { "Move it", "Let's go, now", "Hurry up" },
+  attack = { "Kill it", "Get them", "Attack, now" },
+  run = { "Run", "Get out, now", "Move" },
+  whatever = { "Whatever", "Don't care" },
+  friend = { "pal" },
+  friends = { "everyone", "you lot" },
+  please = { "Please. There, I said it", "Just do it" },
+  wait = { "Wait", "Hold on", "Hang on, damn it" },
+  help = { "Help, now", "Need a hand here", "Help me, come on" },
+  ready = { "Ready", "Been ready", "Ready, let's go" },
+  where = { "Where the hell are you?", "Where is everyone?" },
+  follow = { "Follow me", "On me, now", "Keep up" },
+  omw = { "On my way", "Coming, hold on" },
+  inc = { "Incoming", "Here they come" },
+  sorry = { "Fine, sorry", "My bad, okay?" },
+  wb = { "Back already?", "About time you're back" },
+  welcome = { "Welcome, don't slow us down", "Welcome" },
+  goodluck = { "Good luck, you'll need it", "Don't die" },
+  gtg = { "Gotta go", "I'm out" },
+  fight = { "Let's fight", "Bring it" },
+  why = { "Why?", "Why? Spit it out", "Give me one good reason" },
+  what = { "What?", "What now?", "What do you want?" },
+  howlong = { "How long?", "How long are we going to stand around?" },
+  who = { "Who's that?", "Who wants to know?" },
+  anyone = { "Anyone there?", "Anyone? Speak up" },
+}
+-- Greetings and partings in this voice's own idiom. They go first in the table so they win
+-- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
+local greetHello = { "yeah", "what do you want", "what", "yeah, what" }
+local greetBye = { "get lost then", "whatever, I'm out", "later" }
+local greetMorning, greetEvening, greetNight = { "morning. don't talk to me yet" }, { "evening. what" }, { "night. finally", "go to bed already" }
+local greetWhatNews = { "what do you want", "spit it out", "say your piece", "what now", "talk fast" }
+local normal = E.Compile(E.Everyday(everyday, {
+  { "you all", { "all of you", "the lot of you", "every one of you" } }, -- yall / y'all / you guys arrive here as "you all"
+  { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
+  { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
+  { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
+  { "what news", greetWhatNews }, { "how fare you", greetWhatNews },
   { "hello there", "what do you want" }, { "hello", "yeah" }, { "hi", "yeah" },
   { "greetings", "what" }, { "goodbye", "get lost then" }, { "farewell", "whatever, I'm out" }, { "bye", "later" },
   { "how are you", { "ready to fight, what about you", "fine, why do you care", "still standing, obviously", "never better, bring it on", "good enough to wreck something" } },
@@ -33,7 +98,7 @@ local normal = E.Compile({
   { "happy", "fired up" }, { "tired", "still standing" }, { "weary", "still standing" },
   { "gold", "spoils" }, { "money", "spoils" }, { "hurry", "move it" }, { "afraid", "on edge, not scared" },
   { "scared", "on edge" },
-})
+}))
 
 local thick = E.Compile({
   { "please", "" }, { "kindly", "" }, { "i think", "" }, { "i believe", "" },
@@ -63,6 +128,7 @@ end
 
 ns.RegisterVoice({
   key = "aggressive", label = "Aggressive", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  everyday = E.Compile(E.Everyday(everyday)),
   disclaimer = "Aggressive rewrites your message with a sharp, confrontational edge as your main voice - check the preview before sending anything you don't want to sound like a threat. Layered on top of a race/class voice, it only adds blunt leads/tails and sharper punctuation.",
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)

@@ -3,7 +3,72 @@
 local _, ns = ...
 local E = ns.Loom
 
-local normal = E.Compile({
+-- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
+-- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+local everyday = {
+  _tails = { ", warrior", ", for the Horde" },
+  yes = { "Aye", "Lok'tar, aye", "It is so" },
+  no = { "No", "Never", "It is not so" },
+  ok = { "So be it", "Very well, warrior", "It is done" },
+  nice = { "Strong", "Worthy of the Horde", "Zug zug", "That has honor" },
+  laugh = { "HAR", "Har har", "*barks a laugh*" },
+  careful = { "Guard yourself", "Keep your axe up", "Watch your flank" },
+  behind = { "Behind you, warrior" },
+  heal = { "Mender, to me", "My blood runs out, mend me", "I bleed, shaman" },
+  mana = { "My spirit runs dry", "My power wanes" },
+  back = { "I have returned", "Back from the war camp" },
+  brb = { "I return shortly", "A moment, the war camp calls" },
+  afk = { "I step away from the fire", "Away a moment" },
+  wp = { "Fought with honor", "Strength and honor", "Lok'tar ogar", "A worthy fight" },
+  yw = { "It was my honor", "Think nothing of it, warrior" },
+  idk = { "I know not", "The ancestors have not told me" },
+  agree = { "Zug zug", "It is so", "My axe agrees" },
+  maybe = { "Perhaps", "If the ancestors will it" },
+  ofcourse = { "Of course", "Zug zug" },
+  noway = { "Never", "Not while I draw breath" },
+  really = { "Truly?", "You speak truth?" },
+  wow = { "By the ancestors", "Blood and thunder" },
+  damn = { "Blood and thunder", "Gol'kosh", "Dabu... no" },
+  ohno = { "By Grommash", "The ancestors frown" },
+  stop = { "Hold", "Stay your blade" },
+  go = { "Lok'tar! Forward", "Move, warriors", "To the front" },
+  attack = { "For the Horde", "Blood and thunder, strike", "Cut them down" },
+  run = { "Fall back", "Retreat, warriors", "Regroup" },
+  whatever = { "It matters not", "Bah" },
+  friend = { "warrior", "blood brother" },
+  friends = { "warriors", "brothers and sisters of the Horde" },
+  please = { "I ask it of you", "Do this, warrior" },
+  wait = { "Hold", "Hold a moment", "Stay your hand" },
+  help = { "To me", "I need aid, warriors", "Aid me" },
+  ready = { "My axe is ready", "Ready for battle", "Lok'tar, ready" },
+  where = { "Where do you stand?", "Where are you, warriors?" },
+  follow = { "Follow my axe", "With me, warriors" },
+  omw = { "I march", "On my way, warrior" },
+  inc = { "Enemies come", "Incoming, raise your weapons" },
+  sorry = { "I have erred", "My honor is stained", "Forgive me, warrior" },
+  wb = { "You return, good", "Welcome back to the fire" },
+  welcome = { "Welcome to the Horde", "Be welcome, warrior" },
+  goodluck = { "Strength and honor", "May the ancestors guide your blade" },
+  gtg = { "The Horde calls me away", "I must go, Lok'tar" },
+  fight = { "To battle", "Blood and thunder" },
+  why = { "Why?", "Speak, why?", "For what reason, warrior?" },
+  what = { "What?", "What now?", "Speak plainly, what?" },
+  howlong = { "How long?", "How long must a warrior wait?" },
+  who = { "Who goes there?", "Who is that?", "Name yourself" },
+  anyone = { "Anyone there?", "Is any warrior here?" },
+}
+-- Greetings and partings in this voice's own idiom. They go first in the table so they win
+-- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
+local greetHello = { "Throm-ka", "Lok'tar", "Throm-ka, warrior", "Strength and honor" }
+local greetBye = { "Lok'tar ogar", "Lok'tar", "Strength and honor", "Aka'Magosh" }
+local greetMorning, greetEvening, greetNight = { "Good sun to you, warrior", "Throm-ka, the sun rises" }, { "Throm-ka, the day's fighting is done" }, { "Rest, warrior. Keep your axe close", "Sleep well, the Horde stands watch" }
+local greetWhatNews = { "speak", "what news", "what is it", "state your business", "speak quickly" }
+local normal = E.Compile(E.Everyday(everyday, {
+  { "you all", { "all of you", "you warriors", "the lot of you" } }, -- yall / y'all / you guys arrive here as "you all"
+  { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
+  { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
+  { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
+  { "what news", greetWhatNews }, { "how fare you", greetWhatNews },
   { "hello there", "Throm-ka" }, { "hello", "Throm-ka" }, { "hi", "Throm-ka" }, { "greetings", "Throm-ka" },
   { "well met", "Throm-ka" }, { "goodbye", "Lok'tar" }, { "farewell", "Lok'tar" }, { "bye", "Lok'tar" },
   { "how are you", { "how fares the war band", "still standing", "strong as ever", "ready for battle", "unbroken" } },
@@ -73,7 +138,7 @@ local normal = E.Compile({
   { "i don't know", "I do not know" }, { "i do not know", "who can say" },
   { "a lot of", "much" }, { "the", "", chance = 0.35 }, { "a", "", chance = 0.25 },
   { "yes", { "yes", "zug zug" } }, { "aye", { "aye", "zug zug" } },
-})
+}))
 
 local thick = E.Compile({
   { "i am", "me" }, { "i will", "me" }, { "i have", "me have" }, { "i would", "me" }, { "i", "me" },
@@ -115,7 +180,7 @@ local sentenceStyles = {
 }
 
 ns.RegisterVoice({
-  key = "orc", label = "Orc", kind = "race", raceTokens = { "Orc" }, levels = { "normal", "thick" },
+  key = "orc", label = "Orc", kind = "race", raceTokens = { "Orc" }, faction = "Horde", levels = { "normal", "thick" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s = E.Apply(text, E.Uncontract)

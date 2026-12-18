@@ -5,7 +5,72 @@
 local _, ns = ...
 local E = ns.Loom
 
-local normal = E.Compile({
+-- Everyday replies in this voice's idiom; E.Everyday maps them onto the common triggers
+-- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+local everyday = {
+  _tails = { ", not that it matters", ", for all the good it does" },
+  yes = { "Yes, I suppose", "If we must", "Yes... sigh" },
+  no = { "No", "No, as expected", "Of course not" },
+  ok = { "Fine", "Very well, whatever", "If it must be so" },
+  nice = { "How nice, I suppose", "Good, for now", "That's... something" },
+  laugh = { "Heh", "Ha, I suppose", "*sighs, almost smiles*" },
+  careful = { "Careful, not that it helps", "Watch out, for all the good it does", "Careful" },
+  behind = { "Behind you, naturally" },
+  heal = { "Heal me, if you care to", "I'm dying, as usual", "Healing would be nice, I suppose" },
+  mana = { "Out of mana, of course", "Empty, like everything" },
+  back = { "I'm back, sadly", "Back. Did anyone notice" },
+  brb = { "Back shortly, probably", "Stepping away, not that it matters" },
+  afk = { "Away a moment", "Gone a while, you won't miss me" },
+  wp = { "Well done, I suppose", "Good work, for once", "It could have been worse" },
+  yw = { "Don't mention it", "It was nothing, like most things" },
+  idk = { "I don't know. I rarely do", "No idea, as always" },
+  agree = { "Agreed, sadly", "Same, unfortunately", "I suppose so" },
+  maybe = { "Maybe. Probably not", "Perhaps, but I doubt it" },
+  ofcourse = { "Of course", "Naturally" },
+  noway = { "No way", "Never, obviously" },
+  really = { "Really?", "Oh, really" },
+  wow = { "Huh", "Well. That happened" },
+  damn = { "Of course", "Typical", "Ugh" },
+  ohno = { "Oh no. Naturally", "Of course this happens" },
+  stop = { "Stop", "Stop, please" },
+  go = { "Let's go, I suppose", "Come on, if we must", "Fine, let's move" },
+  attack = { "Attack, for all the good it does", "Get them, I suppose" },
+  run = { "Run, as usual", "Flee, we always do" },
+  whatever = { "Whatever", "Does it matter" },
+  friend = { "friend, I suppose" },
+  friends = { "everyone, such as we are" },
+  please = { "Please", "Please, if it's not too much" },
+  wait = { "Wait", "Hold on, a moment", "One moment, sigh" },
+  help = { "Help, if anyone cares", "Help me, I suppose" },
+  ready = { "Ready, I suppose", "As ready as I'll ever be" },
+  where = { "Where are you?", "Where did everyone go? Typical" },
+  follow = { "Follow me, if you like", "This way, I think" },
+  omw = { "On my way, slowly", "Coming, I suppose" },
+  inc = { "Incoming, of course", "Here they come. Wonderful" },
+  sorry = { "Sorry", "Sorry, as always", "My fault, naturally" },
+  wb = { "Welcome back, I suppose", "You're back. Good, I think" },
+  welcome = { "Welcome, for what it's worth", "Welcome" },
+  goodluck = { "Good luck, you'll need it", "Luck. Ha" },
+  gtg = { "I have to go", "Leaving now, not that it matters" },
+  fight = { "Fight, I suppose", "Let's get this over with" },
+  why = { "Why? Does it matter?", "Why indeed", "Why? It won't help" },
+  what = { "What now?", "What is it this time?", "What? More bad news?" },
+  howlong = { "How long? Forever, probably", "How much longer? Not that it matters" },
+  who = { "Who's that? Probably bad news", "Who? Oh. Someone" },
+  anyone = { "Anyone there? No, of course not", "Anyone? Didn't think so" },
+}
+-- Greetings and partings in this voice's own idiom. They go first in the table so they win
+-- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
+local greetHello = { "oh. hello", "hi, if you must", "greetings, for what it's worth", "oh. it's you" }
+local greetBye = { "goodbye, I guess", "farewell, not that it changes much", "bye, I suppose" }
+local greetMorning, greetEvening, greetNight = { "good morning. allegedly", "morning. another one" }, { "good evening. it got dark again" }, { "good night. not that I'll sleep", "night. whatever" }
+local greetWhatNews = { "nothing good, probably", "not much, as usual", "the sky, same as always, I suppose", "oh, nothing worth mentioning", "just getting through it" }
+local normal = E.Compile(E.Everyday(everyday, {
+  { "you all", { "all of you", "the rest of you" } }, -- yall / y'all / you guys arrive here as "you all"
+  { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
+  { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
+  { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
+  { "what news", greetWhatNews }, { "how fare you", greetWhatNews },
   { "hello there", "oh. hello, I suppose" }, { "hello", "oh. hello" }, { "hi", "hi, if you must" },
   { "greetings", "greetings, for what it's worth" }, { "goodbye", "goodbye, I guess" },
   { "farewell", "farewell, not that it changes much" }, { "bye", "bye, I suppose" },
@@ -35,7 +100,7 @@ local normal = E.Compile({
   { "tired", "always tired, really" }, { "weary", "always tired, really" },
   { "gold", "a little something, I guess" }, { "money", "a little something, I guess" },
   { "hurry", "hurry, I suppose, if it matters" }, { "afraid", "resigned to it" }, { "scared", "it was bound to happen" },
-})
+}))
 
 local thick = E.Compile({
   { "i am", "I am, for what it's worth," }, { "i will", "I suppose I will" }, { "i would", "I suppose I would" },
@@ -66,6 +131,7 @@ end
 
 ns.RegisterVoice({
   key = "gloomy", label = "Gloomy", kind = "personality", raceTokens = {}, levels = { "normal", "thick" },
+  everyday = E.Compile(E.Everyday(everyday)),
   disclaimer = "Gloomy rewrites your message with resigned, deflated phrasing as your main voice - check the preview if you want the point to still land. Layered on top of a race/class voice, it only adds sighing leads/tails and trailing punctuation.",
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
