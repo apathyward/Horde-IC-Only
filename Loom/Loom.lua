@@ -384,6 +384,16 @@ end
 
 function E.Pick(list) return list[random(#list)] end
 
+-- Lowercases a sentence's first letter, for tucking it after a mid-sentence preface ("By the
+-- Light, " + s) - except when the sentence starts with the standalone pronoun "I" (plain,
+-- or contracted as "I'm"/"I'll"/"I've"/"I'd"), which would otherwise turn into a stray
+-- lowercase "i".
+function E.LowerFirst(s)
+  local word = s:match("^%a+")
+  if word == "I" then return s end
+  return s:sub(1, 1):lower() .. s:sub(2)
+end
+
 ---------------------------------------------------------------------------
 -- Sentence type: a light heuristic classifier, not full NLP. Lets a voice react
 -- differently to a question, a command, a suggestion, or an exclamation instead
@@ -563,7 +573,7 @@ function E.Speak(raceKey, level, text, max, opts)
   end
 
   for _, extras in ipairs({ true, false }) do
-    local out = E.Tidy(race.translate(base, level, { extras = extras }))
+    local out = E.Tidy(race.translate(base, level, { extras = extras, targetGender = opts.targetGender }))
     -- The personality overlay (if picked, and not already the base voice itself) then adds its
     -- tone - openers, sentence leads/tails, punctuation shifts - without touching vocabulary
     -- already settled by the race/class/form voice above.

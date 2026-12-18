@@ -356,7 +356,7 @@ do
   ns.db, ns.accountDb = nil, nil
   RPMaxxerDB, RPMaxxerCharDB = nil, nil
 end
--- Horde IC Only saved tables (pre-1.15) are adopted under the RPMaxxer names
+-- Old HordeICOnly saved tables (pre-1.15) are adopted under the RPMaxxer names
 do
   HordeICOnlyCharDB = { level = "thick", race = "troll" }
   HordeICOnlyDB = { minimap = { angle = 12 } }
@@ -689,6 +689,58 @@ do
   check("bear hello is bearish: " .. b, b:find("hello") or b:find("rawr"))
   b = E.Speak("bear", "normal", "bye", 255, { ic = true, name = "Grom" })
   check("bear bye not farewell: " .. b, not b:find("farewell"))
+end
+
+-- Regression coverage for a handful of voice bugs fixed together: dropping "am" entirely
+-- ("I about to quit"), "the horde" doubling its article ("the the Horde"), and a preface
+-- lowercasing the standalone pronoun "I" into a stray "i".
+do
+  math.randomseed(7)
+  local warriorAm = E.Speak("warrior", "thick", "I am about to quit.", 255, { ic = false })
+  check("warrior keeps am: " .. warriorAm, warriorAm:find("I'm") ~= nil, warriorAm)
+  local aggroAm = E.Speak("aggressive", "thick", "I am about to quit.", 255, { ic = false })
+  check("aggressive keeps am: " .. aggroAm, aggroAm:find("I'm") ~= nil, aggroAm)
+
+  local humanHorde = E.Speak("human", "thick", "I hate the horde.", 255, { ic = false })
+  check("human no doubled article: " .. humanHorde, not humanHorde:lower():find("the the horde"), humanHorde)
+  check("human horde still capitalized: " .. humanHorde, humanHorde:find("the Horde") ~= nil, humanHorde)
+  local nightelfHorde = E.Speak("nightelf", "thick", "I hate the horde.", 255, { ic = false })
+  check("nightelf no doubled article: " .. nightelfHorde, not nightelfHorde:lower():find("the the horde"), nightelfHorde)
+
+  local sawPreface = false
+  for _ = 1, 200 do
+    local out = E.Speak("paladin", "thick", "I will heal you.", 255, { ic = false, extras = true })
+    if out:find("^By the Light, ") then
+      sawPreface = true
+      check("paladin preface keeps capital I: " .. out, out:find("^By the Light, I ") ~= nil, out)
+    end
+  end
+  check("paladin preface exercised at least once", sawPreface)
+end
+
+-- Target gender: a Dwarf's default "lad"/"lass" address term follows the known sex of
+-- whoever the line is actually for (a whisper target or current player /target), and is left
+-- alone (today's "lad"-by-default wording) when that isn't known.
+do
+  local unknown = E.Speak("dwarf", "thick", "Hello there, friend.", 255, { ic = false })
+  check("dwarf defaults to lad with no known target: " .. unknown, unknown:lower():find("lad") ~= nil, unknown)
+  local female = E.Speak("dwarf", "thick", "Hello there, friend.", 255, { ic = false, targetGender = "female" })
+  check("dwarf says lass for a known female target: " .. female, female:lower():find("lass") ~= nil, female)
+  check("dwarf drops lad for a known female target: " .. female, not female:lower():find("%f[%a]lad%f[%A]"), female)
+  local male = E.Speak("dwarf", "thick", "Hello there, friend.", 255, { ic = false, targetGender = "male" })
+  check("dwarf still says lad for a known male target: " .. male, male:lower():find("lad") ~= nil, male)
+
+  check("ns.TargetGender nil with nothing to go on", ns.TargetGender() == nil)
+  UnitExists = function(u) return u == "Rhonda" end
+  UnitIsPlayer = function() return true end
+  UnitSex = function(u) return u == "Rhonda" and 3 or 2 end
+  check("ns.TargetGender resolves a whisper target by name", ns.TargetGender("Rhonda") == "female")
+  check("ns.TargetGender ignores an unresolved whisper name", ns.TargetGender("NobodyHere") == nil)
+  UnitExists = function(u) return u == "target" end
+  check("ns.TargetGender falls back to a player /target", ns.TargetGender() == "male")
+  UnitIsPlayer = function() return false end
+  check("ns.TargetGender ignores a non-player /target", ns.TargetGender() == nil)
+  UnitExists, UnitIsPlayer, UnitSex = nil, nil, function() return 2 end -- restore defaults for any later test
 end
 
 if fails == 0 then print("All tests passed") else os.exit(1) end

@@ -46,7 +46,7 @@ end
 -- Per-character settings (voice, accent, channels, gender).
 function ns.GetDB()
   if not ns.db then
-    -- The addon was Horde IC Only before 1.15.0: adopt that saved table on first load.
+    -- RPMaxxer was named HordeICOnly before 1.15.0: adopt that saved table on first load.
     RPMaxxerCharDB = RPMaxxerCharDB or HordeICOnlyCharDB or {}
     HordeICOnlyCharDB = nil
     fill(RPMaxxerCharDB, charDefaults)
@@ -105,6 +105,35 @@ end
 -- "neutral" reads as not-female here, same as "male" does.
 function ns.PlayerIsFemale()
   return ns.PlayerGender() == "female"
+end
+
+-- Sex of whoever the player is actually talking to, so a voice can use the right gendered
+-- word of address (e.g. a Dwarf calling someone "lad" or "lass") instead of always guessing
+-- the same one. Only ever returns "male"/"female" when it is clearly known, and nil
+-- otherwise (group chat, no whisper target, an NPC, or an unresolved name) - callers should
+-- leave their usual (ungendered-by-default) wording alone when this comes back nil, the same
+-- way they did before this existed.
+--
+-- `whisperTarget` is the exact name being whispered to (the clearest "talking to them" signal
+-- there is); when not whispering, the player's current /target is used only if it is another
+-- player, never an NPC, since an NPC's sex has nothing to do with who's being addressed.
+function ns.TargetGender(whisperTarget)
+  if not UnitSex or not UnitExists then return nil end
+  local function sexOf(unit)
+    if not UnitExists(unit) then return nil end
+    local sex = UnitSex(unit)
+    if sex == 2 then return "male" end
+    if sex == 3 then return "female" end
+    return nil
+  end
+  if whisperTarget then
+    local g = sexOf(whisperTarget)
+    if g then return g end
+  end
+  if UnitIsPlayer and UnitExists("target") and UnitIsPlayer("target") then
+    return sexOf("target")
+  end
+  return nil
 end
 
 -- Which form voices a class can ever take. Only druids shapeshift into bear/cat/aquatic/travel

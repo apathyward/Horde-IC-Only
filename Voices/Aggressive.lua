@@ -102,7 +102,7 @@ local normal = E.Compile(E.Everyday(everyday, {
 
 local thick = E.Compile({
   { "please", "" }, { "kindly", "" }, { "i think", "" }, { "i believe", "" },
-  { "would you", "will you" }, { "could you", "can you" }, { "i am", "I" }, { "i would", "I" },
+  { "would you", "will you" }, { "could you", "can you" }, { "i am", "I'm" }, { "i would", "I" },
 })
 
 local openers = { "Tch.", "Hmph.", "Grr." }

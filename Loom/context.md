@@ -1,0 +1,31 @@
+# Loom/
+
+`Loom.lua` is the shared translation engine every voice calls into. Pure Lua 5.1 with no WoW API
+calls, which is what makes it runnable under plain `lua5.1` outside the game (see `tests/run.lua`).
+
+## Key pieces
+- `ns.AddLexicon(list)` / `ns.AddFixes(list)` — voice-agnostic rule lists registered by
+  `Lexicon/*.lua` files; compiled lazily and shared by every voice.
+- `E.Compile(list)` — buckets `{from, to}` rules by the first word of `from` (lowercased) into
+  `c.by[word1]`, sorted longest-phrase-first within a bucket. This is why a more specific two-word
+  rule and a shorter one-word rule that's a prefix of it don't double up as long as both are
+  present as explicit entries — the tokenizer matches the longest rule it can at each position.
+- `E.Apply(text, compiled)` — walks the tokenized text applying compiled rules. A rule's `to` can
+  be a literal string, an array of random choices, or a function (called with the matched source
+  text); an array entry can itself be a function.
+- `E.MatchCase(src, to)` — case-preservation helper (ALL-CAPS / Capitalized / as-is). Reuse this
+  instead of writing bespoke case logic (see `Voices/Dwarf.lua`'s target-gender address swap).
+- `E.LowerFirst(s)` — lowercases the first letter of a string *unless* the sentence's first word is
+  the standalone pronoun "I". Use this (not a raw `s:sub(1,1):lower()`) whenever a voice lowercases
+  the start of a clause after stitching a preface onto it, so "I" doesn't get mangled into a stray
+  "i" (see Paladin.lua/Shaman.lua/DruidClass.lua).
+- `E.Everyday(voice, trigger, ctx)` — short-chat-phrase lookup against a voice's `everyday` table,
+  including the lexicon's neutral synonyms of common triggers (ty/brb/gg/...).
+- `E.Speak(voiceName, level, text, maxLen, opts)` — the actual public entry point called by
+  `Chat/Intercept.lua`. Builds the `ctx` table passed to a voice's `translate()` (includes `ic`,
+  `name`, `extras`, and `targetGender`), truncates to `maxLen` bytes, and returns the final string.
+
+## Editing guidance
+Changes here affect every voice at once — prefer putting voice-specific wording in `Voices/` and
+only touch `Loom.lua` for genuinely shared mechanics (as with the `E.LowerFirst` helper, added once
+and reused by three voices that had copy-pasted the same buggy inline lowercasing).

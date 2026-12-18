@@ -13,7 +13,7 @@ local prefixes = {
 local needsTarget = { w = true, whisper = true, t = true, tell = true }
 
 -- Returns the text to actually send (unchanged when nothing applies).
-function ns.ProcessInput(raw, chatType, channelNum)
+function ns.ProcessInput(raw, chatType, channelNum, whisperTarget)
   local d = ns.GetDB()
   if not d.enabled or type(raw) ~= "string" or raw == "" then return raw end
 
@@ -32,6 +32,7 @@ function ns.ProcessInput(raw, chatType, channelNum)
       if needsTarget[key] then
         local target, msg = rest:match("^(%S+)%s+(.*)$")
         if not target then return raw end
+        whisperTarget = target
         prefix, body = "/" .. cmd .. " " .. target .. " ", msg
       else
         prefix, body = "/" .. cmd .. " ", rest
@@ -48,7 +49,9 @@ function ns.ProcessInput(raw, chatType, channelNum)
   local voice = ns.ActiveVoice(ctype)
   if not voice then return raw end
 
-  local out = E.Speak(voice, ns.ActiveLevel(voice), body, 255 - #prefix, { ic = d.ic, personality = ns.ActivePersonality(ctype) })
+  local targetGender = ctype == "WHISPER" and ns.TargetGender and ns.TargetGender(whisperTarget) or nil
+  local out = E.Speak(voice, ns.ActiveLevel(voice), body, 255 - #prefix,
+    { ic = d.ic, personality = ns.ActivePersonality(ctype), targetGender = targetGender })
   if ctype ~= "WHISPER" then ns.CollectWords(body) end
   ns.RememberLine(body, out or body, voice)
   return prefix .. (out or body)
@@ -58,7 +61,12 @@ local function rewrite(box)
   if not box or box.hoicBusy then return end
   local ok, err = pcall(function()
     local text = box:GetText()
-    local out = ns.ProcessInput(text, box:GetAttribute("chatType"), box:GetAttribute("channelTarget"))
+    local chatType = box:GetAttribute("chatType")
+    -- Whisper tabs carry the target name in "tellTarget", not "channelTarget" (that one's for
+    -- numbered channels), so /w-free whispers typed straight into a whisper tab still know
+    -- who they're for.
+    local whisperTarget = chatType == "WHISPER" and box:GetAttribute("tellTarget") or nil
+    local out = ns.ProcessInput(text, chatType, box:GetAttribute("channelTarget"), whisperTarget)
     if out and out ~= text then box:SetText(out) end
   end)
   if not ok then geterrorhandler()(err) end

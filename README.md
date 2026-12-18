@@ -1,6 +1,6 @@
 # RPMaxxer
 
-A WoW **Forever** (Interface 16001) addon that puts your chat in character. Formerly *Horde IC Only* — it now covers both factions.
+A WoW **Forever** (Interface 16001) addon that puts your chat in character. RPMaxxer began life as a Horde-only project and now covers both factions.
 
 **What it does:** type normally, and your message comes out sounding like your race (Horde or Alliance), your class, your druid/shaman form, or a personality. Modern-sounding words get swapped for Azeroth-flavored ones too — "in game" becomes "in Azeroth", "server" becomes "realm", "logging off" becomes "retiring to the inn", "glhf" becomes "good fortune and good fighting". Common typing shortcuts are fixed first ("im" → "I'm", "dont", "cuz", "hellooo"), so every voice gets clean text to work with.
 
@@ -14,7 +14,7 @@ Your race is detected automatically, so there's nothing to set up — just talk.
 
 > Grabbed GitHub's "Source code (zip)" instead? Rename the extracted folder (e.g. `RPMaxxer-1.15.0`) to exactly `RPMaxxer` — the folder name has to match the `.toc` file's name or WoW won't load it.
 
-> **Upgrading from Horde IC Only?** Delete the old `HordeICOnly` folder first. WoW stores saved settings under the addon folder's name, so the rename means settings start from defaults — re-pick your voices once. (If you'd rather keep them, rename `WTF/Account/<account>/SavedVariables/HordeICOnly.lua` and each `WTF/Account/<account>/<realm>/<character>/SavedVariables/HordeICOnly.lua` to `RPMaxxer.lua` before launching, and the addon adopts them.)
+> **Upgrading from an older install?** Delete the old `HordeICOnly` folder first. WoW stores saved settings under the addon folder's name, so moving to RPMaxxer means settings start from defaults — re-pick your voices once. (If you'd rather keep them, rename `WTF/Account/<account>/SavedVariables/HordeICOnly.lua` and each `WTF/Account/<account>/<realm>/<character>/SavedVariables/HordeICOnly.lua` to `RPMaxxer.lua` before launching, and the addon adopts them.)
 
 ## Voices
 

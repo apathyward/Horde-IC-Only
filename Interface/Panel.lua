@@ -1,10 +1,14 @@
 -- Settings window: /rpmaxxer or the minimap bear.
+-- Laid out as a left-hand navigation list with one page per section (General, Personality,
+-- Channels, Preview, Custom Words, Feedback) rather than two tall columns, so the window is
+-- narrower, shorter, and each section has room to breathe.
 local _, ns = ...
 local E = ns.Loom
 
 local panel
 local checks, raceDD, genderDD, levelDD, personalityDD, previewOut, numChecks
 local customFrom, customTo, customCategoryDD, customStatus, customRows, customCategory = nil, nil, nil, nil, {}, "other"
+local pages, navButtons = {}, {}
 
 -- Each row is one chat channel: an on/off box and the voice used there.
 -- Guild also covers officer chat.
@@ -13,6 +17,19 @@ local channelList = {
   { "GUILD", "Guild" }, { "WHISPER", "Whisper" }, { "INSTANCE_CHAT", "Instance" }, { "EMOTE", "Emote" },
 }
 local rows = {}
+
+local FRAME_W, FRAME_H = 660, 480
+local NAV_W = 132
+local CONTENT_X = NAV_W + 36 -- left edge of page content, inside the frame
+
+local navList = {
+  { key = "general", label = "General" },
+  { key = "personality", label = "Personality" },
+  { key = "channels", label = "Channels" },
+  { key = "preview", label = "Preview" },
+  { key = "custom", label = "Custom Words" },
+  { key = "feedback", label = "Feedback" },
+}
 
 local function raceChoices()
   local list = { "auto" }
@@ -82,7 +99,7 @@ local function refreshCustomList()
   if not panel or not panel.customContent then return end
   local list = ns.ListCustomWords()
   local content = panel.customContent
-  content:SetHeight(math.max(140, #list * 20 + 4))
+  content:SetHeight(math.max(100, #list * 20 + 4))
   for i, e in ipairs(list) do
     local row = customRows[i]
     if not row then
@@ -182,23 +199,75 @@ local function dropdown(parent, x, y, width, items, labelFn, onSelect)
   return dd
 end
 
+-- Grows a FontString's point size by `delta` without changing its font face or flags; used to
+-- make the Personality page's text a couple of points larger than the rest of the window.
+local function growFont(fs, delta)
+  local path, size, flags = fs:GetFont()
+  if path and size then fs:SetFont(path, size + delta, flags) end
+end
+
+-- One blank page frame, sized to the content area to the right of the nav list.
+local function newPage(parent)
+  local page = CreateFrame("Frame", nil, parent)
+  page:SetPoint("TOPLEFT", CONTENT_X, -44)
+  page:SetPoint("BOTTOMRIGHT", -20, 20)
+  page:Hide()
+  return page
+end
+
+local function showPage(key)
+  for _, page in pairs(pages) do page:Hide() end
+  pages[key]:Show()
+  for _, btn in ipairs(navButtons) do
+    local active = btn.key == key
+    btn.selected:SetShown(active)
+    btn.text:SetTextColor(active and 1 or 0.82, active and 0.82 or 0.82, active and 0 or 0.82)
+  end
+end
+
+local function buildNav(f)
+  local navHeader = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+  navHeader:SetPoint("TOPLEFT", 20, -46)
+  navHeader:SetText("Sections")
+  for i, entry in ipairs(navList) do
+    local btn = CreateFrame("Button", nil, f)
+    btn:SetSize(NAV_W, 26)
+    btn:SetPoint("TOPLEFT", 18, -66 - (i - 1) * 30)
+    btn.selected = btn:CreateTexture(nil, "BACKGROUND")
+    btn.selected:SetAllPoints()
+    if btn.selected.SetColorTexture then btn.selected:SetColorTexture(1, 0.82, 0, 0.12)
+    else btn.selected:SetTexture(1, 0.82, 0, 0.12) end
+    btn.selected:Hide()
+    local hl = btn:CreateTexture(nil, "HIGHLIGHT")
+    hl:SetAllPoints()
+    if hl.SetColorTexture then hl:SetColorTexture(1, 1, 1, 0.08)
+    else hl:SetTexture(1, 1, 1, 0.08) end
+    btn.text = btn:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+    btn.text:SetPoint("LEFT", 6, 0)
+    btn.text:SetText(entry.label)
+    btn.key = entry.key
+    btn:SetScript("OnClick", function() showPage(entry.key) end)
+    navButtons[#navButtons + 1] = btn
+  end
+  -- Thin divider between the nav list and the page content.
+  local divider = f:CreateTexture(nil, "ARTWORK")
+  divider:SetPoint("TOP", f, "TOPLEFT", NAV_W + 24, -44)
+  divider:SetPoint("BOTTOM", f, "BOTTOMLEFT", NAV_W + 24, 20)
+  divider:SetWidth(1)
+  if divider.SetColorTexture then divider:SetColorTexture(1, 0.82, 0, 0.25)
+  else divider:SetTexture(1, 0.82, 0, 0.25) end
+end
+
 local function build()
   local hasForms = ns.HasFormVoices()
   local class = ns.PlayerClass()
-  -- Only druids and shamans ever have a form voice; closing that checkbox's row when the
-  -- current class has none keeps the window from showing a dead, unusable option.
-  local offset = hasForms and 0 or 26
-  local function yy(v) return v + offset end
   local formsLabelByClass = {
     DRUID = "Speak as bear, cat, walrus or chicken in druid forms",
     SHAMAN = "Speak as a spirit-touched wolf in Ghost Wolf form",
   }
 
   local f = CreateFrame("Frame", "RPMaxxerPanel", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
-  -- Two columns so the window fits on screen: voice/accent/channel settings on the left,
-  -- preview, custom words and feedback on the right. Only the left column shrinks when the
-  -- class has no form voices (offset), so the frame height follows the left column.
-  f:SetSize(770, 716 - offset)
+  f:SetSize(FRAME_W, FRAME_H)
   f:SetPoint("CENTER")
   f:SetFrameStrata("DIALOG")
   f:SetMovable(true)
@@ -228,98 +297,111 @@ local function build()
   close:SetFrameLevel(f:GetFrameLevel() + 5)
   close:SetScript("OnClick", function() f:Hide() end)
 
-  -- Thin divider between the two columns.
-  local divider = f:CreateTexture(nil, "ARTWORK")
-  divider:SetPoint("TOP", f, "TOPLEFT", 385, -44)
-  divider:SetPoint("BOTTOM", f, "BOTTOMLEFT", 385, 20)
-  divider:SetWidth(1)
-  if divider.SetColorTexture then divider:SetColorTexture(1, 0.82, 0, 0.25)
-  else divider:SetTexture(1, 0.82, 0, 0.25) end
-  local RX = 400 -- left edge of the right column
+  buildNav(f)
+
+  pages.general = newPage(f)
+  pages.personality = newPage(f)
+  pages.channels = newPage(f)
+  pages.preview = newPage(f)
+  pages.custom = newPage(f)
+  pages.feedback = newPage(f)
 
   checks = {}
   local d = ns.GetDB()
-  checks.enabled = checkbox(f, "Speak in character", 24, -46, function(v) d.enabled = v end)
-  checks.ic = checkbox(f, "Turn modern words into Azeroth terms", 24, -72, function(v)
+
+  ---------------------------------------------------------------------------
+  -- General page: on/off toggles, race/accent, gender, accent level.
+  ---------------------------------------------------------------------------
+  local gp = pages.general
+  checks.enabled = checkbox(gp, "Speak in character", 4, -8, function(v) d.enabled = v end)
+  checks.ic = checkbox(gp, "Turn modern words into Azeroth terms", 4, -38, function(v)
     d.ic = v; ns.RefreshPanel()
   end)
+  local formsY = -68
   if hasForms then
-    checks.forms = checkbox(f, formsLabelByClass[class], 24, -98, function(v)
+    checks.forms = checkbox(gp, formsLabelByClass[class], 4, formsY, function(v)
       d.forms = v; ns.RefreshPanel()
     end)
   end
+  local afterToggles = hasForms and -106 or -76
 
-  local raceLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  raceLabel:SetPoint("TOPLEFT", 26, yy(-128))
+  local raceLabel = gp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+  raceLabel:SetPoint("TOPLEFT", 6, afterToggles)
   raceLabel:SetText("Race / accent")
-  raceDD = dropdown(f, 24, yy(-146), 330, raceChoices, function(k)
+  raceDD = dropdown(gp, 4, afterToggles - 18, 330, raceChoices, function(k)
     return k == "auto" and "Auto (druid form, else race)" or voiceLabel(k)
   end, function(k) d.race = k; ns.RefreshPanel() end)
 
-  local genderLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  genderLabel:SetPoint("TOPLEFT", 26, yy(-186))
+  local genderLabel = gp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+  genderLabel:SetPoint("TOPLEFT", 6, afterToggles - 60)
   genderLabel:SetText("Gender (for words like \"brother\"/\"sister\"/\"sibling\")")
-  genderDD = dropdown(f, 24, yy(-204), 330, function() return { "auto", "male", "female", "neutral" } end, genderLabelFor,
+  genderDD = dropdown(gp, 4, afterToggles - 78, 330, function() return { "auto", "male", "female", "neutral" } end, genderLabelFor,
     function(k) d.gender = k; ns.RefreshPanel() end)
 
-  local levelLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  levelLabel:SetPoint("TOPLEFT", 26, yy(-244))
+  local levelLabel = gp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+  levelLabel:SetPoint("TOPLEFT", 6, afterToggles - 120)
   levelLabel:SetText("Accent level")
-  levelDD = dropdown(f, 24, yy(-262), 330, function()
+  levelDD = dropdown(gp, 4, afterToggles - 138, 330, function()
     local voice = ns.ActiveVoice()
     return voice and ns.voices[voice].levels or {}
   end, function(lvl) return lvl end, function(lvl) d.level = lvl; ns.RefreshPanel() end)
 
-  -- Personality overlay lives in its own sub-frame scaled to 0.75 (12pt -> 9pt) so the title,
-  -- explainer and dropdown all shrink together and the block fits between the Accent level
-  -- dropdown above (which ends ~-294) and the channel list below (-366).
-  local PSCALE = 0.75
-  local pSection = CreateFrame("Frame", nil, f)
-  pSection:SetScale(PSCALE)
-  pSection:SetPoint("TOPLEFT", f, "TOPLEFT", 24 / PSCALE, yy(-298) / PSCALE)
-  pSection:SetSize(330 / PSCALE, 88) -- label + 3-line explainer + dropdown, in scaled units
-  local personalityLabel2 = pSection:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  personalityLabel2:SetPoint("TOPLEFT", 2, 0)
+  ---------------------------------------------------------------------------
+  -- Personality page: its own page now, with larger text (label, explainer and dropdown are
+  -- all +2pt over the rest of the window) since it has the whole page to itself.
+  ---------------------------------------------------------------------------
+  local pp = pages.personality
+  local personalityLabel2 = pp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+  personalityLabel2:SetPoint("TOPLEFT", 4, -8)
   personalityLabel2:SetText("Personality overlay")
-  local personalitySub = pSection:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-  personalitySub:SetPoint("TOPLEFT", 2, -16)
-  personalitySub:SetText("Layers on top of the race/accent above (openers, tone) without changing its words. Pick one directly above instead for a full personality voice.")
-  personalitySub:SetWidth(330 / PSCALE - 4)
+  growFont(personalityLabel2, 2)
+  local personalitySub = pp:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+  personalitySub:SetPoint("TOPLEFT", 4, -32)
+  personalitySub:SetText("Layers on top of the race/accent on the General page (openers, tone) without changing its words. Pick one directly there instead for a full personality voice.")
+  personalitySub:SetWidth(460)
   personalitySub:SetJustifyH("LEFT")
-  personalityDD = dropdown(pSection, 0, -54, 330 / PSCALE, personalityChoices, personalityLabel,
+  growFont(personalitySub, 2)
+  personalityDD = dropdown(pp, 4, -92, 330, personalityChoices, personalityLabel,
     function(k) d.personality = k; ns.RefreshPanel() end)
 
-  local chLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  chLabel:SetPoint("TOPLEFT", 26, yy(-366))
-  chLabel:SetText("Channels: tick to use an accent, pick the voice for that channel")
+  ---------------------------------------------------------------------------
+  -- Channels page: per-channel toggle + voice, and the numbered channels.
+  ---------------------------------------------------------------------------
+  local cp = pages.channels
+  local chLabel = cp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+  chLabel:SetPoint("TOPLEFT", 6, -8)
+  chLabel:SetText("Tick to use an accent, pick the voice for that channel")
   for i, c in ipairs(channelList) do
-    local y = yy(-384 - (i - 1) * 32)
+    local y = -28 - (i - 1) * 32
     local key = c[1]
     local row = { key = key }
-    row.check = checkbox(f, c[2], 24, y, function(v) setChannel(key, v) end)
-    row.dd = dropdown(f, 134, y - 2, 200, voiceChoices, voiceText, function(mode)
+    row.check = checkbox(cp, c[2], 4, y, function(v) setChannel(key, v) end)
+    row.dd = dropdown(cp, 114, y - 2, 200, voiceChoices, voiceText, function(mode)
       setChannelVoice(key, mode)
       ns.RefreshPanel()
     end)
     rows[#rows + 1] = row
   end
 
-  local numLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  numLabel:SetPoint("TOPLEFT", 26, yy(-650))
+  local numLabel = cp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+  numLabel:SetPoint("TOPLEFT", 6, -28 - #channelList * 32 - 14)
   numLabel:SetText("Numbered channels (/1 to /10): tick to use an accent")
   numChecks = {}
   for n = 1, 10 do
     local key = "CHANNEL" .. n
-    numChecks[n] = checkbox(f, tostring(n), 24 + (n - 1) * 34, yy(-666), function(v) setChannel(key, v) end)
+    numChecks[n] = checkbox(cp, tostring(n), 4 + (n - 1) * 34, -28 - #channelList * 32 - 34, function(v) setChannel(key, v) end)
   end
 
-  -- Right column: preview, custom words, feedback. Fixed positions (no yy offset).
-  local pv = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  pv:SetPoint("TOPLEFT", RX + 2, -46)
-  pv:SetText("Preview")
-  local input = CreateFrame("EditBox", nil, f, "InputBoxTemplate")
-  input:SetSize(320, 22)
-  input:SetPoint("TOPLEFT", RX + 6, -64)
+  ---------------------------------------------------------------------------
+  -- Preview page: type a line, see it translated with the current settings.
+  ---------------------------------------------------------------------------
+  local pvp = pages.preview
+  local pv = pvp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+  pv:SetPoint("TOPLEFT", 4, -8)
+  pv:SetText("Type a line to preview it in your current voice")
+  local input = CreateFrame("EditBox", nil, pvp, "InputBoxTemplate")
+  input:SetSize(420, 22)
+  input:SetPoint("TOPLEFT", 8, -28)
   input:SetAutoFocus(false)
   input:SetMaxLetters(200)
   input:SetScript("OnTextChanged", function(self) updatePreview(self:GetText()) end)
@@ -327,55 +409,55 @@ local function build()
   input:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
   f.input = input
 
-  previewOut = f:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-  previewOut:SetPoint("TOPLEFT", RX + 4, -94)
-  previewOut:SetWidth(324)
+  previewOut = pvp:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+  previewOut:SetPoint("TOPLEFT", 6, -62)
+  previewOut:SetWidth(430)
   previewOut:SetJustifyH("LEFT")
   previewOut:SetJustifyV("TOP")
-  previewOut:SetHeight(50)
+  previewOut:SetHeight(120)
 
-  -- Custom words: player-defined substitutions, gated by category to where they apply.
-  local cwTitle = f:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
-  cwTitle:SetPoint("TOPLEFT", RX + 2, -160)
-  cwTitle:SetText("Custom words")
-  local cwSub = f:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-  cwSub:SetPoint("TOPLEFT", RX + 2, -180)
+  ---------------------------------------------------------------------------
+  -- Custom Words page: player-defined substitutions, gated by category.
+  ---------------------------------------------------------------------------
+  local cwp = pages.custom
+  local cwSub = cwp:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+  cwSub:SetPoint("TOPLEFT", 4, -8)
   cwSub:SetText("Add your own swap below. These run before any voice's own rules, so they always win and a voice can never swap them back.")
-  cwSub:SetWidth(330)
+  cwSub:SetWidth(440)
   cwSub:SetJustifyH("LEFT")
 
-  local fromLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  fromLabel:SetPoint("TOPLEFT", RX + 2, -232)
+  local fromLabel = cwp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+  fromLabel:SetPoint("TOPLEFT", 4, -40)
   fromLabel:SetText("Replace:")
-  customFrom = CreateFrame("EditBox", nil, f, "InputBoxTemplate")
+  customFrom = CreateFrame("EditBox", nil, cwp, "InputBoxTemplate")
   customFrom:SetSize(330, 22)
-  customFrom:SetPoint("TOPLEFT", RX + 6, -248)
+  customFrom:SetPoint("TOPLEFT", 8, -56)
   customFrom:SetAutoFocus(false)
   customFrom:SetMaxLetters(60)
   customFrom:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
 
-  local toLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  toLabel:SetPoint("TOPLEFT", RX + 2, -280)
+  local toLabel = cwp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+  toLabel:SetPoint("TOPLEFT", 4, -86)
   toLabel:SetText("With:")
-  customTo = CreateFrame("EditBox", nil, f, "InputBoxTemplate")
+  customTo = CreateFrame("EditBox", nil, cwp, "InputBoxTemplate")
   customTo:SetSize(330, 22)
-  customTo:SetPoint("TOPLEFT", RX + 6, -296)
+  customTo:SetPoint("TOPLEFT", 8, -102)
   customTo:SetAutoFocus(false)
   customTo:SetMaxLetters(60)
   customTo:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
 
-  local catLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  catLabel:SetPoint("TOPLEFT", RX + 2, -328)
+  local catLabel = cwp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+  catLabel:SetPoint("TOPLEFT", 4, -132)
   catLabel:SetText("Applies to:")
   customCategory = "other"
-  customCategoryDD = dropdown(f, RX, -346, 200, function() return ns.CustomCategories end,
+  customCategoryDD = dropdown(cwp, 2, -150, 200, function() return ns.CustomCategories end,
     function(c) return ns.CustomCategoryLabels[c] end,
     function(c) customCategory = c; UIDropDownMenu_SetText(customCategoryDD, ns.CustomCategoryLabels[c]) end)
   UIDropDownMenu_SetText(customCategoryDD, ns.CustomCategoryLabels.other)
 
-  local addBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+  local addBtn = CreateFrame("Button", nil, cwp, "UIPanelButtonTemplate")
   addBtn:SetSize(100, 22)
-  addBtn:SetPoint("TOPLEFT", RX + 226, -346)
+  addBtn:SetPoint("TOPLEFT", 228, -150)
   addBtn:SetText("Add")
   addBtn:SetScript("OnClick", function()
     local ok, info = ns.AddCustomWord(customFrom:GetText(), customTo:GetText(), customCategory)
@@ -388,36 +470,41 @@ local function build()
     end
   end)
 
-  customStatus = f:CreateFontString(nil, "ARTWORK", "GameFontRedSmall")
-  customStatus:SetPoint("TOPLEFT", RX + 2, -378)
-  customStatus:SetWidth(330)
+  customStatus = cwp:CreateFontString(nil, "ARTWORK", "GameFontRedSmall")
+  customStatus:SetPoint("TOPLEFT", 4, -182)
+  customStatus:SetWidth(440)
   customStatus:SetJustifyH("LEFT")
 
-  local listLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-  listLabel:SetPoint("TOPLEFT", RX + 2, -394)
+  local listLabel = cwp:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+  listLabel:SetPoint("TOPLEFT", 4, -200)
   listLabel:SetText("Your custom words")
-  local cwScroll = CreateFrame("ScrollFrame", "RPMaxxerCustomScroll", f, "UIPanelScrollFrameTemplate")
-  cwScroll:SetPoint("TOPLEFT", RX + 2, -412)
-  cwScroll:SetSize(306, 140)
+  local cwScroll = CreateFrame("ScrollFrame", "RPMaxxerCustomScroll", cwp, "UIPanelScrollFrameTemplate")
+  cwScroll:SetPoint("TOPLEFT", 4, -218)
+  cwScroll:SetSize(400, 150)
   local cwContent = CreateFrame("Frame", nil, cwScroll)
-  cwContent:SetSize(290, 140)
+  cwContent:SetSize(384, 150)
   cwScroll:SetScrollChild(cwContent)
   f.customContent = cwContent
 
-  checks.feedback = checkbox(f, "Help improve the addon (saves word counts locally)", RX, -576, function(v)
+  ---------------------------------------------------------------------------
+  -- Feedback page: optional local word-count collection, export/clear.
+  ---------------------------------------------------------------------------
+  local fbp = pages.feedback
+  checks.feedback = checkbox(fbp, "Help improve the addon (saves word counts locally)", 4, -8, function(v)
     ns.GetAccountDB().feedback.enabled = v
   end)
-  local exp = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+  local exp = CreateFrame("Button", nil, fbp, "UIPanelButtonTemplate")
   exp:SetSize(110, 22)
-  exp:SetPoint("TOPLEFT", RX + 2, -604)
+  exp:SetPoint("TOPLEFT", 6, -40)
   exp:SetText("Export")
   exp:SetScript("OnClick", function() ns.ShowExport() end)
-  local clr = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+  local clr = CreateFrame("Button", nil, fbp, "UIPanelButtonTemplate")
   clr:SetSize(110, 22)
   clr:SetPoint("LEFT", exp, "RIGHT", 8, 0)
   clr:SetText("Clear")
   clr:SetScript("OnClick", function() ns.ClearFeedback() end)
 
+  showPage("general")
   f:SetScript("OnShow", function() ns.RefreshPanel() end)
   return f
 end

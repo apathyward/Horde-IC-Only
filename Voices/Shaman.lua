@@ -124,7 +124,7 @@ ns.RegisterVoice({
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras and math.random() < (level == "thick" and 0.15 or 0.03) then
-      s = E.Pick(preface) .. " " .. s:sub(1, 1):lower() .. s:sub(2)
+      s = E.Pick(preface) .. " " .. E.LowerFirst(s)
     end
     return s
   end,

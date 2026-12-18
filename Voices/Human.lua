@@ -104,7 +104,10 @@ local thick = E.Compile({
   { "look", "behold" }, { "see", "behold", chance = 0.3 }, { "go", "proceed" }, { "come", "approach" }, { "give", "render" },
   { "ask", "entreat" }, { "tell", "inform" }, { "say", "declare" }, { "said", "declared" }, { "thing", "matter" }, { "things", "matters" },
   { "ale", "a flagon" }, { "monster", "beast" }, { "monsters", "beasts" }, { "thief", "cutpurse" }, { "thieves", "cutpurses" },
-  { "defias", "the Defias scum" }, { "orcs", "the greenskins" }, { "orc", "greenskin" }, { "horde", "the Horde" },
+  { "defias", "the Defias scum" }, { "orcs", "the greenskins" }, { "orc", "greenskin" },
+  -- "the horde" is matched first so it wins over the single-word rule below and doesn't
+  -- double up into "the the Horde".
+  { "the horde", "the Horde" }, { "horde", "the Horde" },
   { "big", "great" }, { "little", "small" }, { "lots of", "a great many" }, { "a lot of", "a great many" }, { "many", "a great many" },
   { "afraid", "afeared" }, { "scared", "afeared" }, { "forget", "forget" }, { "remember", "recall" }, { "wrong", "amiss" },
 })

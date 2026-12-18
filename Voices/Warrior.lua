@@ -104,7 +104,7 @@ local normal = E.Compile(E.Everyday(everyday, {
 }))
 
 local thick = E.Compile({
-  { "i am", "I" }, { "i will", "I'll" }, { "i would", "I" }, { "i think", "" }, { "i believe", "" },
+  { "i am", "I'm" }, { "i will", "I'll" }, { "i would", "I" }, { "i think", "" }, { "i believe", "" },
   { "please", "" }, { "kindly", "" }, { "would you", "will you" }, { "could you", "can you" },
   { "going to", "gonna" }, { "want to", "wanna" }, { "that is", "that's" }, { "it is", "it's" },
 })

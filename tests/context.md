@@ -1,0 +1,23 @@
+# tests/
+
+Both scripts run under plain `lua5.1` (no WoW client needed) by stubbing the handful of WoW API
+functions the addon touches (`CreateFrame`, `UnitRace`, `UnitClass`, `UnitSex`, `UnitExists`,
+`UnitIsPlayer`, `geterrorhandler`, `SlashCmdList`) and then `loadfile`-ing every `.lua` path listed
+in `RPMaxxer.toc`, **except** anything under `Interface\` (those need real UI templates — see
+`Interface/context.md`).
+
+- `run.lua` — unit-style checks (`check(name, condition, ...)`), covering engine mechanics
+  (`E.Compile`/`E.Apply`/`E.Everyday`/`E.Speak`), settings migration, individual voice bug fixes,
+  and the gender-detection helpers. Has a short list of pre-existing flaky/failing cases unrelated
+  to most changes (see the root `context.md`); don't chase those unless specifically asked to.
+- `samples.lua` — golden-corpus audit (`lua5.1 tests/samples.lua [show]`). Runs every corpus line
+  through every registered voice/level (via `ns.voiceOrder`, so new voices are covered
+  automatically) and fails on structural defects (double punctuation, repeated words, wrong
+  article, broken color/hyperlink codes, text over 255 bytes, missing capitalization) or a
+  modern/slang word that should have been translated but wasn't. Pass `show` to print five example
+  lines per voice/level — useful for eyeballing a new voice or lexicon rule's actual output.
+
+## When adding a test
+Prefer `run.lua` for anything with a precise expected condition (a specific bug fix, a specific
+helper's return value). Use `samples.lua`'s corpus only for broad "does this still look right
+across every voice" coverage, not for one specific assertion.

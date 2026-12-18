@@ -104,7 +104,10 @@ local thick = E.Compile({
   { "good luck", "Elune-adore" }, { "blessing", "Elune's blessing" }, { "the forest", "Ashenvale" }, { "forest", "Ashenvale" },
   { "warrior", "sentinel" }, { "warriors", "sentinels" }, { "soldier", "sentinel" }, { "soldiers", "sentinels" }, { "guard", "sentinel" }, { "guards", "sentinels" },
   { "hunter", "huntress" }, { "druid", "shan'do" }, { "teacher", "shan'do" }, { "master", "shan'do" }, { "student", "thero'shan" }, { "apprentice", "thero'shan" },
-  { "orc", "green-skinned despoiler" }, { "orcs", "green-skinned despoilers" }, { "horde", "the Horde" }, { "monster", "fell beast" }, { "monsters", "fell beasts" },
+  { "orc", "green-skinned despoiler" }, { "orcs", "green-skinned despoilers" },
+  -- "the horde" is matched first so it wins over the single-word rule below and doesn't
+  -- double up into "the the Horde".
+  { "the horde", "the Horde" }, { "horde", "the Horde" }, { "monster", "fell beast" }, { "monsters", "fell beasts" },
   { "world", "Azeroth" }, { "earth", "the world-soul" }, { "ground", "the earth" }, { "sky", "the heavens" }, { "stars", "Elune's tears" }, { "star", "Elune's tear" },
   { "i am", "I am" }, { "want", "wish" }, { "need", "have need of" }, { "look", "behold" }, { "see", "behold", chance = 0.3 }, { "big", "vast" }, { "small", "slight" },
   { "afraid", "fearful" }, { "scared", "fearful" }, { "remember", "recall" }, { "forget", "let fade" }, { "wrong", "amiss" }, { "fine", "well" },
