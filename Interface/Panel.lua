@@ -53,6 +53,7 @@ end
 local function genderLabelFor(mode)
   if mode == "auto" then return "Auto (detect from character)" end
   if mode == "male" then return "Male" end
+  if mode == "neutral" then return "Neutral (they/them)" end
   return "Female"
 end
 
@@ -257,8 +258,8 @@ local function build()
 
   local genderLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
   genderLabel:SetPoint("TOPLEFT", 26, yy(-186))
-  genderLabel:SetText("Gender (for words like \"brother\"/\"sister\")")
-  genderDD = dropdown(f, 24, yy(-204), 330, function() return { "auto", "male", "female" } end, genderLabelFor,
+  genderLabel:SetText("Gender (for words like \"brother\"/\"sister\"/\"sibling\")")
+  genderDD = dropdown(f, 24, yy(-204), 330, function() return { "auto", "male", "female", "neutral" } end, genderLabelFor,
     function(k) d.gender = k; ns.RefreshPanel() end)
 
   local levelLabel = f:CreateFontString(nil, "ARTWORK", "GameFontNormal")

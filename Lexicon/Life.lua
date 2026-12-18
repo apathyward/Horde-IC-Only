@@ -91,8 +91,10 @@ ns.AddLexicon({
   { "tired", "weary" }, { "exhausted", "bone-weary" }, { "sleepy", "drowsy" }, { "bored", "restless" },
   { "boring", "dull" }, { "stressed", "troubled" }, { "anxious", "uneasy" }, { "depressed", "heavy of heart" },
   { "angry", "wrathful" }, { "mad", "wrathful", chance = 0 }, { "pissed", "wrathful" }, { "annoyed", "vexed" },
-  { "annoying", "vexing" }, { "awkward", "ill at ease" }, { "weird", "strange" }, { "crazy", "mad" },
-  { "insane", "mad" }, { "hilarious", "uproarious" }, { "funny", "amusing" }, { "cute", "charming" },
+  { "annoying", "vexing" }, { "awkward", "ill at ease" }, { "weird", "strange" },
+  -- "crazy"/"insane" are left for each voice's own rules (like "mad" above), so a voice that
+  -- softens anger with its own "mad" rule can't misfire on "that's crazy" meaning "wild/odd".
+  { "crazy", "wild", chance = 0 }, { "insane", "touched", chance = 0 }, { "hilarious", "uproarious" }, { "funny", "amusing" }, { "cute", "charming" },
   { "hot", "comely", chance = 0 }, { "ugly", "foul to look upon" }, { "stupid", "dim-witted" },
   { "dumb", "dim-witted" }, { "idiot", "fool" }, { "idiots", "fools" }, { "jerk", "scoundrel" },
   { "asshole", "scoundrel" }, { "bastard", "scoundrel" }, { "crap", "dung" }, { "shit", "dung" },

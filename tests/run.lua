@@ -527,6 +527,16 @@ do
   check("gender override works the other way too", overridden2:find("brother"), overridden2)
   ns.GetDB().gender = "auto" -- restore default for any later test
 
+  -- Neutral (they/them) is a settings-only pick; UnitSex never reports it on its own.
+  ns.GetDB().gender = "neutral"
+  local neutral = E.Speak("orc", "normal", "You are a good friend.", 255, { ic = false })
+  check("orc neutral friend -> sibling", neutral:find("sibling"), neutral)
+  local neutralWarrior = E.Speak("warrior", "normal", "You are a good friend.", 255, { ic = false })
+  check("warrior neutral friend -> shield-sibling", neutralWarrior:find("shield%-sibling"), neutralWarrior)
+  local neutralThick = E.Speak("orc", "thick", "You are a good friend.", 255, { ic = false })
+  check("orc neutral thick friend -> clanmate", neutralThick:lower():find("clanmate"), neutralThick)
+  ns.GetDB().gender = "auto" -- restore default for any later test
+
   UnitSex = function() return 2 end -- restore default for any later test
 end
 

@@ -82,12 +82,16 @@ local normal = E.Compile(E.Everyday(everyday, {
   -- orders become requests
   { "give me", "could I have" }, { "you need to", "you might want to" }, { "you have to", "it might help to" }, { "you should", "you might" }, { "you must", "please" },
   { "shut up", "hush now, dear" }, { "be quiet", "hush now, dear" }, { "go away", "could you give me a moment" }, { "leave me alone", "I need a little space, sorry" },
-  { "hurry up", "whenever you're ready, no rush" }, { "come on", "come along" }, { "do it", "if you could" }, { "now", "when you can", chance = 0.4 },
+  { "hurry up", "whenever you're ready, no rush" }, { "come on", "come along" }, { "do it", "if you could" },
+  -- these "now" phrases are about time, not a command, so they're spared the softening below
+  { "right now", "right now" }, { "for now", "for now" }, { "just now", "just now" }, { "by now", "by now" },
+  { "now", "when you can", chance = 0.4 },
   -- sharp words soften
   { "stupid", "a bit silly" }, { "idiot", "silly goose" }, { "moron", "silly goose" }, { "noob", "newcomer" }, { "fool", "dear" }, { "loser", "friend" },
   { "hate", "don't love" }, { "hated", "didn't love" }, { "ugly", "unusual" }, { "terrible", "rough" }, { "horrible", "rough" }, { "awful", "rough" }, { "worst", "hardest" },
   { "bad", "not great, but we'll manage" }, { "sucks", "is hard, I know" }, { "fail", "stumble" }, { "failed", "stumbled" }, { "wipe", "setback" }, { "wiped", "had a setback" },
   { "angry", "upset" }, { "mad", "upset" }, { "furious", "quite upset" }, { "annoying", "a little trying" }, { "annoyed", "a little worn" },
+  { "crazy", "quite something" }, { "insane", "quite something" },
   { "die", "fall" }, { "died", "fell" }, { "dead", "down" }, { "kill", "take care of" }, { "killed", "took care of" }, { "destroy", "see off" },
   { "scared", "nervous" }, { "afraid", "nervous" }, { "lonely", "in need of company" }, { "tired", "a little weary" }, { "sad", "a little low" },
   -- address
