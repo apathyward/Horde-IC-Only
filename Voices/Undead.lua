@@ -74,7 +74,7 @@ local everyday = {
   attack = { "kill them", "tear them apart", "for the dark lady" },
   run = { "flee", "run, if you still have legs", "fall back" },
   whatever = { "it matters little to the dead", "as you like" },
-  friend = { "friend", "breather" },
+  friend = { "friend", "breather", "kinsman", "kinswoman" },
   friends = { "everyone", "the living and the dead" },
   please = { "please", "if you would be so kind" },
   wait = { "wait", "patience, the dead have time", "a moment" },
@@ -309,14 +309,22 @@ local function apothecarySpeech(text, ctx, kind)
   return s
 end
 
+local genderSwaps = {
+  female = { kinsman = "kinswoman" },
+  male = { kinswoman = "kinsman" },
+}
+
 ns.RegisterVoice({
   key = "undead", label = "Undead", kind = "race", raceTokens = { "Scourge", "Undead" }, faction = "Horde",
   levels = { "normal", "thick", "apothecary" },
   levelNotes = { normal = "Locked jaw", thick = "Gutterspeak (clicks and clacks)", apothecary = "Royal Apothecary Society" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
-    if level == "thick" then return thickSpeech(text, ctx, kind) end
-    if level == "apothecary" then return apothecarySpeech(text, ctx, kind) end
-    return normalSpeech(text, ctx, kind)
+    local s
+    if level == "thick" then s = thickSpeech(text, ctx, kind)
+    elseif level == "apothecary" then s = apothecarySpeech(text, ctx, kind)
+    else s = normalSpeech(text, ctx, kind) end
+    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
+    return s
   end,
 })

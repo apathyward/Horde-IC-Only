@@ -138,16 +138,10 @@ end
 -- ns.TargetGender), swap it the one time it matters instead of leaving a dwarf calling a known
 -- woman "lad" or a known man "lass". Left alone (nil) for group chat or an unknown target, so
 -- the existing "lad"-by-default wording is unchanged there.
-local function addressForTarget(s, targetGender)
-  local map
-  if targetGender == "female" then map = { lad = "lass", lads = "lasses" }
-  elseif targetGender == "male" then map = { lass = "lad", lasses = "lads" }
-  else return s end
-  return (s:gsub("%a+", function(w)
-    local to = map[w:lower()]
-    if to then return E.MatchCase(w, to) end
-  end))
-end
+local genderSwaps = {
+  female = { lad = "lass", lads = "lasses" },
+  male = { lass = "lad", lasses = "lads" },
+}
 
 ns.RegisterVoice({
   key = "dwarf", label = "Dwarf", kind = "race", raceTokens = { "Dwarf", "DarkIronDwarf", "EarthenDwarf" }, faction = "Alliance", levels = { "normal", "thick" },
@@ -162,7 +156,7 @@ ns.RegisterVoice({
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras and level == "thick" and math.random() < 0.2 then s = E.Pick(openers) .. " " .. s end
-    if ctx.targetGender then s = addressForTarget(s, ctx.targetGender) end
+    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,
 })

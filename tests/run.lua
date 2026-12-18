@@ -743,4 +743,34 @@ do
   UnitExists, UnitIsPlayer, UnitSex = nil, nil, function() return 2 end -- restore defaults for any later test
 end
 
+-- Every race/class/form voice (not just Dwarf) now carries its own gendered term of address,
+-- applied via the shared E.AddressForTarget helper. Spot-check a representative spread
+-- (patois, lore-term, and real animal-gender vocabulary) rather than all ~19 individually.
+do
+  check("E.AddressForTarget swaps a single word for a known target",
+    E.AddressForTarget("brother", "female", { female = { brother = "sister" } }) == "sister")
+  check("E.AddressForTarget preserves capitalisation",
+    E.AddressForTarget("Brother", "female", { female = { brother = "sister" } }) == "Sister")
+  check("E.AddressForTarget leaves text alone with no matching gender table",
+    E.AddressForTarget("brother", "female", { male = { brother = "guy" } }) == "brother")
+  check("E.AddressForTarget leaves text alone with an unknown target gender",
+    E.AddressForTarget("brother", nil, { female = { brother = "sister" } }) == "brother")
+
+  local taurenF = E.Speak("tauren", "normal", "brother", 255, { ic = false, targetGender = "female" })
+  check("tauren swaps brother -> sister for a known female target: " .. taurenF, taurenF:lower():find("sister") ~= nil, taurenF)
+  local mageM = E.Speak("mage", "normal", "madam", 255, { ic = false, targetGender = "male" })
+  check("mage swaps madam -> sir for a known male target: " .. mageM, mageM:lower():find("%f[%a]sir%f[%A]") ~= nil, mageM)
+  local trollF = E.Speak("troll", "normal", "bruddah", 255, { ic = false, targetGender = "female" })
+  check("troll swaps bruddah -> sistah for a known female target: " .. trollF, trollF:lower():find("sistah") ~= nil, trollF)
+end
+
+-- "Lag" is translated the same consistent, RP-friendly way everywhere (no in-game jargon),
+-- regardless of which lexicon bucket a line's other words happen to come from.
+do
+  local out = E.Speak("human", "normal", "the lag is killing me", 255, { ic = true })
+  check("lag becomes turbulence: " .. out, out:lower():find("turbulence") ~= nil, out)
+  check("lag wording never leaks through: " .. out, not out:lower():find("%f[%a]lag%f[%A]"), out)
+end
+
 if fails == 0 then print("All tests passed") else os.exit(1) end
+

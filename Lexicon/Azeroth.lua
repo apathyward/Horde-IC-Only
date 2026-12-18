@@ -52,7 +52,11 @@ ns.AddLexicon({
   { "respawn", "rise again" }, { "spawn", "appear" }, { "spawns", "appears" }, { "spawned", "appeared" },
   { "debuff", "curse" }, { "debuffs", "curses" }, { "buff", "blessing" }, { "buffs", "blessings" },
   { "buffed", "blessed" }, { "nerf", "weaken" }, { "nerfed", "weakened" }, { "op", "unfairly strong" },
-  { "overpowered", "unfairly strong" }, { "lag", "delay" }, { "laggy", "slow" }, { "ping", "delay" },
+  { "overpowered", "unfairly strong" },
+  -- "Lag" and its forms all become one consistent, RP-friendly stand-in for connection trouble
+  -- (ley-line turbulence reads fine in any sentence shape: "the lag" -> "the turbulence").
+  { "lag", "turbulence" }, { "laggy", "turbulent" }, { "lagging", "turbulent" }, { "laggin", "turbulent" },
+  { "ping", "delay" },
   { "fps", "clarity" }, { "cooldown", "recovery" }, { "cooldowns", "recoveries" }, { "cd", "recovery" },
   { "cds", "recoveries" }, { "hp", "health" }, { "oom", "out of mana" },
   { "aoe", "area" }, { "dot", "lingering wound" }, { "dots", "lingering wounds" }, { "cc", "binding" },

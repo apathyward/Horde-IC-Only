@@ -35,7 +35,7 @@ local everyday = {
   attack = { "*pecks furiously*", "BWAK, attack", "peck peck peck" },
   run = { "BWAAAK run", "*scatters* run", "flee, cluck" },
   whatever = { "cluck, whatever", "*pecks* whatever" },
-  friend = { "friend", "flockmate" },
+  friend = { "friend", "flockmate", "rooster", "hen" },
   friends = { "friends", "the flock" },
   please = { "bwak, please", "cluck, please" },
   wait = { "*pecks* wait", "bwak, wait", "cluck, hold on" },
@@ -131,6 +131,11 @@ local sentenceStyles = {
   suggestive = { lead = { "cluck, I say we", "bawk, let's" }, chance = 0.2 },
 }
 
+local genderSwaps = {
+  female = { rooster = "hen" },
+  male = { hen = "rooster" },
+}
+
 ns.RegisterVoice({
   key = "chicken", label = "Chicken (travel form)", kind = "form", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
   translate = function(text, level, ctx)
@@ -154,6 +159,7 @@ ns.RegisterVoice({
         s = s .. " " .. E.Pick(lines[mark])
       end
     end
+    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,
 })

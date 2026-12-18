@@ -21,8 +21,8 @@ ns.AddLexicon({
   { "alt", "other hero" }, { "alts", "other heroes" }, { "twink", "gifted youth" },
   { "newb", "greenhorn" }, { "noobs", "greenhorns" }, { "scrub", "greenhorn" }, { "carry", "bear the burden" },
   { "carried", "bore the burden" }, { "afk", "away from my post" },
-  { "lag", "sluggishness" }, { "lagging", "sluggish" },
-  { "laggy", "sluggish" }, { "laggin", "sluggish" }, { "ping", "delay" }, { "fps", "swiftness of sight" },
+  -- lag/laggy/lagging/laggin are handled once, consistently, in Lexicon/Azeroth.lua.
+  { "ping", "delay" }, { "fps", "swiftness of sight" },
   { "glitch", "mishap" }, { "glitched", "went awry" }, { "bug", "mishap" }, { "bugged", "gone awry" },
   { "bugs", "mishaps" }, { "exploit", "cheat" }, { "exploiting", "cheating" }, { "hacker", "cheat" },
   { "hacks", "cheats" }, { "cheater", "cheat" }, { "bot", "mindless puppet" }, { "bots", "mindless puppets" },

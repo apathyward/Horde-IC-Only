@@ -36,7 +36,7 @@ local everyday = {
   attack = { "*lunges*", "*snarls* attack", "fangs out, pack" },
   run = { "*bolts* run", "scatter, pack", "flee, quickly" },
   whatever = { "*huffs* whatever", "the winds do not care" },
-  friend = { "friend", "packmate" },
+  friend = { "friend", "packmate", "brother", "sister" },
   friends = { "friends", "the pack" },
   please = { "*whines* please", "please, pack" },
   wait = { "*sits* wait", "hold, pack", "*waits* one moment" },
@@ -116,6 +116,11 @@ local sentenceStyles = {
   suggestive = { lead = { "I say we", "Let the pack: we should" }, chance = 0.2 },
 }
 
+local genderSwaps = {
+  female = { brother = "sister" },
+  male = { sister = "brother" },
+}
+
 ns.RegisterVoice({
   key = "ghostwolf", label = "Ghost Wolf form", kind = "form", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
@@ -135,6 +140,7 @@ ns.RegisterVoice({
       if not E.EndsWithMark(s) then s = s .. "." end
       s = s .. " " .. E.Pick(closers[mark])
     end
+    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,
 })

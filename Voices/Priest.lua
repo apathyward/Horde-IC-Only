@@ -36,7 +36,7 @@ local everyday = {
   attack = { "Strike", "Smite them", "Attack" },
   run = { "Fall back", "Retreat", "Run, I will shield you" },
   whatever = { "As you wish", "It matters little" },
-  friend = { "friend", "child" },
+  friend = { "friend", "child", "brother", "sister" },
   friends = { "friends", "my flock" },
   please = { "Please", "I ask you kindly" },
   wait = { "Wait", "A moment", "Patience" },
@@ -110,6 +110,11 @@ local sentenceStyles = {
   suggestive = { lead = { "I counsel that we", "Let us, in peace," }, chance = 0.25 },
 }
 
+local genderSwaps = {
+  female = { brother = "sister" },
+  male = { sister = "brother" },
+}
+
 ns.RegisterVoice({
   key = "priest", label = "Priest", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
@@ -123,6 +128,7 @@ ns.RegisterVoice({
     if ctx.extras and math.random() < (level == "thick" and 0.12 or 0.03) then
       s = s .. " " .. E.Pick(blessings)
     end
+    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,
 })

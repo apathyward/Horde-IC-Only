@@ -36,7 +36,7 @@ local everyday = {
   attack = { "Strike", "Get them", "Now, hit them" },
   run = { "Vanish", "Scatter", "Get out" },
   whatever = { "Whatever", "Don't care" },
-  friend = { "friend", "partner" },
+  friend = { "friend", "partner", "brother", "sister" },
   friends = { "friends", "everyone" },
   please = { "Please", "Do me a favor" },
   wait = { "Wait", "Hold on", "Hang back" },
@@ -107,6 +107,11 @@ local sentenceStyles = {
   suggestive = { lead = { "Here's the job:", "I say we" }, chance = 0.25 },
 }
 
+local genderSwaps = {
+  female = { brother = "sister" },
+  male = { sister = "brother" },
+}
+
 ns.RegisterVoice({
   key = "rogue", label = "Rogue", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
@@ -122,6 +127,7 @@ ns.RegisterVoice({
     end
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
+    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,
 })

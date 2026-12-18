@@ -36,7 +36,7 @@ local everyday = {
   attack = { "For Gnomeregan", "Engage", "Fire everything", "Get them" },
   run = { "Run, run", "Evacuate", "Abort, abort" },
   whatever = { "Whatever you say", "Irrelevant", "Fine, fine" },
-  friend = { "friend", "colleague" },
+  friend = { "friend", "colleague", "sir", "madam" },
   friends = { "friends", "everyone", "colleagues" },
   please = { "Please", "Pretty please", "If you would" },
   wait = { "Wait, wait", "One moment", "Hold on a tick" },
@@ -119,6 +119,11 @@ local sentenceStyles = {
   imperative = { tail = { "Quickly now." }, chance = 0.15 },
 }
 
+local genderSwaps = {
+  female = { sir = "madam" },
+  male = { madam = "sir" },
+}
+
 ns.RegisterVoice({
   key = "gnome", label = "Gnome", kind = "race", raceTokens = { "Gnome", "Mechagnome" }, faction = "Alliance", levels = { "normal", "thick" },
   translate = function(text, level, ctx)
@@ -131,6 +136,7 @@ ns.RegisterVoice({
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras and level == "thick" and math.random() < 0.2 then s = E.Pick(openers) .. " " .. s end
+    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,
 })

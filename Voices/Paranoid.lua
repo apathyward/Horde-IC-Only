@@ -63,7 +63,7 @@ local everyday = {
 local greetHello = { "who's asking", "keep your voice down, hi", "careful what you say, greetings", "were you followed" }
 local greetBye = { "watch your back, bye", "stay vigilant, farewell", "bye, trust no one" }
 local greetMorning, greetEvening, greetNight = { "morning. did you check the locks" }, { "evening. they come out at dusk" }, { "good night. sleep with one eye open", "night. check under the bed" }
-local greetWhatNews = { "who wants to know", "the walls have ears, so, quiet", "something's off, I can feel it", "can't say, might be listening", "not much, allegedly" }
+local greetWhatNews = { "who wants to know", "the walls have ears, so hush", "something's off, I can feel it", "can't say, might be listening", "not much, allegedly" }
 local normal = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "every one of you", "you people" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -77,8 +77,8 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "how are you today", { "still being watched today, but fine", "can't be too careful today, but ok", "alert as always today", "holding up today, they haven't got me yet", "fine today, probably bugged, but fine" } },
   { "how are you doing", { "still being watched, but fine", "can't be too careful, but ok", "alert as always", "holding up, they haven't got me yet", "fine, probably bugged, but fine" } },
   { "how's it going", { "still being watched, but fine", "can't be too careful, but ok", "alert as always", "holding up, they haven't got me yet", "fine, probably bugged, but fine" } },
-  { "what's up", { "who wants to know", "the walls have ears, so, quiet", "something's off, I can feel it", "can't say, might be listening", "not much, allegedly" } },
-  { "what is up", { "who wants to know", "the walls have ears, so, quiet", "something's off, I can feel it", "can't say, might be listening", "not much, allegedly" } },
+  { "what's up", { "who wants to know", "the walls have ears, so hush", "something's off, I can feel it", "can't say, might be listening", "not much, allegedly" } },
+  { "what is up", { "who wants to know", "the walls have ears, so hush", "something's off, I can feel it", "can't say, might be listening", "not much, allegedly" } },
   { "nice to meet you", { "how do I know you're really you", "we'll see about that", "suspicious, but nice to meet you", "can't be too careful, nice to meet you", "noted, nice to meet you, I suppose" } },
   { "pleased to meet you", { "how do I know you're really you", "we'll see about that", "suspicious, but nice to meet you", "can't be too careful, nice to meet you", "noted, nice to meet you, I suppose" } },
   { "my name is", { "that's classified, but it's", "officially, it's", "don't repeat this, it's", "allegedly, it's", "for the record, it's" } },

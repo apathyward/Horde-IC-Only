@@ -35,7 +35,7 @@ local everyday = {
   attack = { "*pounces*", "claws out", "*hisses* attack" },
   run = { "*bolts* run", "run, mrow", "*scatters*" },
   whatever = { "*licks paw* whatever", "mrow, whatever" },
-  friend = { "friend", "packmate" },
+  friend = { "friend", "packmate", "tomcat", "queen" },
   friends = { "friends", "the pride" },
   please = { "*mewls* please", "mrrp, please" },
   wait = { "*sits* wait", "mrow, wait", "*tail twitch* hold on" },
@@ -141,6 +141,11 @@ local sentenceStyles = {
   suggestive = { lead = { "mrrp, I say we", "perhaps we should" }, chance = 0.2 },
 }
 
+local genderSwaps = {
+  female = { tomcat = "queen" },
+  male = { queen = "tomcat" },
+}
+
 ns.RegisterVoice({
   key = "cat", label = "Cat form", kind = "form", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
   translate = function(text, level, ctx)
@@ -162,6 +167,7 @@ ns.RegisterVoice({
         s = s .. " " .. E.Pick(lines[mark])
       end
     end
+    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,
 })

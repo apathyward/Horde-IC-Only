@@ -38,7 +38,7 @@ local everyday = {
   attack = { "Attack", "Let the wilds take them", "Strike" },
   run = { "Fall back", "Retreat", "Run, like the deer" },
   whatever = { "As nature wills", "It matters little" },
-  friend = { "friend" },
+  friend = { "friend", "brother", "sister" },
   friends = { "friends", "everyone" },
   please = { "Please", "I ask you, friend" },
   wait = { "Wait", "A moment", "Patience, like the oak" },
@@ -112,6 +112,11 @@ local sentenceStyles = {
   suggestive = { lead = { "I counsel that we", "Let the grove guide: we should" }, chance = 0.25 },
 }
 
+local genderSwaps = {
+  female = { brother = "sister" },
+  male = { sister = "brother" },
+}
+
 ns.RegisterVoice({
   key = "druidclass", label = "Druid (out of form)", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
@@ -125,6 +130,7 @@ ns.RegisterVoice({
     if ctx.extras and math.random() < (level == "thick" and 0.15 or 0.03) then
       s = E.Pick(preface) .. " " .. E.LowerFirst(s)
     end
+    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,
 })

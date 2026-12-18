@@ -35,7 +35,7 @@ local everyday = {
   attack = { "*bellows* attack", "tusks out", "HORF, attack" },
   run = { "*flops away* run", "hrrm, run", "waddle away" },
   whatever = { "hrrmph, whatever", "*yawns* whatever" },
-  friend = { "friend", "podmate" },
+  friend = { "friend", "podmate", "bull", "cow" },
   friends = { "friends", "the pod" },
   please = { "hrrm, please", "please, hrrmph" },
   wait = { "*flops* wait", "hrrm, wait", "hold on, hrrmph" },
@@ -124,6 +124,11 @@ local sentenceStyles = {
   suggestive = { lead = { "orrk, I say we", "perhaps the pod should" }, chance = 0.2 },
 }
 
+local genderSwaps = {
+  female = { bull = "cow" },
+  male = { cow = "bull" },
+}
+
 ns.RegisterVoice({
   key = "walrus", label = "Walrus (aquatic form)", kind = "form", raceTokens = {}, levels = { "normal", "thick" }, allLower = true,
   translate = function(text, level, ctx)
@@ -142,6 +147,7 @@ ns.RegisterVoice({
       if not E.EndsWithMark(s) then s = s .. "." end
       s = s .. " " .. E.Pick(lines[mark])
     end
+    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,
 })

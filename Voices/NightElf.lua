@@ -35,7 +35,7 @@ local everyday = {
   attack = { "For Kalimdor", "Ande'thoras-ethil", "Strike now", "For the Kaldorei" },
   run = { "Fall back", "Into the trees", "Flee" },
   whatever = { "As you wish", "It is of no matter" },
-  friend = { "friend", "young one" },
+  friend = { "friend", "young one", "brother", "sister" },
   friends = { "friends", "everyone", "all of you" },
   please = { "Please", "I ask this of you", "If you would" },
   wait = { "Wait", "Patience", "A moment" },
@@ -123,6 +123,11 @@ local sentenceStyles = {
   imperative = { tail = { "Go, and be swift." }, chance = 0.1 },
 }
 
+local genderSwaps = {
+  female = { brother = "sister" },
+  male = { sister = "brother" },
+}
+
 ns.RegisterVoice({
   key = "nightelf", label = "Night Elf", kind = "race", raceTokens = { "NightElf" }, faction = "Alliance", levels = { "normal", "thick" },
   translate = function(text, level, ctx)
@@ -135,6 +140,7 @@ ns.RegisterVoice({
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras and level == "thick" and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end
+    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,
 })

@@ -36,7 +36,7 @@ local everyday = {
   attack = { "Attack", "Burn them", "Let the shadows feast" },
   run = { "Fall back", "Retreat", "Flee, mortals" },
   whatever = { "Whatever", "It matters not to the void" },
-  friend = { "friend", "mortal" },
+  friend = { "friend", "mortal", "brother", "sister" },
   friends = { "friends", "mortals" },
   please = { "Please", "If you would, mortal" },
   wait = { "Wait", "One moment", "Patience" },
@@ -112,6 +112,11 @@ local sentenceStyles = {
   suggestive = { lead = { "I propose we", "Let us, by the pact," }, chance = 0.25 },
 }
 
+local genderSwaps = {
+  female = { brother = "sister" },
+  male = { sister = "brother" },
+}
+
 ns.RegisterVoice({
   key = "warlock", label = "Warlock", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
@@ -125,6 +130,7 @@ ns.RegisterVoice({
     if ctx.extras and math.random() < (level == "thick" and 0.12 or 0.03) then
       s = s .. " " .. E.Pick(chuckles)
     end
+    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,
 })

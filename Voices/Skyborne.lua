@@ -39,7 +39,7 @@ local everyday = {
   attack = { "Strike", "Attack", "Selama ashal'anore" },
   run = { "Fall back", "Retreat", "Away, quickly" },
   whatever = { "Whatever you like", "It matters not" },
-  friend = { "friend" },
+  friend = { "friend", "lord", "lady" },
   friends = { "friends", "everyone" },
   please = { "Please", "If you would" },
   wait = { "Wait", "One moment", "Patience" },
@@ -166,6 +166,11 @@ local sentenceStyles = {
   imperative = { tail = { "If you would be so kind." }, chance = 0.15 },
 }
 
+local genderSwaps = {
+  female = { lord = "lady" },
+  male = { lady = "lord" },
+}
+
 ns.RegisterVoice({
   key = "skyborne", label = "Skyborne Elf", kind = "race", raceTokens = { "BloodElf", "Skyborne" }, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
@@ -179,6 +184,7 @@ ns.RegisterVoice({
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras and level == "thick" and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end
+    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,
 })

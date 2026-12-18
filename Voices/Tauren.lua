@@ -35,7 +35,7 @@ local everyday = {
   attack = { "Strike true", "Charge", "For the Earth Mother" },
   run = { "Fall back", "Away, quickly", "Retreat to the plains" },
   whatever = { "As the wind wills", "It matters little" },
-  friend = { "friend" },
+  friend = { "friend", "brother", "sister" },
   friends = { "friends", "my herd" },
   please = { "I ask you, friend", "Please, friend" },
   wait = { "Hold a moment", "Patience, friend", "Wait, friend" },
@@ -172,6 +172,11 @@ local function pause(s)
   return s:sub(1, p[1] - 1) .. "... " .. s:sub(p[2])
 end
 
+local genderSwaps = {
+  female = { brother = "sister" },
+  male = { sister = "brother" },
+}
+
 ns.RegisterVoice({
   key = "tauren", label = "Tauren", kind = "race", raceTokens = { "Tauren" }, faction = "Horde", levels = { "normal", "thick" },
   translate = function(text, level, ctx)
@@ -186,6 +191,7 @@ ns.RegisterVoice({
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if level == "thick" and ctx.extras and math.random() < 0.15 then s = E.Pick(openers) .. " " .. s end
+    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,
 })

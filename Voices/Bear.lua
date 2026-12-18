@@ -40,7 +40,7 @@ local function phrasesFor(name)
     attack = { "bear smash", "rawr, attack", "*charges*" },
     run = { "run cub", "run, run" },
     whatever = { "*shrugs*", "bear not care" },
-    friend = { "cub" },
+    friend = { "cub", "brother", "sister" },
     friends = { "cubs", "all cubs" },
     please = { "please", "please cub" },
     wait = { "wait", "wait cub", "*sits* wait" },
@@ -201,6 +201,11 @@ local sentenceStyles = {
   exclamation = { tail = { "Rawr!" }, chance = 0.2 },
 }
 
+local genderSwaps = {
+  female = { brother = "sister" },
+  male = { sister = "brother" },
+}
+
 ns.RegisterVoice({
   key = "bear", label = "Bear form", kind = "form", raceTokens = {}, levels = { "normal" }, allLower = true,
   translate = function(text, _, ctx)
@@ -223,6 +228,7 @@ ns.RegisterVoice({
         s = s .. " " .. E.Pick(closers)
       end
     end
+    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,
 })

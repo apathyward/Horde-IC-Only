@@ -97,6 +97,24 @@ local function matchCase(src, to)
 end
 E.MatchCase = matchCase
 
+-- Post-process pass shared by every voice that has a gendered term of address (Dwarf's
+-- "lad"/"lass" and similar): swaps a voice's own gendered words for the correct one when the
+-- line is being said to a known-gender listener (ctx.targetGender), case-preserved via
+-- E.MatchCase. `swaps` is `{ female = { word = replacement, ... }, male = { ... } }` - each side
+-- only lists the words that need to change *for that target*, so a dwarf greeting someone whose
+-- sex isn't known (ctx.targetGender == nil) is left exactly as it is today. Caveat: this is a
+-- whole-string word swap, so it can also "correct" a word the player used about a third party
+-- (e.g. "that lad over there") rather than the person being addressed - accepted the same way
+-- Dwarf's original version was, since distinguishing the two would need real sentence parsing.
+function E.AddressForTarget(s, targetGender, swaps)
+  local map = swaps and swaps[targetGender]
+  if not map then return s end
+  return (s:gsub("%a+", function(w)
+    local to = map[w:lower()]
+    if to then return matchCase(w, to) end
+  end))
+end
+
 ---------------------------------------------------------------------------
 -- Rule lists: { "phrase", "replacement" | { choices } | function(src), chance = 0..1 }
 -- Phrases are whole words, case-insensitive; the longest phrase starting at a word wins.
@@ -452,15 +470,21 @@ function E.ApplySentenceStyle(s, kind, styles)
   if not style then return s end
   if random() >= (style.chance or 0.25) then return s end
   if style.lead then
-    if kind == "suggestive" then
-      for _, pat in ipairs(suggestiveStrip) do
-        local stripped = s:gsub(pat, "")
-        if stripped ~= s then s = stripped; break end
+    -- A colon/comma lead stacked onto a reply that is already a comma-joined compound (e.g. a
+    -- combined greeting + "how are you" answer) piles up into an unreadable run-on sentence, so
+    -- skip the lead in that case and let the already-flavorful reply stand on its own.
+    local _, commaCount = s:gsub(",", "")
+    if commaCount < 2 then
+      if kind == "suggestive" then
+        for _, pat in ipairs(suggestiveStrip) do
+          local stripped = s:gsub(pat, "")
+          if stripped ~= s then s = stripped; break end
+        end
+        s = s:gsub("%?%s*$", ".")
       end
-      s = s:gsub("%?%s*$", ".")
+      s = s:gsub("^(%u)", function(c) return c:lower() end)
+      s = E.Pick(style.lead) .. " " .. s
     end
-    s = s:gsub("^(%u)", function(c) return c:lower() end)
-    s = E.Pick(style.lead) .. " " .. s
   end
   if style.tail then
     local bare, mark = s:match("^(.-)([%.!%?]*)$")

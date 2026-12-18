@@ -35,7 +35,7 @@ local everyday = {
   attack = { "Get 'em mon", "Stab 'em, mon", "Taz'dingo" },
   run = { "Run mon", "Get outta here mon" },
   whatever = { "Whateva mon", "Don' matter, mon" },
-  friend = { "mon" },
+  friend = { "mon", "bruddah", "sistah" },
   friends = { "everybody", "all ya mons" },
   please = { "Please mon", "Do it for me, mon" },
   wait = { "Hold on mon", "Wait up, mon", "One sec, mon" },
@@ -168,6 +168,11 @@ local function thWords(w)
   end
 end
 
+local genderSwaps = {
+  female = { bruddah = "sistah" },
+  male = { sistah = "bruddah" },
+}
+
 ns.RegisterVoice({
   key = "troll", label = "Troll", kind = "race", raceTokens = { "Troll" }, faction = "Horde", levels = { "normal", "thick" },
   translate = function(text, level, ctx)
@@ -182,6 +187,7 @@ ns.RegisterVoice({
     if ctx.extras then s = E.ApplySentenceStyle(s, kind, sentenceStyles) end
     s = E.Tidy(s)
     if ctx.extras and level == "thick" and math.random() < 0.2 then s = E.Pick(openers) .. " " .. s end
+    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,
 })

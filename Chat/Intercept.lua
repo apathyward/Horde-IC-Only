@@ -49,7 +49,11 @@ function ns.ProcessInput(raw, chatType, channelNum, whisperTarget)
   local voice = ns.ActiveVoice(ctype)
   if not voice then return raw end
 
-  local targetGender = ctype == "WHISPER" and ns.TargetGender and ns.TargetGender(whisperTarget) or nil
+  -- Resolve for every channel, not just whispers: ns.TargetGender already only trusts an
+  -- explicit whisper name or a real player /target (never an NPC), so widening this doesn't
+  -- introduce any new guessing - it just lets SAY/YELL/party/etc. benefit the same way whispers
+  -- already did when the player happens to have a player-type unit targeted.
+  local targetGender = ns.TargetGender and ns.TargetGender(whisperTarget) or nil
   local out = E.Speak(voice, ns.ActiveLevel(voice), body, 255 - #prefix,
     { ic = d.ic, personality = ns.ActivePersonality(ctype), targetGender = targetGender })
   if ctype ~= "WHISPER" then ns.CollectWords(body) end

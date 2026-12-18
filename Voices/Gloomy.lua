@@ -64,7 +64,7 @@ local everyday = {
 local greetHello = { "oh. hello", "hi, if you must", "greetings, for what it's worth", "oh. it's you" }
 local greetBye = { "goodbye, I guess", "farewell, not that it changes much", "bye, I suppose" }
 local greetMorning, greetEvening, greetNight = { "good morning. allegedly", "morning. another one" }, { "good evening. it got dark again" }, { "good night. not that I'll sleep", "night. whatever" }
-local greetWhatNews = { "nothing good, probably", "not much, as usual", "the sky, same as always, I suppose", "oh, nothing worth mentioning", "just getting through it" }
+local greetWhatNews = { "nothing good, probably", "not much, as usual", "the same gray sky, I suppose", "oh, nothing worth mentioning", "just getting through it" }
 local normal = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "the rest of you" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -78,8 +78,8 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "how are you today", { "oh, you know, the usual, today", "could be worse today, probably", "still here today, somehow", "about as well as can be expected today", "same as always today, unfortunately" } },
   { "how are you doing", { "oh, you know, the usual", "could be worse, probably", "still here, somehow", "about as well as can be expected", "same as always, unfortunately" } },
   { "how's it going", { "oh, you know, the usual", "could be worse, probably", "still here, somehow", "about as well as can be expected", "same as always, unfortunately" } },
-  { "what's up", { "nothing good, probably", "not much, as usual", "the sky, same as always, I suppose", "oh, nothing worth mentioning", "just getting through it" } },
-  { "what is up", { "nothing good, probably", "not much, as usual", "the sky, same as always, I suppose", "oh, nothing worth mentioning", "just getting through it" } },
+  { "what's up", { "nothing good, probably", "not much, as usual", "the same gray sky, I suppose", "oh, nothing worth mentioning", "just getting through it" } },
+  { "what is up", { "nothing good, probably", "not much, as usual", "the same gray sky, I suppose", "oh, nothing worth mentioning", "just getting through it" } },
   { "nice to meet you", { "nice to meet you too, I suppose", "well, that's something, I guess", "hope it works out better than usual", "nice of you to say, anyway", "a pleasure, for now" } },
   { "pleased to meet you", { "nice to meet you too, I suppose", "well, that's something, I guess", "hope it works out better than usual", "nice of you to say, anyway", "a pleasure, for now" } },
   { "my name is", { "they call me", "it's, for what it's worth", "I'm", "I suppose I'm", "I go by" } },

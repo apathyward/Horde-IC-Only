@@ -36,7 +36,7 @@ local everyday = {
   attack = { "Attack", "Burn them", "Unleash the arcane" },
   run = { "Blink away", "Retreat", "Fall back" },
   whatever = { "Whatever", "Irrelevant" },
-  friend = { "friend", "colleague" },
+  friend = { "friend", "colleague", "sir", "madam" },
   friends = { "friends", "colleagues" },
   please = { "Please", "If you would" },
   wait = { "Wait", "One moment", "Patience" },
@@ -114,6 +114,11 @@ local sentenceStyles = {
 -- Academic footnotes: the Kirin Tor habit of hedging every claim with a precise qualifier.
 local footnotes = { "(approximately)", "(per my calculations)", "(assuming standard conditions)", "(pending peer review)" }
 
+local genderSwaps = {
+  female = { sir = "madam" },
+  male = { madam = "sir" },
+}
+
 ns.RegisterVoice({
   key = "mage", label = "Mage", kind = "class", raceTokens = {}, levels = { "normal", "thick" },
   translate = function(text, level, ctx)
@@ -127,6 +132,7 @@ ns.RegisterVoice({
     if ctx.extras and math.random() < (level == "thick" and 0.12 or 0.03) then
       s = s .. " " .. E.Pick(footnotes)
     end
+    if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s
   end,
 })
