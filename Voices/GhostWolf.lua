@@ -60,10 +60,10 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "the spirits greet you", "well met, spirit-kin", "hoy", "the ancestors see you" }
-local greetBye = { "run with the ancestors", "until the spirits call again", "the winds carry you" }
-local greetMorning, greetEvening, greetNight = { "the sun spirit rises, good morning" }, { "the spirits gather at dusk, good evening" }, { "rest, the ancestors keep watch", "good night, spirit-kin" }
-local greetWhatNews = { "what calls the spirit", "what stirs the wind", "what do the ancestors say", "speak, packmate", "what troubles the pack" }
+local greetHello = { "the spirits greet you", "well met, spirit-kin", "hoy", "the ancestors see you", "the wind carries your scent", "well found, packmate" }
+local greetBye = { "run with the ancestors", "until the spirits call again", "the winds carry you", "go swift. the pack remembers" }
+local greetMorning, greetEvening, greetNight = { "the sun spirit rises, good morning", "the sun spirit wakes with you" }, { "the spirits gather at dusk, good evening", "the pack gathers as the light fades" }, { "rest, the ancestors keep watch", "good night, spirit-kin", "the stars watch over the pack tonight" }
+local greetWhatNews = { "what calls the spirit", "what stirs the wind", "what do the ancestors say", "speak, packmate", "what troubles the pack", "what does the pack need", "speak, the spirits are listening" }
 local words = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "the pack" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -100,6 +100,7 @@ local words = E.Compile(E.Everyday(everyday, {
   { "happy", "howling with joy" }, { "tired", "spirit-worn" }, { "weary", "spirit-worn" },
   { "gold", "trinkets" }, { "coin", "trinkets" }, { "money", "trinkets" },
   { "hurry", "run with the wind" }, { "afraid", "spirit-shaken" }, { "scared", "spirit-shaken" },
+  { "danger", "peril" }, { "totem", "spirit anchor" },
 }))
 
 local closers = {

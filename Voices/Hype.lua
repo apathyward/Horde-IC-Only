@@ -39,6 +39,7 @@ local everyday = {
   friend = { "friend" },
   friends = { "everyone", "squad" },
   please = { "Please", "Come on, please" },
+  thanks = { "Thanks! Let's keep going!" },
   wait = { "Wait", "Hold up", "One sec" },
   help = { "Help", "Help, help", "Need help here" },
   ready = { "READY", "Ready, let's go", "So ready" },
@@ -85,7 +86,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "yes", "absolutely" }, { "aye", "absolutely" }, { "ok", "you got it" }, { "okay", "you got it" },
   { "very well", "you got it" }, { "alright", "you got it" }, { "all right", "you got it" },
   { "sure", "count me in" }, { "indeed", "for sure" }, { "no", "not this time, but good effort" },
-  { "thank you", "thank YOU, team" }, { "thanks", "appreciate you" },
+  { "thank you", { "thank YOU, team", "Thanks, team!" } }, { "thanks", { "appreciate you", "Thanks, team!" } },
   { "sorry", "my bad, let's keep going" }, { "my apologies", "my bad, let's keep going" },
   { "good luck", "you've got this" }, { "see you later", "see you soon, champ" },
   { "wow", "whoa, nice" }, { "ha", "haha, love it" }, { "ha ha", "haha, love it" }, { "heh", "haha" },
@@ -103,11 +104,11 @@ local thick = E.Compile({
   { "that is", "that's, seriously," },
 })
 
-local openers = { "Hey team!", "Alright, let's do this.", "Woo!" }
+local openers = { "Hey team!", "Alright, let's do this.", "Woo!", "Let's run it back!", "Big moment!" }
 
 local sentenceStyles = {
   question = { lead = { "Quick question, team:", "Hey, real talk:" }, chance = 0.25 },
-  exclamation = { tail = { "Let's go!!", "We've got this!" }, chance = 0.25 },
+  exclamation = { tail = { "Let's go!!", "We've got this!", "That's the energy!" }, chance = 0.25 },
   suggestive = { lead = { "Team, how about we", "Let's all" }, chance = 0.3 },
   imperative = { tail = { "Let's gooo!", "You've got this!" }, chance = 0.25 },
 }

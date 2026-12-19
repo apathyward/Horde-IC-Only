@@ -39,6 +39,7 @@ local everyday = {
   friend = { "friend-o" },
   friends = { "everyone, everyone, everyone", "you wonderful chaos" },
   please = { "Please, please, please", "Pretty please with chaos on top" },
+  thanks = { "Thanks! The chaos approves." },
   wait = { "Wait, wait, no, wait", "Hold on, hold on", "One sec, or two, or ten" },
   help = { "HELP, fun kind", "Help me, help me, help" },
   ready = { "Ready, so ready, too ready", "Ready! Probably" },
@@ -84,7 +85,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "yes", "ohhh yes" }, { "aye", "ohhh yes" }, { "ok", "sure, why not, let's go" }, { "okay", "sure, why not, let's go" },
   { "very well", "oh, very well then" }, { "alright", "alright, alright" }, { "all right", "alright, alright" },
   { "sure", "but of course" }, { "indeed", "but of course" }, { "no", "no? wrong answer" },
-  { "thank you", "oh, you flatter me" }, { "thanks", "much obliged" },
+  { "thank you", "oh, you flatter me" }, { "thanks", { "much obliged", "Thanks! Chaos approves." } },
   { "sorry", "oops, my mistake, truly" }, { "my apologies", "oops, my mistake, truly" },
   { "good luck", "you'll need it" }, { "see you later", "until next time" },
   { "wow", "oh, delightful" }, { "ha", "ha" }, { "ha ha", "ha ha" }, { "heh", "heh" },
@@ -107,7 +108,7 @@ local thick = E.Compile({
 })
 
 local laughs = { "HAHAHA", "hehehe", "ahahaha", "*cackles*" }
-local openers = { "Oh, this is good.", "Ladies and gentlemen.", "*giggles*" }
+local openers = { "Oh, this is good.", "Ladies and gentlemen.", "*giggles*", "Plot twist.", "Surprise!" }
 
 local sentenceStyles = {
   question = { tail = { "hehehe?", "isn't that funny?" }, chance = 0.3 },

@@ -95,11 +95,12 @@ local everyday = {
   howlong = { "how long?", "how long? i have all eternity, but still" },
   who = { "who is that?", "who disturbs me?" },
   anyone = { "anyone there?", "is anyone there, living or otherwise?" },
+  thanks = { "my thanks", "you have my gratitude" },
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local normalHello = { "ah, hello", "greetings, still-breathing one", "hello, hello", "well, well. hello" }
-local normalBye = { "farewell, for now", "until we meet again... if you live", "do not die before I return", "farewell" }
+local normalHello = { "ah, hello", "greetings, still-breathing one", "hello, hello", "well, well. hello", "ah, a visitor. how nice" }
+local normalBye = { "farewell, for now", "until we meet again... if you live", "do not die before I return", "farewell", "go on, then, before you rot here" }
 local normalMorning, normalEvening, normalNight = { "morning. not that it matters to the dead", "good morning, such as it is" }, { "good evening. my favorite hour" }, { "good night. sleep is for the living", "rest, breather" }
 local normalWhatNews = { "what news from the grave", "what stirs the dust", "nngh, what is it", "what troubles the dead", "what brings you here" }
 local commonNormal = E.Compile(E.Everyday(everyday, {
@@ -116,6 +117,8 @@ local commonNormal = E.Compile(E.Everyday(everyday, {
   { "nice to meet you", { "welcome to the ranks of the dead", "nngh, another soul", "a cold welcome to you", "welcome, newly risen", "glad to add you to our number" } },
   { "pleased to meet you", { "welcome to the ranks of the dead", "nngh, another soul", "a cold welcome to you", "welcome, newly risen", "glad to add you to our number" } },
   { "my name is", { "they used to call me", "in life I was called", "my name once was", "they knew me as", "I was called" } },
+  { "secret", "buried truth" }, { "rumor", "whisper from the grave" }, { "alive", "still breathing" },
+  { "strange", "unnatural" }, { "excuse me", "pardon the intrusion" },
 }))
 
 local function stutter(s)
@@ -156,8 +159,8 @@ end
 ---------------------------------------------------------------------------
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local thickHello = { "tk, hello", "hello, tk", "tk. you", "nngh, hello" }
-local thickBye = { "farewell, tk", "tk, gone", "do not die, tk" }
+local thickHello = { "tk, hello", "hello, tk", "tk. you", "nngh, hello", "tk, visitor" }
+local thickBye = { "farewell, tk", "tk, gone", "do not die, tk", "tk, go" }
 local thickMorning, thickEvening, thickNight = { "tk, morning", "morning, tk" }, { "tk, evening" }, { "tk, night", "night, tk. rest" }
 local clipped = E.Compile(E.Everyday(everyday, {
   { "hello there", thickHello }, { "hello", thickHello }, { "hi there", thickHello }, { "hi", thickHello }, { "hiya", thickHello }, { "hey there", thickHello }, { "hey", thickHello }, { "howdy", thickHello }, { "yo", thickHello }, { "greetings", thickHello }, { "hail", thickHello }, { "ho", thickHello }, { "well met", thickHello },
@@ -249,8 +252,8 @@ end
 ---------------------------------------------------------------------------
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local apothHello = { "ah, welcome", "ah, a visitor", "welcome, colleague", "do come in" }
-local apothBye = { "do try not to expire before we meet again", "until our next consultation", "do mind the fumes on your way out" }
+local apothHello = { "ah, welcome", "ah, a visitor", "welcome, colleague", "do come in", "ah, a fresh specimen approaches" }
+local apothBye = { "do try not to expire before we meet again", "until our next consultation", "do mind the fumes on your way out", "do write if you survive the week" }
 local apothMorning, apothEvening, apothNight = { "good morning. the specimens are fresh" }, { "good evening. the laboratory is quiet at this hour" }, { "good night. do try to keep breathing", "rest well, colleague. I shall be working" }
 local apothecary = E.Compile(E.Everyday(everyday, {
   { "hello there", apothHello }, { "hello", apothHello }, { "hi there", apothHello }, { "hi", apothHello }, { "hiya", apothHello }, { "hey there", apothHello }, { "hey", apothHello }, { "howdy", apothHello }, { "yo", apothHello }, { "greetings", apothHello }, { "hail", apothHello }, { "ho", apothHello }, { "well met", apothHello },
@@ -274,6 +277,7 @@ local apothecary = E.Compile(E.Everyday(everyday, {
   { "dead", "deceased" }, { "sick", "afflicted" }, { "medicine", "remedy" }, { "poison", "tincture" },
   { "plague", "the Blight" }, { "great", "splendid" }, { "awesome", "marvelous" },
   { "idea", "hypothesis" }, { "try", "attempt" }, { "wait", "be patient" },
+  { "secret", "classified research" }, { "corpse", "specimen" }, { "disease", "affliction" }, { "cure", "treatment" },
 }))
 
 local function hissWords(w)
@@ -309,6 +313,130 @@ local function apothecarySpeech(text, ctx, kind)
   return s
 end
 
+---------------------------------------------------------------------------
+-- scourge: the hive-mind thrall-register, as spoken through the Lich King's will.
+-- Pure word-swap + grammar + pronoun-collectivization: no phonetic mangling function, unlike
+-- the three voices above. Every canned reply is a complete, finished line on its own (no
+-- `_tails` vocative mechanic), and greeting-style canned replies are gated `whole = true` so
+-- they only replace a standalone clause, not a fragment inside a longer sentence.
+---------------------------------------------------------------------------
+local scourgeHello = { "you stand before the will", "another vessel presents itself", "we see you, flesh", "approach. you are seen", "the will acknowledges you" }
+local scourgeBye = { "return to your place", "the will releases you for now", "go. the will may call again", "until the will calls again", "depart. you remain claimed" }
+local scourgeMorning, scourgeEvening, scourgeNight = { "another day in service to the will", "morning changes nothing. proceed" }, { "the hour turns. the will does not", "evening. the work continues" }, { "rest, if your flesh requires it", "sleep. we do not", "night. the will keeps watch" }
+local scourgeWhatNews = { "what does the will need to know", "report", "speak. what has changed", "what has the flesh observed", "what disturbs the quiet" }
+local scourgeHowAreYou = { "this vessel endures", "we endure as commanded", "our service continues", "unbroken for now", "the will sustains us" }
+local scourgeNiceToMeet = { "you are noted", "another vessel is accounted for", "welcome to the fold", "you have been seen", "the will takes note of you" }
+-- Prefix rule, not a whole-clause reply: "my name is Arthas" keeps "Arthas" attached after the
+-- chosen prefix, the same mechanic as the existing `{ "my name is", {...} }` rule above.
+local scourgeMyNameIs = { "we are called", "our name is", "we bear the name", "we answer to", "we are known as" }
+
+-- Everyday replies in the hive-mind's own idiom; E.Everyday maps them onto the common triggers
+-- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+local everydayScourge = {
+  yes = { "it is so", "the will agrees", "yes. it is decided" },
+  no = { "it is refused", "the will says no", "no" },
+  ok = { "so it shall be", "acceptable", "the command is received" },
+  nice = { "satisfactory", "pleasing to the will", "the work is satisfactory" },
+  laugh = { "*a dry rattle, many throats*", "briefly amusing", "*the chorus stirs*" },
+  careful = { "caution serves the vessel well", "tread with care, flesh", "mind yourself" },
+  behind = { "watch behind you", "behind. it is seen" },
+  heal = { "this vessel requires mending", "mend the flesh", "healing is required" },
+  mana = { "the well runs dry", "our power ebbs", "more is required" },
+  back = { "we have returned", "the body returns" },
+  brb = { "a pause. the will does not end", "we withdraw briefly" },
+  afk = { "this vessel steps away", "the vessel will be unattended briefly" },
+  wp = { "acceptable work", "the flesh performed adequately", "well executed" },
+  yw = { "it required nothing", "service needs no thanks" },
+  idk = { "it is not known to us", "the answer is not yet claimed" },
+  agree = { "the will agrees", "so it is", "agreed" },
+  maybe = { "perhaps. the will has not decided", "uncertain" },
+  ofcourse = { "naturally", "it was always so" },
+  noway = { "it will not be", "utterly refused" },
+  really = { "is that so", "truly" },
+  wow = { "...", "noted", "the will has witnessed this" },
+  damn = { "a flaw", "a vexing setback" },
+  ohno = { "this is ill-favored", "a complication" },
+  stop = { "cease", "halt, vessel" },
+  go = { "advance", "move, all of you", "no further delay" },
+  attack = { "claim them", "take them, flesh and all", "destroy, then reclaim" },
+  run = { "retreat, if you must", "flee, if you can" },
+  whatever = { "it is of no consequence", "as it pleases you" },
+  friend = { "vessel", "thrall", "kin-in-waiting" },
+  friends = { "all present", "the gathered flesh", "every vessel here" },
+  please = { "it is requested", "so it is asked" },
+  wait = { "patience is required", "wait" },
+  help = { "aid is required", "lend your service" },
+  ready = { "we are prepared", "ready" },
+  where = { "where do you stand", "report your position" },
+  follow = { "follow. we lead", "come" },
+  omw = { "we approach", "the body moves toward you" },
+  inc = { "they come. prepare", "incoming, flesh" },
+  sorry = { "an error is noted", "the fault is acknowledged" },
+  wb = { "the vessel returns", "welcome back to service" },
+  welcome = { "welcome to the fold", "you are received" },
+  goodluck = { "the will does not deal in luck. proceed", "fortune changes nothing. proceed" },
+  gtg = { "we are called elsewhere", "this vessel is needed elsewhere" },
+  fight = { "to battle", "fight, and be of use" },
+  why = { "why is asked", "state the reason" },
+  what = { "speak", "what is it" },
+  howlong = { "how long is required", "state how long this will take" },
+  who = { "identify the one in question", "state the name" },
+  anyone = { "is anyone present", "who remains" },
+  thanks = { "your service is acknowledged", "we acknowledge your aid" },
+}
+
+local scourge = E.Compile(E.Everyday(everydayScourge, {
+  { "hello there", scourgeHello, whole = true }, { "hello", scourgeHello, whole = true }, { "hi there", scourgeHello, whole = true }, { "hi", scourgeHello, whole = true }, { "hiya", scourgeHello, whole = true }, { "hey there", scourgeHello, whole = true }, { "hey", scourgeHello, whole = true }, { "howdy", scourgeHello, whole = true }, { "yo", scourgeHello, whole = true }, { "greetings", scourgeHello, whole = true }, { "hail", scourgeHello, whole = true }, { "ho", scourgeHello, whole = true }, { "well met", scourgeHello, whole = true },
+  { "goodbye", scourgeBye, whole = true }, { "bye", scourgeBye, whole = true }, { "farewell", scourgeBye, whole = true }, { "see you later", scourgeBye, whole = true }, { "see you", scourgeBye, whole = true }, { "until next time", scourgeBye, whole = true }, { "cya", scourgeBye, whole = true },
+  { "good morning", scourgeMorning, whole = true }, { "good day", scourgeMorning, whole = true }, { "good evening", scourgeEvening, whole = true }, { "good afternoon", scourgeEvening, whole = true }, { "good night", scourgeNight, whole = true },
+  { "what news", scourgeWhatNews, whole = true }, { "how fare you", scourgeWhatNews, whole = true },
+  { "how are you", scourgeHowAreYou, whole = true }, { "how are you today", scourgeHowAreYou, whole = true }, { "how are you doing", scourgeHowAreYou, whole = true }, { "how's it going", scourgeHowAreYou, whole = true },
+  -- "what's up" -> "what is up" once E.Uncontract runs, so both forms are registered explicitly.
+  { "what's up", scourgeWhatNews, whole = true }, { "what is up", scourgeWhatNews, whole = true },
+  { "nice to meet you", scourgeNiceToMeet, whole = true }, { "pleased to meet you", scourgeNiceToMeet, whole = true },
+  { "my name is", scourgeMyNameIs }, -- prefix rule, deliberately not whole = true
+  { "idea", "notion" },
+  { "i am", "we are" }, { "i will", "we will" }, { "i have", "we have" }, { "i was", "we were" },
+  { "myself", "ourselves" }, { "mine", "ours" }, { "my", "our" }, { "me", "us" }, { "i", "we" },
+}))
+
+local scourgeStyles = {
+  suggestive = { lead = { "the will commands.", "the will directs us." }, chance = 0.2 },
+}
+-- Question and exclamation tails need a punctuation boundary of their own:
+-- E.ApplySentenceStyle's tail branch does not insert one, so these are appended by hand using
+-- the same E.EndsWithMark idiom apothecarySpeech's closer uses below, rather than through
+-- style.tail.
+local scourgeQuestionTails = { "answer, vessel.", "speak plainly." }
+local scourgeExclamationTails = { "so the will commands.", "it is already done." }
+
+local scourgeOpeners = { "Hear.", "Attend.", "The will speaks.", "Mark this." }
+local scourgeClosers = { "The will is one.", "Service is eternal.", "Flesh is temporary.", "So it is commanded." }
+
+local function scourgeSpeech(text, ctx, kind)
+  local s = E.Apply(text, E.Uncontract)
+  s = E.Apply(s, scourge)
+  -- a trailed-off "..." reply reads better without the comma the rest of the line still
+  -- carries ("..., nice mount" -> "... nice mount"), same fix Cold.lua's applyTone uses.
+  s = s:gsub("^(%.%.%.),%s*", "%1 ")
+  if ctx.extras then s = E.ApplySentenceStyle(s, kind, scourgeStyles) end
+  if ctx.extras then
+    local tails = kind == "question" and scourgeQuestionTails or (kind == "exclamation" and scourgeExclamationTails or nil)
+    if tails and math.random() < 0.2 then
+      if not E.EndsWithMark(s) then s = s .. "." end
+      s = s .. " " .. E.Pick(tails)
+    end
+  end
+  if ctx.extras then
+    if math.random() < 0.3 then s = E.Pick(scourgeOpeners) .. " " .. s end
+    if math.random() < 0.3 then
+      if not E.EndsWithMark(s) then s = s .. "." end
+      s = s .. " " .. E.Pick(scourgeClosers)
+    end
+  end
+  return s
+end
+
 local genderSwaps = {
   female = { kinsman = "kinswoman" },
   male = { kinswoman = "kinsman" },
@@ -316,13 +444,14 @@ local genderSwaps = {
 
 ns.RegisterVoice({
   key = "undead", label = "Undead", kind = "race", raceTokens = { "Scourge", "Undead" }, faction = "Horde",
-  levels = { "light", "heavy", "apothecary" },
-  levelNotes = { normal = "Locked jaw", thick = "Gutterspeak (clicks and clacks)", apothecary = "Royal Apothecary Society" },
+  levels = { "light", "heavy", "apothecary", "scourge" },
+  levelNotes = { normal = "Locked jaw", thick = "Gutterspeak (clicks and clacks)", apothecary = "Royal Apothecary Society", scourge = "Scourge thrall-speech (hive-mind)" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s
     if level == "heavy" then s = thickSpeech(text, ctx, kind)
     elseif level == "apothecary" then s = apothecarySpeech(text, ctx, kind)
+    elseif level == "scourge" then s = scourgeSpeech(text, ctx, kind)
     else s = normalSpeech(text, ctx, kind) end
     if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s

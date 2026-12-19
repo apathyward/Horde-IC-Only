@@ -39,6 +39,7 @@ local everyday = {
   friend = { "friend... I think" },
   friends = { "everyone, if we can trust them", "all of you, allegedly" },
   please = { "Please, quietly", "Please, before it's too late" },
+  thanks = { "Many thanks. Keep this quiet." },
   wait = { "Wait, did you hear that", "Hold on, something's wrong", "One moment, let me check" },
   help = { "Help, they're here", "Help me, quietly", "I need help, trust me" },
   ready = { "Ready, I guess, are we sure", "Ready, stay alert", "I'm ready, watch the shadows" },
@@ -73,10 +74,10 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "hello there", "who's asking" }, { "hello", "who's asking" }, { "hi", "keep your voice down, hi" },
   { "greetings", "careful what you say, greetings" }, { "goodbye", "watch your back, bye" },
   { "farewell", "stay vigilant, farewell" }, { "bye", "bye, trust no one" },
-  { "how are you", { "still being watched, but fine", "can't be too careful, but ok", "alert as always", "holding up, they haven't got me yet", "fine, probably bugged, but fine" } },
-  { "how are you today", { "still being watched today, but fine", "can't be too careful today, but ok", "alert as always today", "holding up today, they haven't got me yet", "fine today, probably bugged, but fine" } },
-  { "how are you doing", { "still being watched, but fine", "can't be too careful, but ok", "alert as always", "holding up, they haven't got me yet", "fine, probably bugged, but fine" } },
-  { "how's it going", { "still being watched, but fine", "can't be too careful, but ok", "alert as always", "holding up, they haven't got me yet", "fine, probably bugged, but fine" } },
+  { "how are you", { "still being watched, but fine", "can't be too careful, but ok", "alert as always", "holding up, they haven't got me yet", "fine, probably bugged" } },
+  { "how are you today", { "still being watched today, but fine", "can't be too careful today, but ok", "alert as always today", "holding up today, they haven't got me yet", "fine today, probably bugged" } },
+  { "how are you doing", { "still being watched, but fine", "can't be too careful, but ok", "alert as always", "holding up, they haven't got me yet", "fine, probably bugged" } },
+  { "how's it going", { "still being watched, but fine", "can't be too careful, but ok", "alert as always", "holding up, they haven't got me yet", "fine, probably bugged" } },
   { "what's up", { "who wants to know", "the walls have ears, so hush", "something's off, I can feel it", "can't say, might be listening", "not much, allegedly" } },
   { "what is up", { "who wants to know", "the walls have ears, so hush", "something's off, I can feel it", "can't say, might be listening", "not much, allegedly" } },
   { "nice to meet you", { "how do I know you're really you", "we'll see about that", "suspicious, but nice to meet you", "can't be too careful, nice to meet you", "noted, nice to meet you, I suppose" } },
@@ -86,7 +87,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "okay", "fine, but I'm watching" }, { "very well", "fine, but I'm watching" }, { "alright", "fine, but I'm watching" },
   { "all right", "fine, but I'm watching" }, { "sure", "sure, if that's really what's happening" },
   { "indeed", "exactly as I suspected" }, { "no", "no, and don't ask why" },
-  { "thank you", "thanks, I guess, stay alert" }, { "thanks", "thanks, noted" },
+  { "thank you", "thanks, I guess, stay alert" }, { "thanks", { "thanks, noted", "Thanks. Who's listening?" } },
   { "sorry", "sorry, didn't mean to be seen" }, { "my apologies", "sorry, didn't mean to be seen" },
   { "good luck", "watch yourself out there" }, { "see you later", "if I'm still around, see you later" },
   { "wow", "suspicious" }, { "ha", "funny, real funny" }, { "ha ha", "funny, real funny" }, { "heh", "heh, right" },
@@ -106,11 +107,11 @@ local thick = E.Compile({
   { "i think", "I suspect" }, { "i believe", "I suspect" },
 })
 
-local openers = { "*looks around*", "Keep your voice down.", "Shh." }
+local openers = { "*looks around*", "Keep your voice down.", "Shh.", "Who told you that?", "*checks the door*" }
 
 local sentenceStyles = {
   question = { lead = { "Tell me the truth:", "Who told you to ask:" }, chance = 0.3 },
-  exclamation = { tail = { "They're watching!", "Coincidence? I think not!" }, chance = 0.3 },
+  exclamation = { tail = { "They're watching!", "Coincidence? I think not!", "Mark my words!" }, chance = 0.3 },
   suggestive = { lead = { "Quietly, we should", "Off the record, we could" }, chance = 0.3 },
   imperative = { tail = { "before they notice.", "and don't tell anyone." }, chance = 0.25 },
 }

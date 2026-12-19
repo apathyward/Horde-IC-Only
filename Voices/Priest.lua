@@ -60,10 +60,10 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "Peace be with you", "Peace to you", "Light bless you", "Be welcome" }
-local greetBye = { "Go in peace", "Light keep you", "Peace, until we meet again" }
-local greetMorning, greetEvening, greetNight = { "Good morning. May the Light greet you" }, { "Good evening. Peace upon your rest" }, { "Good night. Rest in the Light", "Peace, and sleep well" }
-local greetWhatNews = { "what weighs on your spirit", "how may I ease your burden", "what troubles you", "speak, I am listening", "what do you need" }
+local greetHello = { "Peace be with you", "Peace to you", "Light bless you", "Be welcome", "The Light finds you well", "Peace walk with you" }
+local greetBye = { "Go in peace", "Light keep you", "Peace, until we meet again", "May your burdens lighten", "Until peace brings us together again" }
+local greetMorning, greetEvening, greetNight = { "Good morning. May the Light greet you", "The Light wakes with you", "Morning prayers are said. Good morning" }, { "Good evening. Peace upon your rest", "Evening. Lay your burdens down", "Peace settle with the dusk" }, { "Good night. Rest in the Light", "Peace, and sleep well", "The spirits keep you tonight", "Sleep; you are watched over" }
+local greetWhatNews = { "what weighs on your spirit", "how may I ease your burden", "what troubles you", "speak, I am listening", "what do you need", "what burden can I ease", "speak, and find peace in it" }
 local normal = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "children" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -84,7 +84,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "yes", "yes, truly" }, { "aye", "yes, truly" }, { "ok", "very well" }, { "okay", "very well" },
   { "very well", "very well" }, { "alright", "very well" }, { "all right", "very well" }, { "sure", "gladly" },
   { "indeed", "truly" }, { "no", "I cannot" },
-  { "thank you", "blessings upon you" }, { "thanks", "blessings upon you" },
+  { "thank you", { "blessings upon you", "blessings upon you for that", "the Light thanks you", "you have my gratitude" } }, { "thanks", { "blessings upon you", "blessings upon you for that", "the Light thanks you", "you have my gratitude" } },
   { "sorry", "forgive me" }, { "my apologies", "forgive me" },
   { "good luck", "peace walk with you" }, { "see you later", "until our paths meet again in peace" },
   { "wow", "merciful spirits" }, { "ha", "heh" }, { "ha ha", "heh heh" }, { "heh", "heh" },
@@ -94,6 +94,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "kill", "grant peace to" }, { "angry", "troubled" }, { "mad", "troubled" }, { "happy", "at peace" },
   { "tired", "weary in spirit" }, { "weary", "weary in spirit" }, { "gold", "offerings" }, { "money", "offerings" },
   { "hurry", "swiftly, now" }, { "afraid", "uneasy" }, { "scared", "uneasy" },
+  { "comfort", "solace" },
 }))
 
 local thick = E.Compile({
@@ -101,7 +102,7 @@ local thick = E.Compile({
   { "please", "if you would allow it" }, { "going to", "shall" }, { "want to", "wish to" },
 })
 
-local blessings = { "Peace be with you.", "May the spirits watch over you.", "Blessed be." }
+local blessings = { "Peace be with you.", "May the spirits watch over you.", "Blessed be.", "Rest in that peace." }
 
 -- Gentle and pastoral: questions asked with care, exclamations blessed, suggestions offered as counsel.
 local sentenceStyles = {

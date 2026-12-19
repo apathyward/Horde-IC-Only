@@ -67,14 +67,15 @@ local function phrasesFor(name)
     -- "you all" -> "all cubs" rule further down (never a random choice, so it can never leak
     -- the untranslated "all of you" back out - that used to be one of the random options here).
     -- Greetings in bear-speak, ahead of the lexicon's generic forms (greetings/ho/hail/farewell).
-    { "hello there", { "rawr, hello", "hello cub", n .. " sniff cub, hello", "*grunts* hello" } }, { "hello", { "rawr, hello", "hello cub", n .. " sniff cub, hello", "*grunts* hello" } },
+    { "hello there", { "rawr, hello", "hello cub", n .. " sniff cub, hello", "*grunts* hello" } }, { "hello", { "rawr, hello", "hello cub", n .. " sniff cub, hello", "*grunts* hello", n .. " sniff, hello cub", "rawr, " .. n .. " here" } },
     { "hi there", { "rawr, hello", "hello cub" } }, { "hi", { "rawr, hello", "hello cub", "*grunts* hello" } }, { "hiya", { "rawr, hello", "hello cub" } },
     { "hey there", { "rawr, hello", "hello cub" } }, { "hey", { "rawr", "hello cub", "*grunts*" } }, { "howdy", { "rawr, hello", "hello cub" } },
     { "yo", { "rawr", "hello cub" } }, { "greetings", { "rawr, hello", "hello cub" } }, { "hail", { "rawr, hello", "hello cub" } }, { "ho", { "rawr", "hello cub" } }, { "well met", { "hello cub", n .. " sniff cub, hello" } },
-    { "goodbye", { "bear go now", n .. " go cave", "rawr, bye cub", n .. " sleep now" } }, { "bye", { "bear go now", n .. " go cave", "rawr, bye cub" } }, { "farewell", { "bear go now", n .. " go cave", "rawr, bye cub" } },
+    { "goodbye", { "bear go now", n .. " go cave", "rawr, bye cub", n .. " sleep now" } }, { "bye", { "bear go now", n .. " go cave", "rawr, bye cub", n .. " go sniff now", "cave call. bye cub" } }, { "farewell", { "bear go now", n .. " go cave", "rawr, bye cub" } },
     { "see you later", { n .. " see cub later", "bear go now" } }, { "until next time", { n .. " see cub later", "bear go now" } }, { "cya", { "bear go now", n .. " go cave" } },
-    { "good morning", { "sun up. good", "good sun-up cub" } }, { "good day", { "sun up. good", "good sun-up cub" } },
-    { "good evening", { "sun go down soon", "dark come. good" } }, { "good afternoon", { "sun high. good", "good sun cub" } }, { "good night", { "dark time. sleep cub", n .. " sleep now. cub sleep too" } },
+    { "good morning", { "sun up. good", "good sun-up cub", n .. " smell sun. good", "sun up, cub up too" } }, { "good day", { "sun up. good", "good sun-up cub" } },
+    { "good evening", { "sun go down soon", "dark come. good", "dark come. good, cub" } }, { "good afternoon", { "sun high. good", "good sun cub" } }, { "good night", { "dark time. sleep cub", n .. " sleep now. cub sleep too", n .. " go cave. sleep tight cub", "dark now. dream of honey" } },
+    { "what news", { "what cub smell?", "what cub bring " .. n .. "?" } },
     { "i am", n }, { "i will", n }, { "i shall", n }, { "i have", n }, { "i would", n .. " would" },
     { "i", n }, { "me", n }, { "my", n .. "'s" }, { "mine", n .. "'s" }, { "myself", n .. " self" },
     { "we", n .. " and cub" }, { "us", n .. " and cub" }, { "our", n .. " and cub's" },
@@ -128,7 +129,11 @@ local function phrasesFor(name)
     { "pleased to meet you", { n .. " like cub", n .. " happy, new cub", n .. " smell good cub", n .. " smell friend", "good, new cub" } },
     -- the bear's world: honey, caves, cubs, cold time
     { "food", "honey" }, { "gold", "shiny" }, { "coin", "shiny" }, { "money", "shiny" }, { "home", "cave" },
-    { "house", "cave" }, { "hut", "cave" }, { "inn", "cave" }, { "mom", "mama bear" }, { "mother", "mama bear" },
+    { "house", "cave" }, { "hut", "cave" }, { "inn", "cave" }, { "tavern", "cave" },
+    { "shop", "cave of shiny" }, { "market", "shiny place" },
+    { "look at", "sniff at" }, { "look", "sniff" }, { "notice", "smell" },
+    { "letter", "scratch" }, { "book", "paper" }, { "tome", "paper" },
+    { "mom", "mama bear" }, { "mother", "mama bear" },
     { "dad", "papa bear" }, { "father", "papa bear" }, { "kids", "cubs" }, { "kid", "cub" }, { "baby", "cub" },
     { "children", "cubs" }, { "child", "cub" }, { "younglings", "cubs" }, { "youngling", "cub" },
     { "champion", "big enemy" }, { "boss", "big enemy" }, { "enemy", "enemy" }, { "tomorrow", "next sun" },

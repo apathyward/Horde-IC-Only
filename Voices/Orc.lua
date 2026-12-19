@@ -59,10 +59,10 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "Throm-ka", "Lok'tar", "Throm-ka, warrior", "Strength and honor" }
-local greetBye = { "Lok'tar ogar", "Lok'tar", "Strength and honor", "Aka'Magosh" }
-local greetMorning, greetEvening, greetNight = { "Good sun to you, warrior", "Throm-ka, the sun rises" }, { "Throm-ka, the day's fighting is done" }, { "Rest, warrior. Keep your axe close", "Sleep well, the Horde stands watch" }
-local greetWhatNews = { "speak", "what news", "what is it", "state your business", "speak quickly" }
+local greetHello = { "Throm-ka", "Lok'tar", "Throm-ka, warrior", "Strength and honor", "Strength to you, warrior", "Ho, Horde!" }
+local greetBye = { "Lok'tar ogar", "Lok'tar", "Strength and honor", "Aka'Magosh", "May your axe stay sharp", "Until battle calls again" }
+local greetMorning, greetEvening, greetNight = { "Good sun to you, warrior", "Throm-ka, the sun rises", "Sun rises over Horde" }, { "Throm-ka, the day's fighting is done", "Fires burn. Battles are done" }, { "Rest, warrior. Keep your axe close", "Sleep well, the Horde stands watch", "Ancestors watch over your rest" }
+local greetWhatNews = { "speak", "what news", "what is it", "state your business", "speak quickly", "report, warrior", "out with it" }
 local normal = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "you warriors", "the lot of you" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -143,6 +143,9 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "drunk", "sloshed" }, { "yell", "roar" }, { "shout", "roar" }, { "talk", "speak" },
   { "begin", "start" }, { "come on", "move" },
   { "stranger", "outsider" }, { "tribe", "clan" }, { "ready", "ready" }, { "mistake", "error" },
+  { "careless", "reckless" }, { "clever", "cunning" }, { "quiet", "silent" }, { "journey", "march" },
+  { "message", "word" }, { "secret", "hidden truth" }, { "interesting", "worth another look" },
+  { "spy", "hidden watcher" },
   { "alliance", "Alliance" }, { "honest", "true" }, { "peaceful", "quiet" }, { "peace", "quiet" },
   { "i don't know", "I do not know" }, { "i do not know", "who can say" },
   { "a lot of", "much" }, { "the", "", chance = 0.35 }, { "a", "", chance = 0.25 },
@@ -165,6 +168,7 @@ local thick = E.Compile({
   { "sister", "clanmate" }, { "sisters", "clanmates" }, { "sibling", "clanmate" }, { "siblings", "clanmates" },
   { "good luck", "good fortune" }, { "good", "strong" }, { "bad", "weak" }, { "big", "mighty" }, { "very", "" },
   { "dabu", "dabu" }, { "kek", "kek" },
+  { "hero", "champion of the Horde" }, { "scout", "tracker" },
 })
 
 local function terse(s, chance)

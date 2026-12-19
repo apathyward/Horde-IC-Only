@@ -63,10 +63,10 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "Greetings, friend of Quel'Thalas", "Anu belore dela'na", "Bal'a dash, malanore", "Well met", "Selama ashal'anore", "The wind favors our meeting", "Well met beneath open sky" }
-local greetBye = { "Anar'alah belore", "Al diel shala", "Until we meet again", "Shorel'aran", "May the wind carry you safely", "Until the sky brings us together again" }
-local greetMorning, greetEvening, greetNight = { "Good morning. The sun guides us", "A fine morning, is it not" }, { "Good evening", "A pleasant evening to you" }, { "Good night. May the sun rise on you again", "Al diel shala; rest well" }
-local greetWhatNews = { "what occupies you", "what troubles your thoughts", "what business is this", "what do you require", "what brings you here" }
+local greetHello = { "Greetings, friend of Quel'Thalas", "Anu belore dela'na", "Bal'a dash, malanore", "Well met", "Selama ashal'anore", "The wind favors our meeting", "Well met beneath open sky", "May the wind find you well" }
+local greetBye = { "Anar'alah belore", "Al diel shala", "Until we meet again", "Shorel'aran", "May the wind carry you safely", "Until the sky brings us together again", "May the open sky keep you", "Until the wind brings us together again" }
+local greetMorning, greetEvening, greetNight = { "Good morning. The sun guides us", "A fine morning, is it not", "The wind rises with the morning" }, { "Good evening", "A pleasant evening to you" }, { "Good night. May the sun rise on you again", "Al diel shala; rest well", "Rest; the wind watches" }
+local greetWhatNews = { "what occupies you", "what troubles your thoughts", "what business is this", "what do you require", "what brings you here", "what business brings you to me now" }
 local normal = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "the lot of you" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -119,6 +119,8 @@ local normal = E.Compile(E.Everyday(everyday, {
   -- wind and sky: Skyborne's own blessings, set apart from a Quel'dorei's usual sun and light
   { "free", "unbound" }, { "freedom", "the open sky" },
   { "yay", "delightful" }, { "uh oh", "dear me" }, { "gold", "coin" },
+  { "stranger", "unfamiliar face" }, { "rumor", "unverified claim" }, { "secret", "confidence" },
+  { "journey", "excursion" }, { "brave", "courageous" }, { "coward", "spineless" },
 }))
 
 local thick = E.Compile({
@@ -153,6 +155,8 @@ local thick = E.Compile({
   { "i hate it when", "how I detest it when" }, { "i love it when", "how I delight when" },
   { "that was amazing", "magnificent, that performance" }, { "that is annoying", "tiresome, that is" },
   { "i never said that", "that, I never said" }, { "i don't want that", "that, I do not desire" },
+  { "patience", "forbearance" }, { "manners", "decorum" }, { "gossip", "idle chatter" },
+  { "the sky", "the open sky" },
 })
 
 local openers = { "Ah.", "Hmm.", "Honestly." }

@@ -60,10 +60,10 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "Good trail", "Good trail to you", "Well met on the trail", "Hail, trail-mate" }
-local greetBye = { "Safe hunting", "Good trail", "May your aim be true" }
-local greetMorning, greetEvening, greetNight = { "Good morning. The tracks are fresh" }, { "Good evening. The prey comes out at dusk" }, { "Good night. The camp is yours to watch", "Rest. We track at dawn" }
-local greetWhatNews = { "what's the sign", "spotted something", "what do you track", "what's the quarry", "what's stirring" }
+local greetHello = { "Good trail", "Good trail to you", "Well met, hunter", "Hail, trail-mate", "Quiet hunting", "Tracks look good. Well met" }
+local greetBye = { "Safe hunting", "Good trail", "May your aim be true", "Keep downwind", "Good tracking to you" }
+local greetMorning, greetEvening, greetNight = { "Good morning. The tracks are fresh", "Up with the birds. Good" }, { "Good evening. The prey comes out at dusk", "Evening. Check your traps", "Dusk's good hunting. You know it" }, { "Good night. The camp is yours to watch", "Rest. We track at dawn", "Bank the fire, mind the dark", "Night watch is mine. Sleep" }
+local greetWhatNews = { "what's the sign", "spotted something", "what do you track", "what's the quarry", "what's stirring", "what'd the scouts say", "any tracks worth following" }
 local normal = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "the whole party" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -83,7 +83,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "my name is", { "they call me", "I go by", "name's", "tracked under the name", "call me" } },
   { "yes", "mm" }, { "aye", "mm" }, { "ok", "good trail" }, { "okay", "good trail" }, { "very well", "good trail" },
   { "alright", "good trail" }, { "all right", "good trail" }, { "sure", "mm" }, { "indeed", "mm" }, { "no", "no sign" },
-  { "thank you", "much obliged" }, { "thanks", "much obliged" },
+  { "thank you", { "much obliged", "owe you one", "appreciate it" } }, { "thanks", { "much obliged", "owe you one", "appreciate it" } },
   { "sorry", "my mistake" }, { "my apologies", "my mistake" },
   { "good luck", "good hunting" }, { "see you later", "cross trails again sometime" },
   { "wow", "well now" }, { "ha", "heh" }, { "ha ha", "heh" }, { "heh", "heh" },
@@ -93,6 +93,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "fight", "take the shot" }, { "kill", "bring down" }, { "angry", "on edge" }, { "mad", "on edge" },
   { "happy", "content" }, { "tired", "trail-worn" }, { "weary", "trail-worn" }, { "gold", "pelts and coin" },
   { "money", "pelts and coin" }, { "hurry", "move, quiet and quick" }, { "afraid", "wary" }, { "scared", "wary" },
+  { "my pet", "my companion" },
 }))
 
 local thick = E.Compile({
@@ -112,9 +113,9 @@ end
 
 -- Terse trail-talk: direct questions, tight call-outs, proposals framed as plans.
 local sentenceStyles = {
-  question = { lead = { "What's the sign:", "Tell me," }, chance = 0.25 },
+  question = { lead = { "What's the sign:", "Tell me,", "Spit it out:" }, chance = 0.25 },
   exclamation = { tail = { "Good hunting!", "Mark it!" }, chance = 0.2 },
-  suggestive = { lead = { "I say we", "Plan is, we" }, chance = 0.25 },
+  suggestive = { lead = { "I say we", "Plan is, we", "Trail says we" }, chance = 0.25 },
 }
 
 local genderSwaps = {

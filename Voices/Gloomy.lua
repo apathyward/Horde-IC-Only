@@ -29,7 +29,7 @@ local everyday = {
   ofcourse = { "Of course", "Naturally" },
   noway = { "No way", "Never, obviously" },
   really = { "Really?", "Oh, really" },
-  wow = { "Huh", "Well. That happened" },
+  wow = { "Huh", "Well. That happened", "Huh. Figures." },
   damn = { "Of course", "Typical", "Ugh" },
   ohno = { "Oh no. Naturally", "Of course this happens" },
   stop = { "Stop", "Stop, please" },
@@ -40,6 +40,7 @@ local everyday = {
   friend = { "friend, I suppose" },
   friends = { "everyone, such as we are" },
   please = { "Please", "Please, if it's not too much" },
+  thanks = { "Many thanks, I suppose." },
   wait = { "Wait", "Hold on, a moment", "One moment, sigh" },
   help = { "Help, if anyone cares", "Help me, I suppose" },
   ready = { "Ready, I suppose", "As ready as I'll ever be" },
@@ -74,10 +75,10 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "hello there", "oh. hello, I suppose" }, { "hello", "oh. hello" }, { "hi", "hi, if you must" },
   { "greetings", "greetings, for what it's worth" }, { "goodbye", "goodbye, I guess" },
   { "farewell", "farewell, not that it changes much" }, { "bye", "bye, I suppose" },
-  { "how are you", { "oh, you know, the usual", "could be worse, probably", "still here, somehow", "about as well as can be expected", "same as always, unfortunately" } },
-  { "how are you today", { "oh, you know, the usual, today", "could be worse today, probably", "still here today, somehow", "about as well as can be expected today", "same as always today, unfortunately" } },
-  { "how are you doing", { "oh, you know, the usual", "could be worse, probably", "still here, somehow", "about as well as can be expected", "same as always, unfortunately" } },
-  { "how's it going", { "oh, you know, the usual", "could be worse, probably", "still here, somehow", "about as well as can be expected", "same as always, unfortunately" } },
+  { "how are you", { "oh, the usual", "could be worse, probably", "still here, somehow", "about as well as can be expected", "same as always, unfortunately" } },
+  { "how are you today", { "the usual today", "could be worse today, probably", "still here today, somehow", "about as well as can be expected today", "same as always today, unfortunately" } },
+  { "how are you doing", { "oh, the usual", "could be worse, probably", "still here, somehow", "about as well as can be expected", "same as always, unfortunately" } },
+  { "how's it going", { "oh, the usual", "could be worse, probably", "still here, somehow", "about as well as can be expected", "same as always, unfortunately" } },
   { "what's up", { "nothing good, probably", "not much, as usual", "the same gray sky, I suppose", "oh, nothing worth mentioning", "just getting through it" } },
   { "what is up", { "nothing good, probably", "not much, as usual", "the same gray sky, I suppose", "oh, nothing worth mentioning", "just getting through it" } },
   { "nice to meet you", { "nice to meet you too, I suppose", "well, that's something, I guess", "hope it works out better than usual", "nice of you to say, anyway", "a pleasure, for now" } },
@@ -86,7 +87,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "yes", "yes, unfortunately" }, { "aye", "aye, for what little it's worth" }, { "ok", "fine, so be it" }, { "okay", "fine, so be it" },
   { "very well", "fine, so be it" }, { "alright", "fine, so be it" }, { "all right", "fine, so be it" },
   { "sure", "if you insist" }, { "indeed", "indeed, apparently" }, { "no", "no, probably for the best" },
-  { "thank you", "oh, thanks, I suppose" }, { "thanks", "thanks, for what it's worth" },
+  { "thank you", "oh, thanks, I suppose" }, { "thanks", { "thanks, for what it's worth", "Thanks, I suppose." } },
   { "sorry", "sorry, as usual" }, { "my apologies", "sorry, as usual" },
   { "good luck", "good luck, for all the good it'll do" }, { "see you later", "see you later, I suppose" },
   { "wow", "huh. figures" }, { "ha", "hah, sure" }, { "ha ha", "hah, sure" }, { "heh", "heh" },
@@ -107,13 +108,13 @@ local thick = E.Compile({
   { "that is", "that is, I guess," }, { "i think", "I suppose" }, { "i believe", "I suppose" },
 })
 
-local openers = { "Oh.", "Well.", "Hm." }
+local openers = { "Oh.", "Well.", "Hm.", "Ugh.", "Figures." }
 
 local sentenceStyles = {
   question = { tail = { "not that it matters, but...", "for what it's worth." }, chance = 0.3 },
   exclamation = { tail = { "I suppose that's something.", "well, there it is." }, chance = 0.3 },
   suggestive = { lead = { "I suppose we could", "not that it'll help, but we could" }, chance = 0.3 },
-  imperative = { tail = { "if that even helps.", "for all the good it'll do." }, chance = 0.25 },
+  imperative = { tail = { "if that even helps.", "for all the good it'll do.", "Not that it'll help." }, chance = 0.25 },
 }
 
 -- Tone only: no word swaps, just the punctuation shift (thick drains an exclamation into

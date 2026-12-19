@@ -60,10 +60,10 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "Evening", "Didn't see me, did you", "Hush. Hello", "Psst" }
-local greetBye = { "Gone", "*vanishes*", "You never saw me", "Later. Watch your pockets" }
-local greetMorning, greetEvening, greetNight = { "Morning. Too bright for my liking" }, { "Evening. My hour" }, { "Night. Sleep light, lock your door", "*melts into the shadows* night" }
-local greetWhatNews = { "keep your voice down, what is it", "what's the job", "spit it out, quietly", "what do you need", "what's the catch" }
+local greetHello = { "Evening", "Didn't see me, did you", "Hush. Hello", "Psst", "Quiet now, hello", "Didn't hear me coming, did you" }
+local greetBye = { "Gone", "*vanishes*", "You never saw me", "Later. Watch your pockets", "Keep to the shadows", "Gone before you blink" }
+local greetMorning, greetEvening, greetNight = { "Morning. Too bright for my liking", "Morning. Already miss the dark" }, { "Evening. My hour", "Dusk. Time to work" }, { "Night. Sleep light, lock your door", "*melts into the shadows* night", "Lock your door, for safety", "Night's mine now. Sleep well" }
+local greetWhatNews = { "keep your voice down, what is it", "what's the job", "spit it out, quietly", "what do you need", "what's the catch", "what's the take", "who's paying" }
 local normal = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "the lot of you" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -83,7 +83,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "my name is", { "you can call me", "they know me as", "name's", "around here, I go by", "I'm called" } },
   { "yes", "aye, quietly" }, { "aye", "aye, quietly" }, { "ok", "fine" }, { "okay", "fine" }, { "very well", "fine, done" },
   { "alright", "fine" }, { "all right", "fine" }, { "sure", "aye" }, { "indeed", "aye" }, { "no", "not a chance" },
-  { "thank you", "much appreciated" }, { "thanks", "much appreciated" },
+  { "thank you", { "much appreciated", "owe you one", "noted, quietly" } }, { "thanks", { "much appreciated", "owe you one", "noted, quietly" } },
   { "sorry", "my mistake, won't happen again" }, { "my apologies", "my mistake, won't happen again" },
   { "good luck", "don't get caught" }, { "see you later", "you won't see me go" },
   { "wow", "well, well" }, { "ha", "heh" }, { "ha ha", "heh heh" }, { "heh", "heh" },
@@ -93,6 +93,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "kill", "finish" }, { "angry", "ready to settle a score" }, { "mad", "ready to settle a score" },
   { "happy", "pleased with the take" }, { "tired", "worn thin" }, { "weary", "worn thin" },
   { "gold", "the take" }, { "money", "the take" }, { "hurry", "move, quiet" }, { "afraid", "on edge" }, { "scared", "on edge" },
+  { "careless", "sloppy" },
 }))
 
 local thick = E.Compile({
@@ -103,8 +104,8 @@ local thick = E.Compile({
 -- Hushed and dry: questions asked quietly, exclamations undercut, suggestions pitched as a job.
 local sentenceStyles = {
   question = { lead = { "Keep it quiet:", "Quietly now," }, chance = 0.25 },
-  exclamation = { tail = { "Keep your voice down.", "Don't make a scene." }, chance = 0.2 },
-  suggestive = { lead = { "Here's the job:", "I say we" }, chance = 0.25 },
+  exclamation = { tail = { "Keep your voice down.", "Don't make a scene.", "Not so loud." }, chance = 0.2 },
+  suggestive = { lead = { "Here's the job:", "I say we", "The job's simple:" }, chance = 0.25 },
 }
 
 local genderSwaps = {

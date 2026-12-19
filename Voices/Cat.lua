@@ -59,10 +59,10 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "mrrp", "mrrow", "*flicks tail* hello", "prrt" }
-local greetBye = { "off to a sunbeam", "*tail flick* later", "mrrow, bye" }
-local greetMorning, greetEvening, greetNight = { "mrrp, the sun is warm", "good morning, *stretches*" }, { "mrrow, dusk. hunting time" }, { "*curls up* good night", "mrrow, sleep time" }
-local greetWhatNews = { "what's the catch", "mrrp?", "what stirs the dust", "what's worth chasing", "mrrow?" }
+local greetHello = { "mrrp", "mrrow", "*flicks tail* hello", "prrt", "*stretches* hello", "mrow, you again" }
+local greetBye = { "off to a sunbeam", "*tail flick* later", "mrrow, bye", "*slinks off*", "back to the warm spot" }
+local greetMorning, greetEvening, greetNight = { "mrrp, the sun is warm", "good morning, *stretches*", "mrrp, time to stretch" }, { "mrrow, dusk. hunting time", "*yawns* the hunt begins soon" }, { "*curls up* good night", "mrrow, sleep time", "*curls into the warmth*" }
+local greetWhatNews = { "what's the catch", "mrrp?", "what stirs the dust", "what's worth chasing", "mrrow?", "what moved in the grass", "mrrow, speak" }
 local normal = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "the whole pride" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -99,6 +99,8 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "angry", "hissing mad" }, { "mad", "hissing mad" }, { "happy", "purring" }, { "love", "purr for" },
   { "hate", "hiss at" }, { "cute", "adorable" }, { "ugly", "unkempt" }, { "beautiful", "graceful" },
   { "jump", "leap" }, { "climb", "scale" }, { "look at", "watch" }, { "find", "stalk" },
+  { "milk", "cream" }, { "fish", "fine catch" }, { "box", "throne" }, { "string", "plaything" },
+  { "mouse", "squeaker" }, { "yarn", "plaything" },
   { "mom", "mother cat" }, { "kids", "kittens" }, { "kid", "kitten" }, { "baby", "kitten" },
   { "children", "kittens" }, { "younglings", "kittens" }, { "youngling", "kitten" },
   { "boss", "alpha" }, { "champion", "big cat" }, { "people", "two-legs" }, { "everyone", "all two-legs" },

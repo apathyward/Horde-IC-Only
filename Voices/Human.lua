@@ -59,10 +59,10 @@ local everyday = {
   anyone = { "Is anyone there?", "Anyone about?" },
 }
 -- Greetings and partings in this voice's own idiom.
-local greetHello = { "Well met", "Greetings, friend", "Good day to you", "Hail, friend", "Light be with you" }
-local greetBye = { "Farewell, friend", "Light be with you", "Safe travels", "Until we meet again", "Go with the Light" }
-local greetMorning, greetEvening, greetNight = { "Good morning, friend", "A fine morning to you" }, { "Good evening, friend", "A pleasant evening to you" }, { "Good night, friend", "Rest well, the Light keeps watch" }
-local greetWhatNews = { "what news", "what word from the city", "what news do you bring", "how goes it", "what is the word" }
+local greetHello = { "Well met", "Greetings, friend", "Good day to you", "Hail, friend", "Light be with you", "Well met, by the Light", "A good day to you, friend" }
+local greetBye = { "Farewell, friend", "Light be with you", "Safe travels", "Until we meet again", "Go with the Light", "The Light watch over you", "Ride safely" }
+local greetMorning, greetEvening, greetNight = { "Good morning, friend", "A fine morning to you", "The Light's blessing on your morning" }, { "Good evening, friend", "A pleasant evening to you", "A quiet evening to you, friend" }, { "Good night, friend", "Rest well, the Light keeps watch" }
+local greetWhatNews = { "what news", "what word from the city", "what news do you bring", "how goes it", "what is the word", "what tidings do you carry" }
 local greetHowAreYou = { "how do you fare", "I am well, and you", "quite well, thank you", "the Light keeps me, and you", "I fare well, friend" }
 local greetMeet = { "well met, friend", "a pleasure to make your acquaintance", "an honor, friend", "good to meet you", "welcome, friend" }
 local normal = E.Compile(E.Everyday(everyday, {
@@ -94,6 +94,8 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "calm down", "steady yourself" }, { "relax", "be at ease" }, { "be careful", "have a care" }, { "take care", "Light keep you" },
   { "right now", "at once" }, { "soon", "ere long" }, { "tomorrow", "on the morrow" }, { "tonight", "this night" }, { "later", "anon" }, { "now", "now" },
   { "sword", "blade" }, { "weapon", "arms" }, { "armor", "mail" }, { "shield", "shield" },
+  { "rumor", "word on the street" }, { "honest", "true" }, { "excuse me", "beg your pardon" },
+  { "secret", "quiet matter" }, { "stranger", "stranger to these parts" }, { "journey", "road" },
 }))
 
 local thick = E.Compile({
@@ -110,6 +112,7 @@ local thick = E.Compile({
   { "the horde", "the Horde" }, { "horde", "the Horde" },
   { "big", "great" }, { "little", "small" }, { "lots of", "a great many" }, { "a lot of", "a great many" }, { "many", "a great many" },
   { "afraid", "afeared" }, { "scared", "afeared" }, { "forget", "forget" }, { "remember", "recall" }, { "wrong", "amiss" },
+  { "citizen", "good citizen" }, { "trouble", "disturbance" },
 })
 
 local openers = { "Hark!", "Indeed.", "By the Light." }

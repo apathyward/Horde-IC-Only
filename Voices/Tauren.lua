@@ -59,10 +59,10 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "Greetings, friend", "Well met beneath the sun", "May the Earth Mother smile on you", "Peace to you" }
-local greetBye = { "Walk with the Earth Mother", "May your path be gentle", "We will meet again beneath the sun" }
-local greetMorning, greetEvening, greetNight = { "May the sun greet you", "An'she rises; good morning" }, { "The sun walks low; good evening" }, { "May the moon watch over you", "Rest beneath Mu'sha" }
-local greetWhatNews = { "what troubles you", "what weighs on you", "what brings you to me", "what do you seek", "what is on your mind" }
+local greetHello = { "Greetings, friend", "Well met beneath the sun", "May the Earth Mother smile on you", "Peace to you", "The Earth Mother sees you", "Peace walks with you" }
+local greetBye = { "Walk with the Earth Mother", "May your path be gentle", "We will meet again beneath the sun", "May your hooves find steady ground", "Until the herd gathers again" }
+local greetMorning, greetEvening, greetNight = { "May the sun greet you", "An'she rises; good morning", "An'she greets the plains" }, { "The sun walks low; good evening", "The herd rests as the sun falls" }, { "May the moon watch over you", "Rest beneath Mu'sha" }
+local greetWhatNews = { "what troubles you", "what weighs on you", "what brings you to me", "what do you seek", "what is on your mind", "what has the wind carried to you" }
 local normal = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "my friends", "the herd" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -136,6 +136,9 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "if i were you", "were I in your place" }, { "whatever you want", "as you wish" },
   { "no matter what", "whatever comes" }, { "why don't you", "would you not consider" },
   { "you should", "you would do well to" }, { "i'd say", "I would say" },
+  { "secret", "hidden truth" }, { "journey", "long walk" }, { "stranger", "wanderer" },
+  { "brave", "strong of heart" }, { "coward", "fearful one" }, { "harsh", "unkind" },
+  { "rumor", "whisper on the wind" },
 }))
 
 local thick = E.Compile({
@@ -151,6 +154,7 @@ local thick = E.Compile({
   { "can you", "might you" }, { "can i", "may I" }, { "could you", "would you be so kind as to" },
   { "kill", "bring down" }, { "killed", "brought down" }, { "fight", "hunt" }, { "run", "race" },
   { "really", "truly", chance = 0.5 }, { "now", "this moment" }, { "soon", "before the next sunrise" },
+  { "elder", "wise one" }, { "ritual", "rite of the ancestors" },
 })
 
 local openers = { "Hmm.", "Ah.", "Hm." }

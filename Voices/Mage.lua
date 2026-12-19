@@ -60,10 +60,10 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "Arcane greetings", "Greetings, fellow scholar", "Well met, colleague", "A fascinating meeting" }
-local greetBye = { "Until our paths recombine", "Farewell. Mind the portal", "Until the next lecture" }
-local greetMorning, greetEvening, greetNight = { "Good morning. The ley lines hum" }, { "Good evening. A fine hour for study" }, { "Good night. Sleep is a necessary inefficiency", "Rest well; the tomes will wait" }
-local greetWhatNews = { "what is the variable in question", "state your query", "what requires my attention", "what do you need calculated", "speak your query" }
+local greetHello = { "Arcane greetings", "Greetings, fellow scholar", "Well met, colleague", "A fascinating meeting", "Greetings, a logical start", "Well met, fellow scholar" }
+local greetBye = { "Until our paths recombine", "Farewell. Mind the portal", "Until the next lecture", "Until the next experiment", "Farewell; the data stands" }
+local greetMorning, greetEvening, greetNight = { "Good morning. The ley lines hum", "Good morning, as calculated", "Morning. The ley lines are humming" }, { "Good evening. A fine hour for study", "Evening. A fine hour to review notes", "The day's results are in. Good evening" }, { "Good night. Sleep is a necessary inefficiency", "Rest well; the tomes will wait", "Good night; the hypothesis can wait", "Rest; the calculations can wait" }
+local greetWhatNews = { "what is the variable in question", "state your query", "what requires my attention", "what do you need calculated", "speak your query", "specify the parameters", "what is the anomaly" }
 local normal = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "the rest of you" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -85,7 +85,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "yes", "correct" }, { "aye", "correct" }, { "ok", "acceptable" }, { "okay", "acceptable" },
   { "very well", "acceptable" }, { "alright", "acceptable" }, { "all right", "acceptable" },
   { "sure", "certainly" }, { "indeed", "precisely" }, { "no", "incorrect" },
-  { "thank you", "much appreciated, academically" }, { "thanks", "much appreciated, academically" },
+  { "thank you", { "much appreciated, colleague", "noted, with gratitude", "you have my thanks" } }, { "thanks", { "much appreciated, colleague", "noted, with gratitude", "you have my thanks" } },
   { "sorry", "a calculation error on my part" }, { "my apologies", "a calculation error on my part" },
   { "good luck", "may your variables align" }, { "see you later", "until our equations intersect again" },
   { "wow", "fascinating" }, { "ha", "heh" }, { "ha ha", "heh heh" }, { "heh", "heh" },
@@ -96,6 +96,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "happy", "intellectually satisfied" }, { "tired", "mana-depleted" }, { "weary", "mana-depleted" },
   { "gold", "research funding" }, { "money", "research funding" }, { "hurry", "with haste, precisely" },
   { "afraid", "uncertain of the outcome" }, { "scared", "uncertain of the outcome" },
+  { "obvious", "self-evident" },
 }))
 
 local thick = E.Compile({
@@ -112,7 +113,7 @@ local sentenceStyles = {
 }
 
 -- Academic footnotes: the Kirin Tor habit of hedging every claim with a precise qualifier.
-local footnotes = { "(approximately)", "(per my calculations)", "(assuming standard conditions)", "(pending peer review)" }
+local footnotes = { "(approximately)", "(per my calculations)", "(assuming standard conditions)", "(pending peer review)", "(citation needed)", "(within acceptable margin of error)" }
 
 local genderSwaps = {
   female = { sir = "madam" },

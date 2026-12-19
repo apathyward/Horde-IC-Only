@@ -60,10 +60,10 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "A pleasure, I'm sure", "Greetings, mortal", "Ah, another soul", "Well met... for now" }
-local greetBye = { "Until the pact calls again", "Farewell. Guard your soul", "Go. The void remembers you" }
-local greetMorning, greetEvening, greetNight = { "Good morning, though the dark suits me better" }, { "Good evening. The shadows lengthen beautifully" }, { "Good night. Something always watches", "Rest, if you dare" }
-local greetWhatNews = { "what do you want of me", "speak your bargain", "what brings you to my circle", "what is it now", "name your price" }
+local greetHello = { "A pleasure, I'm sure", "Greetings, mortal", "Ah, another soul", "Well met... for now", "Ah, you've come", "Welcome to my circle, mortal" }
+local greetBye = { "Until the pact calls again", "Farewell. Guard your soul", "Go. The void remembers you", "The pact remembers you", "Until the shadows call again" }
+local greetMorning, greetEvening, greetNight = { "Good morning, though the dark suits me better", "Morning; the dark lingers a while yet", "Good morning, such as it is" }, { "Good evening. The shadows lengthen beautifully", "Evening; finally, comfortable", "The shadows stretch. Good evening" }, { "Good night. Something always watches", "Rest, if you dare", "Sleep, if the shadows allow it", "Good night; something is always watching" }
+local greetWhatNews = { "what do you want of me", "speak your bargain", "what brings you to my circle", "what is it now", "name your price", "what's your offer", "what do you seek from the void" }
 local normal = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "the lot of you" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -85,7 +85,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "yes", "but of course" }, { "aye", "but of course" }, { "ok", "agreed" }, { "okay", "agreed" },
   { "very well", "agreed" }, { "alright", "agreed" }, { "all right", "agreed" },
   { "sure", "but of course" }, { "indeed", "quite so" }, { "no", "I refuse" },
-  { "thank you", "how generous of you" }, { "thanks", "how generous of you" },
+  { "thank you", { "how generous of you", "my thanks, for what it's worth", "noted, mortal" } }, { "thanks", { "how generous of you", "my thanks, for what it's worth", "noted, mortal" } },
   { "sorry", "a small miscalculation" }, { "my apologies", "a small miscalculation" },
   { "good luck", "may your pacts hold" }, { "see you later", "until our paths bind again" },
   { "wow", "how delicious" }, { "ha", "heh" }, { "ha ha", "heh heh" }, { "heh", "heh" },
@@ -103,7 +103,7 @@ local thick = E.Compile({
   { "please", "if you insist" }, { "going to", "intend to" }, { "want to", "desire to" },
 })
 
-local chuckles = { "Heh heh.", "A pleasant arrangement.", "The pact is pleased." }
+local chuckles = { "Heh heh.", "A pleasant arrangement.", "The pact is pleased.", "How deliciously predictable.", "The void takes note." }
 
 -- Sly and transactional: questions probe for leverage, exclamations are relished, suggestions a bargain.
 local sentenceStyles = {

@@ -63,18 +63,21 @@ local everyday = {
 }
 
 local normal = E.Compile(E.Everyday(everyday, {
-  { "hello there", { "hello, friend", "oh, hello", "hello, lovely to see you", "hello there, dear", "well hello" } },
-  { "hello", { "hello, friend", "oh, hello", "hello, lovely to see you", "hello there, dear", "well hello" } },
-  { "hi", { "hello, friend", "oh, hello", "hi there, lovely to see you", "hello, dear", "well hello" } },
-  { "hey", { "hello, friend", "oh, hello", "hi there, lovely to see you", "hello, dear", "well hello" } },
-  { "greetings", { "hello, friend", "oh, hello", "hello, lovely to see you", "hello there, dear", "well hello" } },
+  { "hello there", { "hello there", "oh hello", "lovely to see you", "hello there", "well hello" } },
+  { "hello", { "hello there", "oh hello", "lovely to see you", "hello there", "well hello" } },
+  { "hi", { "hello there", "oh hello", "lovely to see you", "hello there", "well hello" } },
+  { "hey", { "hello there", "oh hello", "lovely to see you", "hello there", "well hello" } },
+  { "greetings", { "hello there", "oh hello", "lovely to see you", "hello there", "well hello" } },
+  { "good morning", "good morning, sunshine" }, { "good day", "good morning, sunshine" },
+  { "good evening", "good evening" }, { "good afternoon", "good evening" }, { "good night", "sleep well" },
+  { "what news", "What's on your mind?" }, { "how fare you", "How are you?" },
   { "goodbye", { "take care, friend", "goodbye, be well", "safe travels, dear", "until next time, take care", "go gently" } },
   { "bye", { "take care, friend", "goodbye, be well", "safe travels, dear", "until next time, take care", "go gently" } },
   { "farewell", { "take care, friend", "goodbye, be well", "safe travels, dear", "until next time, take care", "go gently" } },
-  { "how are you", { "how are you, dear", "I'm well, thank you for asking. And you", "I'm lovely, and you", "all the better for seeing you", "well, thank you, and yourself" } },
-  { "how are you today", { "how are you today, dear", "I'm well, thank you for asking. And you", "I'm lovely, and you", "all the better for seeing you", "well, thank you, and yourself" } },
-  { "how are you doing", { "how are you, dear", "I'm well, thank you for asking. And you", "I'm lovely, and you", "all the better for seeing you", "well, thank you, and yourself" } },
-  { "how's it going", { "how are you, dear", "I'm well, thank you for asking. And you", "I'm lovely, and you", "all the better for seeing you", "well, thank you, and yourself" } },
+  { "how are you", { "how are you, dear", "I'm well, thank you for asking. And you", "I'm lovely, and you", "all the better for seeing you", "well, and yourself" } },
+  { "how are you today", { "how are you today, dear", "I'm well, thank you for asking. And you", "I'm lovely, and you", "all the better for seeing you", "well, and yourself" } },
+  { "how are you doing", { "how are you, dear", "I'm well, thank you for asking. And you", "I'm lovely, and you", "all the better for seeing you", "well, and yourself" } },
+  { "how's it going", { "how are you, dear", "I'm well, thank you for asking. And you", "I'm lovely, and you", "all the better for seeing you", "well, and yourself" } },
   { "what's up", { "how are you, dear", "what's on your mind", "everything all right", "how can I help", "what can I do for you" } },
   { "nice to meet you", { "so lovely to meet you", "a pleasure, truly", "wonderful to meet you", "I'm so glad to meet you", "welcome, friend" } },
   { "pleased to meet you", { "so lovely to meet you", "a pleasure, truly", "wonderful to meet you", "I'm so glad to meet you", "welcome, friend" } },
@@ -111,7 +114,7 @@ local thick = E.Compile({
   { "i think", "I rather feel" }, { "i believe", "I do believe" }, { "maybe", "perhaps, if you'd like" },
 })
 
-local openers = { "Oh,", "Ah,", "Well now," }
+local openers = { "Oh,", "Ah,", "Well now,", "There now.", "Dear one." }
 
 local sentenceStyles = {
   question = { lead = { "If you don't mind me asking,", "Forgive me, but" }, chance = 0.25 },
@@ -120,7 +123,7 @@ local sentenceStyles = {
   imperative = { lead = { "Would you mind," }, tail = { "whenever you're ready.", "if it's no trouble.", "take your time." }, chance = 0.3 },
 }
 
-local reassurance = { "You've got this.", "I'm right here.", "Take your time.", "We'll manage together." }
+local reassurance = { "You've got this.", "I'm right here.", "Take your time.", "We'll manage together.", "No rush at all.", "I believe in you." }
 
 -- Tone only: a gentle lead or tail, an opener now and then, and in thick a word of reassurance.
 -- Used at the end of a full Warm translation and, layered on another voice, on its output.

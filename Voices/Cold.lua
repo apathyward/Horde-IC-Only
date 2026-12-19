@@ -74,6 +74,11 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "what's up", { "nothing", "speak", "what", "nothing. You?", "what is it" } }, { "what is up", { "nothing", "speak", "what", "nothing. You?", "what is it" } }, { "what news", "speak" }, { "how fare you", "fine" },
   { "nice to meet you", { "mm", "noted", "we've met now", "sure", "fine" } }, { "pleased to meet you", { "mm", "noted", "we've met now", "sure", "fine" } },
   { "my name is", { "I'm", "name's", "call me", "I'm called", "it's" } },
+  -- a standalone "really"/"seriously" is the everyday canned reply, not filler; it must be
+  -- tried ahead of the filler-strip rule below (same word, same length) so a bare "Really?"
+  -- doesn't get stripped to "" before the whole-clause reply ever gets a chance to win
+  { "really", everyday.really, whole = true },
+  { "please explain", "explain", whole = true },
   -- filler goes
   { "very", "" }, { "really", "" }, { "so", "", chance = 0.6 }, { "just", "" }, { "totally", "" }, { "honestly", "" }, { "basically", "" },
   { "literally", "" }, { "kind of", "" }, { "sort of", "" }, { "a bit", "" }, { "a little", "" }, { "quite", "" }, { "pretty", "", chance = 0.7 },
@@ -89,7 +94,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "hate", "dislike" }, { "furious", "annoyed" }, { "angry", "annoyed" }, { "scared", "concerned" }, { "afraid", "concerned" }, { "terrified", "concerned" },
   { "want to", "will" }, { "would like to", "will" }, { "would love to", "will" }, { "can't wait", "will wait" }, { "need to", "will" },
   { "i'm sorry", "noted" }, { "i am sorry", "noted" }, { "my apologies", "noted" }, { "apologies", "noted" },
-  { "oh my god", "hm" }, { "oh my", "hm" }, { "wow", "hm" }, { "whoa", "hm" }, { "omg", "hm" }, { "yay", "hm" }, { "woohoo", "hm" }, { "hooray", "hm" },
+  { "oh my god", "hm" }, { "oh my", "hm" }, { "wow", { "hm", "noted" } }, { "whoa", { "hm", "noted" } }, { "omg", "hm" }, { "yay", "hm" }, { "woohoo", "hm" }, { "hooray", "hm" },
   { "a lot", "" }, { "lots", "some" }, { "tons", "some" }, { "forever", "a while" }, { "ages", "a while" }, { "everything", "it" },
 }))
 

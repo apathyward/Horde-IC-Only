@@ -42,6 +42,7 @@ local everyday = {
   friend = { "darling", "sweetie" },
   friends = { "darlings", "lovelies" },
   please = { "Please, darling", "Pretty please" },
+  thanks = { "Oh, you're too kind", "Such a charmer" },
   wait = { "Wait for me, gorgeous", "One moment, darling", "Hold on, sweetie" },
   help = { "Help a girl out", "Help me, handsome", "I need you" },
   ready = { "Ready when you are, darling", "Ready, gorgeous" },
@@ -63,7 +64,7 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "well, hello", "well hello there", "hey, you", "hey there, gorgeous" }
+local greetHello = { "well hello", "well hello there", "hey there", "hey there, gorgeous" }
 local greetBye = { "until next time, darling", "until we meet again, gorgeous", "bye for now, cutie" }
 local greetMorning, greetEvening, greetNight = { "good morning, sunshine", "morning, gorgeous" }, { "good evening, darling" }, { "good night, sweet thing", "sweet dreams, cutie" }
 local greetWhatNews = { "just thinking about you", "nothing much, just admiring the view", "oh, just being irresistible", "what's on your mind, handsome", "just here looking fabulous" }
@@ -73,7 +74,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "goodbye", greetBye }, { "bye", greetBye }, { "farewell", greetBye }, { "see you later", greetBye }, { "see you", greetBye }, { "until next time", greetBye }, { "cya", greetBye },
   { "good morning", greetMorning }, { "good day", greetMorning }, { "good evening", greetEvening }, { "good afternoon", greetEvening }, { "good night", greetNight },
   { "what news", greetWhatNews }, { "how fare you", greetWhatNews },
-  { "hello there", "well hello there" }, { "hello", "well, hello" }, { "hi", "hey, you" },
+  { "hello there", "well hello there" }, { "hello", "well hello" }, { "hi", "hey there" },
   { "greetings", "well hello there" }, { "goodbye", "until next time, darling" },
   { "farewell", "until we meet again, gorgeous" }, { "bye", "bye for now, cutie" },
   { "how are you", { "all the better now that you're here", "feeling quite charming, thanks for asking", "wonderful, especially now", "delightful, and you", "simply smitten today" } },
@@ -82,14 +83,15 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "how's it going", { "all the better now that you're here", "feeling quite charming, thanks for asking", "wonderful, especially now", "delightful, and you", "simply smitten today" } },
   { "what's up", { "just thinking about you", "nothing much, just admiring the view", "oh, just being irresistible", "what's on your mind, handsome", "just here looking fabulous" } },
   { "what is up", { "just thinking about you", "nothing much, just admiring the view", "oh, just being irresistible", "what's on your mind, handsome", "just here looking fabulous" } },
-  { "nice to meet you", { "the pleasure is all mine, darling", "well, aren't you a sight", "charmed, truly", "what a delight you are", "finally, someone worth meeting" } },
-  { "pleased to meet you", { "the pleasure is all mine, darling", "well, aren't you a sight", "charmed, truly", "what a delight you are", "finally, someone worth meeting" } },
+  { "nice to meet you", { "the pleasure is all mine, darling", "what a sight you are", "charmed, truly", "what a delight you are", "finally, someone worth meeting" } },
+  { "pleased to meet you", { "the pleasure is all mine, darling", "what a sight you are", "charmed, truly", "what a delight you are", "finally, someone worth meeting" } },
   { "my name is", { "you may call me", "they call me", "the name's", "if you must know, it's", "darling, it's" } },
   { "yes", "of course, darling" }, { "aye", "of course, darling" }, { "ok", "anything for you" },
   { "okay", "anything for you" }, { "very well", "anything for you" }, { "alright", "anything for you" },
   { "all right", "anything for you" }, { "sure", "for you? always" }, { "indeed", "truly, darling" },
   { "no", "not today, sorry darling" },
-  { "thank you", "you flatter me, darling" }, { "thanks", "much obliged, sweetheart" },
+  { "thank you", "you flatter me" }, { "thanks", { "much obliged, sweetheart", "Oh, you're too kind", "Such a charmer" } },
+  { "later", "Until then, darling.", whole = true },
   { "sorry", "forgive me, darling" }, { "my apologies", "forgive me, darling" },
   { "good luck", "go get 'em, gorgeous" }, { "see you later", "until next time, darling" },
   { "wow", "my, my" }, { "ha", "heh, you're charming" }, { "ha ha", "heh, you're charming" }, { "heh", "heh" },
@@ -110,14 +112,14 @@ local thick = E.Compile({
   { "you are", "you, darling, are" }, { "that is", "that, darling, is" },
 })
 
-local openers = { "Well hello there.", "*winks*", "Oh, hello darling." }
+local openers = { "Well hello there.", "*winks*", "Oh, hello darling.", "Mm, hello.", "There you are." }
 
 -- Flirty keeps the sentence intact and adds the flavor as a lead/tail instead of mid-sentence
 -- word swaps, which keeps every line grammatical no matter what gets fed in.
 local sentenceStyles = {
   question = { lead = { "Tell me, darling:", "Between us:", "Just curious, sweetheart:" }, chance = 0.3 },
-  exclamation = { tail = { "Swoon.", "*wink*" }, chance = 0.25 },
-  suggestive = { lead = { "How about you and I", "Why don't we" }, chance = 0.3 },
+  exclamation = { tail = { "Swoon.", "*wink*", "You're trouble." }, chance = 0.25 },
+  suggestive = { lead = { "How about you and I", "Why don't we", "How about we" }, chance = 0.3 },
   imperative = { tail = { "for me, darling?", "if you would, darling" }, chance = 0.25 },
 }
 

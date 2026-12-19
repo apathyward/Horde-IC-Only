@@ -39,6 +39,7 @@ local everyday = {
   friend = { "friend", "buddy" },
   friends = { "friends", "buddies" },
   please = { "Pretty please", "Pleeease" },
+  thanks = { "Thank youuu!" },
   wait = { "Wait, wait", "Hold on, hehe", "One sec" },
   help = { "Help, please", "Heeelp", "Help me, pretty please" },
   ready = { "Ready", "Ready, yay", "All set" },
@@ -84,7 +85,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "yes", "yesss~" }, { "aye", "yesss~" }, { "ok", "okie dokie" }, { "okay", "okie dokie" },
   { "very well", "okie dokie" }, { "alright", "okie dokie" }, { "all right", "okie dokie" },
   { "sure", "sure thing~" }, { "indeed", "yup yup" }, { "no", "nuh-uh" },
-  { "thank you", "thank you sooo much~" }, { "thanks", "thanks~" },
+  { "thank you", "thank you sooo much~" }, { "thanks", { "thanks~", "Thankies!" } },
   { "sorry", "oopsie, sorry~" }, { "my apologies", "oopsie, sorry~" },
   { "good luck", "good luck, you got this~" }, { "see you later", "see ya later~" },
   { "wow", "woooow" }, { "ha", "hehe" }, { "ha ha", "hehe" }, { "heh", "hehe" },
@@ -101,13 +102,13 @@ local thick = E.Compile({
   { "you are", "you're, hehe," },
 })
 
-local openers = { "Hehe~", "Teehee~", "Ooh~" }
+local openers = { "Hehe~", "Teehee~", "Ooh~", "Eee~", "Yay~" }
 
 local sentenceStyles = {
   question = { tail = { "pwease?", "hehe~" }, chance = 0.25 },
   exclamation = { tail = { "yay!!", "teehee!" }, chance = 0.25 },
   suggestive = { lead = { "ooh, let's", "hehe, how about we" }, chance = 0.3 },
-  imperative = { tail = { "pwease~" }, chance = 0.2 },
+  imperative = { tail = { "pwease~", "kay~" }, chance = 0.2 },
 }
 
 -- Tone only: no word swaps, just the punctuation shift (thick turns a period into "~") plus

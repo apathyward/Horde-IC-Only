@@ -59,10 +59,10 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "bawk", "cluck-cluck", "bawk-bawk, hello", "*pecks* hello" }
-local greetBye = { "off to roost", "bawk, bye", "*flaps off*" }
-local greetMorning, greetEvening, greetNight = { "cock-a-doodle-morning", "bawk, sun's up" }, { "cluck, roosting time soon" }, { "off to roost, good night", "bawk, night" }
-local greetWhatNews = { "what's the fuss", "bawk?", "what's the ruckus", "cluck, what is it", "bawk-bawk?" }
+local greetHello = { "bawk", "cluck-cluck", "bawk-bawk, hello", "*pecks* hello", "*pecks the ground* hi", "bwak-bwak, you" }
+local greetBye = { "off to roost", "bawk, bye", "*flaps off*", "cluck, off to the coop", "*scurries toward the barn*" }
+local greetMorning, greetEvening, greetNight = { "cock-a-doodle-morning", "bawk, sun's up", "bawk, grain time soon" }, { "cluck, roosting time soon", "cluck, the coop's calling" }, { "off to roost, good night", "bawk, night", "*tucks head under wing* night" }
+local greetWhatNews = { "what's the fuss", "bawk?", "what's the ruckus", "cluck, what is it", "bawk-bawk?", "what's got the flock clucking", "bawk? tell me" }
 local words = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "the whole flock" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -98,6 +98,8 @@ local words = E.Compile(E.Everyday(everyday, {
   { "mad", "ruffled" }, { "crazy", "scatterbrained" }, { "stupid", "bird-brained" }, { "foolish", "bird-brained" },
   { "idiot", "bird-brain" }, { "fox", "fox!" }, { "enemy", "fox" }, { "enemies", "foxes" }, { "danger", "hawk overhead" },
   { "dangerous", "hawk-infested" }, { "kill", "peck apart" }, { "fight", "scrap" },
+  { "snake", "slithering fox" }, { "wolf", "big fox" }, { "barn", "big coop" },
+  { "farmer", "hand that feeds" }, { "worm", "treat" },
   { "home", "coop" }, { "house", "coop" }, { "hut", "coop" }, { "bed", "nest" }, { "sleep", "roost" },
   { "tired", "ready to roost" }, { "weary bones", "tired bones" }, { "weary", "ready to roost" },
   { "mom", "mother hen" }, { "dad", "rooster" }, { "boss", "rooster" }, { "leader", "rooster" },

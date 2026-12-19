@@ -59,10 +59,10 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "hoooorf", "orrk", "orrk, hello", "*flops over* hello" }
-local greetBye = { "fair tides", "orrk, fair tides", "back to the ice" }
-local greetMorning, greetEvening, greetNight = { "hoooorf, good morning", "orrk, the ice is bright today" }, { "orrk, good evening, the tide turns" }, { "fair tides, good night", "*flops onto the ice* night" }
-local greetWhatNews = { "what stirs the ice", "orrk?", "what's beneath the waves", "what brings the tide", "hoooorf?" }
+local greetHello = { "hoooorf", "orrk", "orrk, hello", "*flops over* hello", "orrk, you've arrived", "*blinks slowly* hello" }
+local greetBye = { "fair tides", "orrk, fair tides", "back to the ice", "back under the waves", "*slides off the ice*" }
+local greetMorning, greetEvening, greetNight = { "hoooorf, good morning", "orrk, the ice is bright today", "orrk, slow start to a good day" }, { "orrk, good evening, the tide turns", "the tide's turning, hrrm" }, { "fair tides, good night", "*flops onto the ice* night", "*settles onto the ice* goodnight" }
+local greetWhatNews = { "what stirs the ice", "orrk?", "what's beneath the waves", "what brings the tide", "hoooorf?", "what's drifted in", "hrrm, speak up" }
 local words = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "the whole pod" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -91,6 +91,8 @@ local words = E.Compile(E.Everyday(everyday, {
   { "hot", "too warm" }, { "warm", "too warm" }, { "home", "ice floe" }, { "house", "ice floe" },
   { "fish", "tasty fish" }, { "food", "clams" }, { "eat", "munch" }, { "drink", "slurp" }, { "hungry", "hungry for clams" },
   { "gold", "clams" }, { "coin", "clams" }, { "money", "clams" },
+  { "seal", "neighbor" }, { "boat", "floating log" }, { "island", "haul-out rock" },
+  { "penguin", "funny neighbor" }, { "shark", "toothy hunter" },
   { "sleep", "doze on the ice" }, { "tired", "heavy" }, { "weary", "heavy" }, { "lazy", "restful" },
   { "hurry", "mosey" }, { "fast", "slow" }, { "quickly", "slowly" }, { "run", "waddle" }, { "walk", "waddle" },
   { "sit", "haul out" }, { "big", "hefty" }, { "fat", "well-blubbered" },

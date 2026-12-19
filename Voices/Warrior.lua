@@ -60,10 +60,10 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "Well met", "Well met, blade-kin", "Hail, warrior", "Steel and glory to you" }
-local greetBye = { "To glory", "Keep your blade sharp", "Fight well", "To glory, blade-kin" }
-local greetMorning, greetEvening, greetNight = { "A good morning to bleed for", "Up. The fight waits" }, { "Good evening. Rest your sword arm" }, { "Rest. The war is still there tomorrow", "Sleep with steel close" }
-local greetWhatNews = { "speak your business", "what's the fight", "name the enemy", "what needs breaking", "state it" }
+local greetHello = { "Well met", "Well met, blade-kin", "Hail, warrior", "Steel and glory to you", "Hail, steel in hand", "Scars and all, well met" }
+local greetBye = { "To glory", "Keep your blade sharp", "Fight well", "To glory, blade-kin", "Steel stays sharp", "Until the next line" }
+local greetMorning, greetEvening, greetNight = { "A good morning to bleed for", "Up. The fight waits", "Up before the horn. Good" }, { "Good evening. Rest your sword arm", "Day's done. Mind your wounds" }, { "Rest. The war is still there tomorrow", "Sleep with steel close", "Sheathe it and sleep", "Rest easy. The camp holds" }
+local greetWhatNews = { "speak your business", "what's the fight", "name the enemy", "what needs breaking", "state it", "report", "what's the order" }
 local normal = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "soldiers" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -83,7 +83,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "my name is", { "they call me", "I answer to", "name's", "known on the field as", "call me" } },
   { "yes", "aye" }, { "aye", "aye" }, { "ok", "done" }, { "okay", "done" }, { "very well", "so be it" },
   { "alright", "done" }, { "all right", "done" }, { "sure", "aye" }, { "indeed", "aye" }, { "no", "no" },
-  { "thank you", "much obliged" }, { "thanks", "much obliged" },
+  { "thank you", { "much obliged", "appreciated", "owe you one, soldier" } }, { "thanks", { "much obliged", "appreciated", "owe you one, soldier" } },
   { "sorry", "my mistake" }, { "my apologies", "my mistake" },
   { "good luck", "fight well" }, { "see you later", "until the next fight" },
   { "wow", "by my scars" }, { "ha", "hah" }, { "ha ha", "hah" }, { "heh", "hah" },
@@ -101,6 +101,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "kill", "strike down" }, { "angry", "wrathful" }, { "mad", "wrathful" }, { "happy", "fierce" },
   { "tired", "battle-worn" }, { "weary", "battle-worn" }, { "gold", "spoils" }, { "money", "spoils" },
   { "hurry", "move, now" }, { "afraid", "shaken" }, { "scared", "shaken" },
+  { "team", "squad" },
 }))
 
 local thick = E.Compile({
@@ -109,14 +110,14 @@ local thick = E.Compile({
   { "going to", "gonna" }, { "want to", "wanna" }, { "that is", "that's" }, { "it is", "it's" },
 })
 
-local openers = { "Hah!", "Scars and all,", "By the blood," }
+local openers = { "Hah!", "Scars and all,", "By the blood,", "Blood for blood,", "Steel doesn't lie," }
 
 -- Blunt commands, war-cry exclamations, and calls to arms instead of soft suggestions.
 local sentenceStyles = {
   question = { lead = { "Speak your need:", "Say it plain:" }, chance = 0.25 },
   exclamation = { tail = { "By my scars!", "To battle!" }, chance = 0.2 },
   suggestive = { lead = { "I say we", "The line should" }, chance = 0.25 },
-  imperative = { tail = { "Now!" }, chance = 0.2 },
+  imperative = { tail = { "Now!", "Move!", "At once!" }, chance = 0.2 },
 }
 
 ns.RegisterVoice({

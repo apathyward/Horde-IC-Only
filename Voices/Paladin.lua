@@ -60,10 +60,10 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "The Light's greetings", "Well met", "Light be with you", "The Light shines on our meeting" }
-local greetBye = { "The Light guide you", "Walk in the Light", "Light protect you" }
-local greetMorning, greetEvening, greetNight = { "The Light rises with the sun; good morning" }, { "Good evening. The Light does not set" }, { "Rest in the Light", "Good night. The Light keeps watch" }
-local greetWhatNews = { "what troubles you", "how may I serve", "speak, and be heard", "what do you ask of me", "what weighs on you" }
+local greetHello = { "The Light's greetings", "Well met", "Light be with you", "The Light shines on our meeting", "Light's blessing on you", "Well met, in the Light's name" }
+local greetBye = { "The Light guide you", "Walk in the Light", "Light protect you", "The Light watch over your path", "Until the Light brings us together" }
+local greetMorning, greetEvening, greetNight = { "The Light rises with the sun; good morning", "The Light greets the dawn with you", "Morning prayers, then to work" }, { "Good evening. The Light does not set", "Evening. May the Light grant you rest" }, { "Rest in the Light", "Good night. The Light keeps watch", "The Light stands watch tonight", "Sleep; the Light does not" }
+local greetWhatNews = { "what troubles you", "how may I serve", "speak, and be heard", "what do you ask of me", "what weighs on you", "what burden do you carry", "speak your need" }
 local normal = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "brothers and sisters" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -84,7 +84,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "my name is", { "I am known as", "the Light calls me", "my name, by the Light, is", "I go by", "call me" } },
   { "yes", "aye" }, { "aye", "aye" }, { "ok", "so be it" }, { "okay", "so be it" }, { "very well", "so be it" },
   { "alright", "so be it" }, { "all right", "so be it" }, { "sure", "gladly" }, { "indeed", "truly" }, { "no", "I must refuse" },
-  { "thank you", "the Light thanks you" }, { "thanks", "the Light thanks you" },
+  { "thank you", { "the Light thanks you", "the Light thanks you, friend", "you have my gratitude", "blessings for that" } }, { "thanks", { "the Light thanks you", "the Light thanks you, friend", "you have my gratitude", "blessings for that" } },
   { "sorry", "forgive me" }, { "my apologies", "forgive me" },
   { "good luck", "may the Light shield you" }, { "see you later", "until the Light brings us together again" },
   { "wow", "by the Light" }, { "ha", "ha" }, { "ha ha", "ha ha" }, { "heh", "heh" },
@@ -103,7 +103,7 @@ local thick = E.Compile({
   { "going to", "shall" }, { "want to", "wish to" },
 })
 
-local preface = { "By the Light,", "The Light wills it:", "In the Light's name,", "As the Sunwalkers teach," }
+local preface = { "By the Light,", "The Light wills it:", "In the Light's name,", "As the Sunwalkers teach,", "The Light provides:", "As I have sworn," }
 
 -- Devout and formal: questions are asked gently, exclamations are blessed, suggestions are counsel.
 local sentenceStyles = {

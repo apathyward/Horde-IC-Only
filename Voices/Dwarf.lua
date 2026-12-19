@@ -59,10 +59,10 @@ local everyday = {
   anyone = { "Anyone about?", "Anybody there, lads?" },
 }
 -- Greetings and partings in this voice's own idiom.
-local greetHello = { "Well met, lad", "Hail, friend", "Ah, there ye are", "Greetin's, lad", "Good tae see ye" }
-local greetBye = { "Farewell, lad", "Safe travels", "Keep yer feet on the stone", "Off wi' ye, then", "See ye at the keg" }
-local greetMorning, greetEvening, greetNight = { "Good mornin', lad", "Mornin' tae ye" }, { "Good evenin', lad", "Evenin' tae ye" }, { "Good night, lad", "Sleep well, lad, the mountain keeps watch" }
-local greetWhatNews = { "what's the word", "what news from the mountain", "what's the craic", "what've ye heard", "what's doin'" }
+local greetHello = { "Well met, lad", "Hail, friend", "Ah, there ye are", "Greetin's, lad", "Good tae see ye", "There ye are, lad", "Good tae see yer face" }
+local greetBye = { "Farewell, lad", "Safe travels", "Keep yer feet on the stone", "Off wi' ye, then", "See ye at the keg", "Mind the road, lad", "Keep yer beard dry" }
+local greetMorning, greetEvening, greetNight = { "Good mornin', lad", "Mornin' tae ye", "Up wi' the sun, lad" }, { "Good evenin', lad", "Evenin' tae ye", "Evenin', lad" }, { "Good night, lad", "Sleep well, lad, the mountain keeps watch" }
+local greetWhatNews = { "what's the word", "what news from the mountain", "what's the craic", "what've ye heard", "what's doin'", "what's the word, lad" }
 local greetHowAreYou = { "how are ye keepin'", "I'm grand, and yerself", "fit as a mountain ram, lad", "cannae complain, lad", "fine and dandy, ye" }
 local greetMeet = { "good tae meet ye, lad", "well met, friend", "a pleasure, lad", "glad tae know ye", "welcome tae the clan" }
 local normal = E.Compile(E.Everyday(everyday, {
@@ -103,6 +103,8 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "i think", "I reckon" }, { "i believe", "I reckon" }, { "i don't know", "I dinnae ken" }, { "i do not know", "I dinnae ken" },
   { "come on", "come on, then" }, { "calm down", "settle yerself" }, { "relax", "take a load off" }, { "be careful", "mind yerself" }, { "take care", "mind yerself" },
   { "right now", "this instant" }, { "soon", "shortly" }, { "tomorrow", "the morn" }, { "tonight", "the night" }, { "today", "the day" },
+  { "rumor", "what's goin' aboot" }, { "excuse me", "beg yer pardon" }, { "secret", "quiet matter" },
+  { "stranger", "stranger tae these parts" }, { "journey", "trek" },
 }))
 
 local thick = E.Compile({
@@ -116,6 +118,7 @@ local thick = E.Compile({
   { "cry", "greet" }, { "crying", "greetin'" }, { "talk", "blether" }, { "talking", "bletherin'" }, { "chat", "blether" },
   { "enemy", "enemy o' the mountain" }, { "enemies", "enemies o' the mountain" }, { "kill", "do in" }, { "fight", "scrap" },
   { "afraid", "feart" }, { "scared", "feart" }, { "remember", "mind" }, { "quiet", "wheesht" }, { "shut up", "haud yer wheesht" },
+  { "proud", "prood" }, { "sound", "soond" }, { "round", "roond" }, { "found", "foond" },
 })
 
 local openers = { "Och!", "Aye!", "Hah!" }

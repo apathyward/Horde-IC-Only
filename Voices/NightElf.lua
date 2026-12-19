@@ -59,10 +59,10 @@ local everyday = {
   anyone = { "Is anyone there?", "Does anyone hear me?" },
 }
 -- Greetings and partings in this voice's own idiom.
-local greetHello = { "Ishnu-alah", "Elune-adore, friend", "Greetings, friend", "Well met, young one", "The moon lights your path, welcome" }
-local greetBye = { "Ande'thoras-ethil", "Elune be with you", "Until the next moonrise", "Walk in Elune's light", "Farewell, friend" }
-local greetMorning, greetEvening, greetNight = { "The sun rises, good morning", "A good morning to you" }, { "Good evening, friend", "The moon rises, good evening" }, { "Elune watch over your rest", "Good night, friend" }
-local greetWhatNews = { "what news from the forest", "what word do you bring", "what has the moon shown you", "what news", "how fares the world" }
+local greetHello = { "Ishnu-alah", "Elune-adore, friend", "Greetings, friend", "Well met, young one", "The moon lights your path, welcome", "The moon watches our meeting", "Be welcome under Elune's light" }
+local greetBye = { "Ande'thoras-ethil", "Elune be with you", "Until the next moonrise", "Walk in Elune's light", "Farewell, friend", "Walk gently, friend", "Until the forest calls us together again" }
+local greetMorning, greetEvening, greetNight = { "The sun rises, good morning", "A good morning to you", "The sun finds the ancient trees; good morning" }, { "Good evening, friend", "The moon rises, good evening", "The forest grows quiet; good evening" }, { "Elune watch over your rest", "Good night, friend" }
+local greetWhatNews = { "what news from the forest", "what word do you bring", "what has the moon shown you", "what news", "how fares the world", "what does the forest whisper to you" }
 local greetHowAreYou = { "how do you fare", "I am well, and you", "Elune keeps me, and you", "I fare well, friend", "well enough, young one" }
 local greetMeet = { "ishnu-alah, friend", "it is good to meet you", "well met, friend", "Elune smiles on our meeting", "welcome, friend" }
 local normal = E.Compile(E.Everyday(everyday, {
@@ -96,6 +96,8 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "be careful", "tread carefully" }, { "take care", "Elune watch over you" }, { "right now", "at once" }, { "wait", "wait" }, { "hurry", "make haste" },
   { "new", "young" }, { "young", "young" }, { "old", "ancient" }, { "ancient", "ancient" }, { "long time", "an age" }, { "forever", "ten thousand years" }, { "ages", "ten thousand years" },
   { "humans", "the short-lived" }, { "human", "short-lived one" }, { "elf", "kaldorei" }, { "elves", "kaldorei" },
+  { "stranger", "one unknown to me" }, { "courage", "valor" }, { "honest", "true of word" },
+  { "secret", "hidden truth" }, { "rumor", "tale carried on the wind" }, { "journey", "long path" },
 }))
 
 local thick = E.Compile({
@@ -111,6 +113,7 @@ local thick = E.Compile({
   { "world", "Azeroth" }, { "earth", "the world-soul" }, { "ground", "the earth" }, { "sky", "the heavens" }, { "stars", "Elune's tears" }, { "star", "Elune's tear" },
   { "i am", "I am" }, { "want", "wish" }, { "need", "have need of" }, { "look", "behold" }, { "see", "behold", chance = 0.3 }, { "big", "vast" }, { "small", "slight" },
   { "afraid", "fearful" }, { "scared", "fearful" }, { "remember", "recall" }, { "forget", "let fade" }, { "wrong", "amiss" }, { "fine", "well" },
+  { "temple", "Temple of Elune" }, { "priestess", "Sister of Elune" }, { "night sky", "Elune's veil" },
 })
 
 local openers = { "Hm.", "Elune guide us.", "Listen." }

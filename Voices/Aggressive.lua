@@ -41,7 +41,8 @@ local everyday = {
   whatever = { "Whatever", "Don't care" },
   friend = { "pal" },
   friends = { "everyone", "you lot" },
-  please = { "Oh, manners. There, I said it", "Just do it" },
+  please = { "Oh, manners. There, I said it", "Just do it", "Do it. Now." },
+  thanks = { "Thanks. Don't make it weird." },
   wait = { "Wait", "Hold on", "Hang on, damn it" },
   help = { "Help, now", "Need a hand here", "Help me, come on" },
   ready = { "Ready", "Been ready", "Ready, let's go" },
@@ -87,7 +88,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "yes", "obviously" }, { "aye", "obviously" }, { "ok", "fine, whatever" }, { "okay", "fine, whatever" },
   { "very well", "fine" }, { "alright", "fine" }, { "all right", "fine" }, { "sure", "fine" },
   { "indeed", "obviously" }, { "no", "no, end of discussion" },
-  { "thank you", "yeah, whatever, thanks" }, { "thanks", "yeah, thanks" },
+  { "thank you", { "yeah, whatever, thanks", "Yeah, thanks." } }, { "thanks", { "yeah, thanks", "Yeah, thanks." } },
   { "sorry", "tch, my bad" }, { "my apologies", "tch, my bad" },
   { "good luck", "don't screw it up" }, { "see you later", "later" },
   { "wow", "huh" }, { "ha", "ha" }, { "ha ha", "ha" }, { "heh", "heh" },
@@ -105,13 +106,13 @@ local thick = E.Compile({
   { "would you", "will you" }, { "could you", "can you" }, { "i am", "I'm" }, { "i would", "I" },
 })
 
-local openers = { "Tch.", "Hmph.", "Grr." }
+local openers = { "Tch.", "Hmph.", "Grr.", "Enough.", "Move." }
 
 local sentenceStyles = {
-  question = { lead = { "Answer me:", "Spit it out:", "Cut to it:" }, chance = 0.3 },
+  question = { lead = { "Answer me:", "Spit it out:", "Cut to it:", "Make it quick:" }, chance = 0.3 },
   exclamation = { tail = { "Don't test me!", "Deal with it!" }, chance = 0.25 },
   suggestive = { lead = { "We're doing this:", "Here's the plan, like it or not:" }, chance = 0.3 },
-  imperative = { tail = { "Now!", "Move!" }, chance = 0.3 },
+  imperative = { tail = { "Now!", "Move!", "No excuses!" }, chance = 0.3 },
 }
 
 -- Tone only: no word swaps, just the punctuation shift (thick forces a period into an

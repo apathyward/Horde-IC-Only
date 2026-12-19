@@ -60,10 +60,10 @@ local everyday = {
   anyone = { "Anyone there?", "Hello? Anyone?" },
 }
 -- Greetings and partings in this voice's own idiom.
-local greetHello = { "Hello, hello", "Greetings, friend", "Oh, hello there", "Well met", "Salutations" }
-local greetBye = { "Goodbye, goodbye", "Off I go", "Farewell, friend", "See you soon", "Keep your gears oiled" }
-local greetMorning, greetEvening, greetNight = { "Good morning", "A bright morning to you" }, { "Good evening", "A fine evening to you" }, { "Good night", "Sleep well, power down" }
-local greetWhatNews = { "what is new", "any news", "what have you been up to", "what is the latest", "what news" }
+local greetHello = { "Hello, hello", "Greetings, friend", "Oh, hello there", "Well met", "Salutations", "Systems online! Hello!", "Hello! Right on schedule" }
+local greetBye = { "Goodbye, goodbye", "Off I go", "Farewell, friend", "See you soon", "Keep your gears oiled", "Catch you on the next cycle", "Shutting down. Farewell!" }
+local greetMorning, greetEvening, greetNight = { "Good morning", "A bright morning to you", "Morning diagnostics complete. Good morning" }, { "Good evening", "A fine evening to you" }, { "Good night", "Sleep well, power down", "Powering down for the night" }
+local greetWhatNews = { "what is new", "any news", "what have you been up to", "what is the latest", "what news", "status report, please" }
 local greetHowAreYou = { "how are you", "all systems nominal, and you", "doing splendidly, you", "fine, fine, and you", "running smoothly, you" }
 local greetMeet = { "a pleasure to meet you", "oh, delighted to meet you", "well met, friend", "good to meet you", "welcome, welcome" }
 local normal = E.Compile(E.Everyday(everyday, {
@@ -95,6 +95,8 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "right now", "immediately" }, { "soon", "shortly" }, { "later", "at a later interval" }, { "look", "observe" }, { "watch", "observe" }, { "try", "test" }, { "tried", "tested" }, { "plan", "schematic" }, { "idea", "hypothesis" }, { "ideas", "hypotheses" },
   { "problem", "malfunction" }, { "problems", "malfunctions" }, { "fix", "repair" }, { "fixed", "repaired" }, { "build", "fabricate" }, { "make", "fabricate" }, { "made", "fabricated" },
   { "humans", "the tall folk" }, { "human", "tall one" },
+  { "secret", "classified variable" }, { "rumor", "unverified data point" }, { "stranger", "unknown entity" },
+  { "journey", "expedition" }, { "brave", "risk-tolerant" }, { "excuse me", "pardon the interruption" },
 }))
 
 local thick = E.Compile({
@@ -107,6 +109,7 @@ local thick = E.Compile({
   { "magic", "arcane engineering" }, { "spell", "arcane procedure" }, { "spells", "arcane procedures" }, { "sword", "blade apparatus" }, { "weapon", "apparatus" }, { "armor", "plating" },
   { "wow", "great gears of Gnomeregan" }, { "oh", "oh my" }, { "ouch", "structural damage" }, { "ow", "structural damage" }, { "afraid", "experiencing elevated caution" }, { "scared", "experiencing elevated caution" },
   { "love", "am highly compatible with" }, { "hate", "am highly incompatible with" }, { "like", "approve of", chance = 0.5 }, { "want", "require" }, { "need", "require" },
+  { "mistake", "calculation error" }, { "secret", "classified data" },
 })
 
 local openers = { "Eureka!", "Fascinating.", "Right!" }

@@ -59,10 +59,10 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "Hey mon", "Ey mon", "Wha' gwan, mon", "Greetin's, mon", "Irie, mon" }
-local greetBye = { "Later, mon", "Stay irie, mon", "Walk wit' da loa, mon", "Catch ya later, mon" }
-local greetMorning, greetEvening, greetNight = { "Good mornin', mon", "Sun be up, mon" }, { "Good evenin', mon", "Evenin', mon" }, { "Night, mon", "Sleep easy, mon, da loa be watchin'" }
-local greetWhatNews = { "wha' happenin'", "wha's de word", "wha's good, mon", "wha' ya need", "wha's goin' on" }
+local greetHello = { "Hey mon", "Ey mon", "Wha' gwan, mon", "Greetin's, mon", "Irie, mon", "Dere ya are, mon", "Good ta see ya, mon" }
+local greetBye = { "Later, mon", "Stay irie, mon", "Walk wit' da loa, mon", "Catch ya later, mon", "Da jungle calls, mon" }
+local greetMorning, greetEvening, greetNight = { "Good mornin', mon", "Sun be up, mon", "Rise an' shine, mon" }, { "Good evenin', mon", "Evenin', mon", "Evenin' done come quick, mon" }, { "Night, mon", "Sleep easy, mon, da loa be watchin'" }
+local greetWhatNews = { "wha' happenin'", "wha's de word", "wha's good, mon", "wha' ya need", "wha's goin' on", "wha' ya got for me, mon" }
 local normal = E.Compile(E.Everyday(everyday, {
   { "you all", { "all ya", "all o' ya", "ya all" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -128,6 +128,9 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "drunk", "grog-struck" }, { "alcohol", "rum" }, { "bar", "tavern" }, { "hello there", "ey, mon" },
   { "come back", "return" }, { "miss", "miss" }, { "sneaky", "slippery" }, { "sneak", "creep" },
   { "scary", "spooky" }, { "creepy", "spooky" },
+  { "rumor", "whisper on da wind" }, { "secret", "hidden ting" }, { "stranger", "outsider" },
+  { "careless", "sloppy" }, { "coward", "chicken-heart" }, { "excuse me", "pardon, mon" },
+  { "brave", "bold" }, { "journey", "long trek" },
 }))
 
 local thick = E.Compile({
@@ -145,6 +148,7 @@ local thick = E.Compile({
   { "dead", "wit' Bwonsamdi" }, { "kill", "waste" }, { "stupid", "dumb as a murloc" },
   { "idiot", "murloc-brain" }, { "soon", "soon come" }, { "strong", "mighty" }, { "tomorrow", "next sun" },
   { "enemy", "enemy o' da tribe" }, { "afraid", "fearin'" }, { "scared", "fearin'" },
+  { "ritual", "juju rite" }, { "chief", "big chief" }, { "spirit world", "da other side" },
 })
 
 local openers = { "Ey!", "Ooh!", "Heh." }

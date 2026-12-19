@@ -62,10 +62,10 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "Nature's greetings", "Well met", "The grove welcomes you", "Peace of the wilds to you" }
-local greetBye = { "Grow well", "Walk gently", "The wilds keep you" }
-local greetMorning, greetEvening, greetNight = { "Good morning. The grove stirs" }, { "Good evening. The wilds settle" }, { "Good night. Sleep beneath the stars", "Rest in the grove's shade" }
-local greetWhatNews = { "what does the wild tell you", "what troubles the grove", "speak, what do you need", "what stirs in you", "what is it" }
+local greetHello = { "Nature's greetings", "Well met", "The grove welcomes you", "Peace of the wilds to you", "The wild turns its eye to you", "Peace among the roots" }
+local greetBye = { "Grow well", "Walk gently", "The wilds keep you", "May your roots run deep" }
+local greetMorning, greetEvening, greetNight = { "Good morning. The grove stirs", "Good morning. The dew still clings to the leaves" }, { "Good evening. The wilds settle", "Good evening. The canopy settles" }, { "Good night. Sleep beneath the stars", "Rest in the grove's shade", "Good night. The owls keep their watch" }
+local greetWhatNews = { "what does the wild tell you", "what troubles the grove", "speak, what do you need", "what stirs in you", "what is it", "what does the grove ask of you", "tell me what stirs" }
 local normal = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "friends" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -96,6 +96,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "run", "race the wind" }, { "fight", "defend the balance" }, { "kill", "fell" },
   { "angry", "stormy" }, { "mad", "stormy" }, { "happy", "in full bloom" }, { "tired", "wilted" }, { "weary", "wilted" },
   { "gold", "offerings" }, { "money", "offerings" }, { "hurry", "swiftly, kin" }, { "afraid", "unsettled" }, { "scared", "unsettled" },
+  { "danger", "peril" }, { "forest", "deep wood" }, { "season", "turning" },
 }))
 
 local thick = E.Compile({
@@ -103,7 +104,7 @@ local thick = E.Compile({
   { "please", "if the balance allows" }, { "going to", "shall" }, { "want to", "wish to" },
 })
 
-local preface = { "As the Druids of the Claw teach,", "As the seasons turn,", "The Wilds remember:" }
+local preface = { "As the Druids of the Claw teach,", "As the seasons turn,", "The Wilds remember:", "The grove bears witness:" }
 
 -- Calm and rooted: questions asked gently, exclamations in wonder, suggestions as counsel.
 local sentenceStyles = {

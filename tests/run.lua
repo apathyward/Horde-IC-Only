@@ -81,6 +81,14 @@ check("undead jaw", many("undead", "light", "that is right", "[Tt]het"))
 check("undead apothecary", many("undead", "apothecary", "yes, I'm sick", "[Yy]esss"))
 check("undead thick readable", many("undead", "heavy", "the dead walk tonight", "[Dd]kead"))
 check("undead thick drops articles", not E.Speak("undead", "heavy", "the dead", 255, { ic = false }):lower():find("^the"))
+check("undead scourge hello is collective, not generic", many("undead", "scourge", "hello", "[Ww]e") or many("undead", "scourge", "hello", "[Tt]he will"))
+check("undead scourge keeps supplied name", many("undead", "scourge", "my name is Bob", "Bob"))
+check("undead scourge no error", (function()
+  for _ = 1, 40 do
+    assert(type(E.Speak("undead", "scourge", "how are you today?", 255, { ic = true })) == "string")
+  end
+  return true
+end)())
 
 -- Bear: third person, no articles/be-verbs/plurals/adverbs, cubs, everybear
 UnitName = function() return "Barry" end
@@ -570,7 +578,7 @@ do
     local t = says("dwarf", "yes"); check("dwarf yes is aye: " .. t, t:lower():find("aye", 1, true) ~= nil)
     t = says("dwarf", "brb"); check("dwarf brb: " .. t, t:lower():find("wee") or t:lower():find("horses") or t:lower():find("ale"))
     t = says("human", "omg"); check("human omg is Light: " .. t, t:find("Light") or t:find("Heavens") or t:find("Remarkable"))
-    t = says("nightelf", "bye"); check("nightelf bye: " .. t, t:find("Elune") or t:find("Ande'thoras") or t:find("moonrise") or t:find("Farewell"))
+    t = says("nightelf", "bye"); check("nightelf bye: " .. t, t:find("Elune") or t:find("Ande'thoras") or t:find("moonrise") or t:find("Farewell") or t:find("forest") or t:find("gently"))
     t = says("gnome", "heal me"); check("gnome heal: " .. t, t:lower():find("integrity") or t:lower():find("repairs") or t:lower():find("ow,"))
     t = says("dwarf", "I can't do that", false); check("dwarf cannae: " .. t, t:find("cannae"))
     t = says("nightelf", "I can't do that", false); check("nightelf uncontracts: " .. t, t:find("cannot"))
@@ -678,7 +686,7 @@ do
     local t = says("troll", "hello"); check("troll hello is troll-ish: " .. t, t:lower():find("mon", 1, true) ~= nil)
     t = says("troll", "hey"); check("troll hey not bare ho: " .. t, t:lower():find("mon", 1, true) ~= nil)
     t = says("troll", "bye"); check("troll bye not farewell: " .. t, not t:lower():find("farewell", 1, true))
-    t = says("orc", "hi"); check("orc hi is orcish: " .. t, t:find("Throm%-ka") or t:find("Lok'tar") or t:find("Strength"))
+    t = says("orc", "hi"); check("orc hi is orcish: " .. t, t:find("Throm%-ka") or t:find("Lok'tar") or t:find("Strength") or t:find("Horde"))
     t = says("tauren", "hey"); check("tauren hey not ho: " .. t, t:lower() ~= "ho." and t:lower() ~= "ho")
     t = says("cat", "yo"); check("cat yo not hail: " .. t, not t:lower():find("^hail"))
   end

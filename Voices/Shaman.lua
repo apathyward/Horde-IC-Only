@@ -61,10 +61,10 @@ local everyday = {
 }
 -- Greetings and partings in this voice's own idiom. They go first in the table so they win
 -- over the lexicon's generic forms (hello/hi -> greetings, hey/yo -> ho/hail, bye -> farewell).
-local greetHello = { "The elements greet you", "Well met", "The spirits are with you", "The winds bring you well" }
-local greetBye = { "Walk with the elements", "The earth hold you", "May the winds guide you" }
-local greetMorning, greetEvening, greetNight = { "Good morning. The fire spirit wakes" }, { "Good evening. The earth settles" }, { "Good night. The ancestors watch", "Rest. The spirits keep the fire" }
-local greetWhatNews = { "what do the elements say", "what troubles the spirits", "speak, what is wrong", "what do you need of me", "what stirs" }
+local greetHello = { "The elements greet you", "Well met", "The spirits are with you", "The winds bring you well", "The ancestors greet you", "Balance to you, kin" }
+local greetBye = { "Walk with the elements", "The earth hold you", "May the winds guide you", "The elements keep you steady", "Until the spirits bring us together" }
+local greetMorning, greetEvening, greetNight = { "Good morning. The fire spirit wakes", "Morning. The winds are calm", "The earth wakes with you. Good morning" }, { "Good evening. The earth settles", "Evening. The fire spirit settles", "The water stills at dusk" }, { "Good night. The ancestors watch", "Rest. The spirits keep the fire", "The ancestors watch through the night", "Sleep; the earth holds you" }
+local greetWhatNews = { "what do the elements say", "what troubles the spirits", "speak, what is wrong", "what do you need of me", "what stirs", "what do the ancestors say", "what calls for balance" }
 local normal = E.Compile(E.Everyday(everyday, {
   { "you all", { "all of you", "kin" } }, -- yall / y'all / you guys arrive here as "you all"
   { "hello there", greetHello }, { "hello", greetHello }, { "hi there", greetHello }, { "hi", greetHello }, { "hiya", greetHello }, { "hey there", greetHello }, { "hey", greetHello }, { "howdy", greetHello }, { "yo", greetHello }, { "greetings", greetHello }, { "hail", greetHello }, { "ho", greetHello }, { "well met", greetHello },
@@ -86,7 +86,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "yes", "aye" }, { "aye", "aye" }, { "ok", "the elements agree" }, { "okay", "the elements agree" },
   { "very well", "the elements agree" }, { "alright", "the elements agree" }, { "all right", "the elements agree" },
   { "sure", "aye" }, { "indeed", "aye" }, { "no", "the elements refuse" },
-  { "thank you", "the elements thank you" }, { "thanks", "the elements thank you" },
+  { "thank you", { "the elements thank you", "the spirits thank you", "the elements favor that kindness", "my thanks, kin" } }, { "thanks", { "the elements thank you", "the spirits thank you", "the elements favor that kindness", "my thanks, kin" } },
   { "sorry", "my apologies, kin" }, { "my apologies", "my apologies, kin" },
   { "good luck", "may the elements favor you" }, { "see you later", "until the elements bring us together again" },
   { "wow", "by earth and fire" }, { "ha", "heh" }, { "ha ha", "heh heh" }, { "heh", "heh" },
@@ -96,6 +96,7 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "fight", "call upon the elements" }, { "kill", "lay to rest" }, { "angry", "turbulent" }, { "mad", "turbulent" },
   { "happy", "balanced and glad" }, { "tired", "spirit-worn" }, { "weary", "spirit-worn" },
   { "gold", "trinkets" }, { "money", "trinkets" }, { "hurry", "swiftly, kin" }, { "afraid", "unsettled" }, { "scared", "unsettled" },
+  { "ritual", "rite" },
 }))
 
 local thick = E.Compile({
@@ -104,7 +105,7 @@ local thick = E.Compile({
   { "going to", "shall" }, { "want to", "wish to" },
 })
 
-local preface = { "As the Earthen Ring teaches,", "By earth and fire,", "The ancestors whisper:" }
+local preface = { "As the Earthen Ring teaches,", "By earth and fire,", "The ancestors whisper:", "The spirits say:", "As the winds carry it," }
 
 -- Elemental and ancestral: questions put to the elements, exclamations elemental, suggestions guided.
 local sentenceStyles = {
