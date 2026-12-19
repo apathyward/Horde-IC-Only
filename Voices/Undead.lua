@@ -278,6 +278,7 @@ local apothecary = E.Compile(E.Everyday(everyday, {
   { "plague", "the Blight" }, { "great", "splendid" }, { "awesome", "marvelous" },
   { "idea", "hypothesis" }, { "try", "attempt" }, { "wait", "be patient" },
   { "secret", "classified research" }, { "corpse", "specimen" }, { "disease", "affliction" }, { "cure", "treatment" },
+  { "laugh", { "*a delighted cackle*", "oh, splendid madness", "*unsettling giggle*" } },
 }))
 
 local function hissWords(w)
@@ -287,8 +288,8 @@ local function hissWords(w)
   end
 end
 
-local openers = { "Ah.", "Mmm.", "Fascinating.", "Splendid." }
-local closers = { "How fascinating.", "For science.", "Marvelous.", "The Dark Lady watches." }
+local openers = { "Ah.", "Mmm.", "Fascinating.", "Splendid.", "Oh, how delicious.", "*gleeful cackle*" }
+local closers = { "How fascinating.", "For science.", "Marvelous.", "The Dark Lady watches.", "The possibilities are endless.", "Simply delightful work." }
 
 -- Precise and faintly sinister: questions are probing, exclamations relished, suggestions proposed.
 local apothecaryStyles = {
@@ -437,6 +438,135 @@ local function scourgeSpeech(text, ctx, kind)
   return s
 end
 
+-- lich: the haughty, grandiose, individual villain-overlord register, the opposite of
+-- scourge's cold hive-mind "we/our/us" - a singular, proud "I/my/me", condescending toward
+-- mortals. Pure word-swap + grammar, no phonetic mangling function and no pronoun
+-- collectivization, unlike the voices above. Every canned reply is a complete, finished line
+-- on its own (no `_tails` vocative mechanic), and greeting-style canned replies are gated
+-- `whole = true` so they only replace a standalone clause, not a fragment inside a longer
+-- sentence. Does not reuse E.Nicknames("undead"): that pass turns "human" into "Freshmeat",
+-- which leans Forsaken/raw-material and doesn't fit a singular proud villain.
+---------------------------------------------------------------------------
+local lichHello = { "ah, a mortal approaches my domain", "rise. I permit this audience", "you stand before the deathless. how quaint", "well. someone still draws breath to greet me", "kneel not. I merely indulge your presence today" }
+local lichBye = { "go. immortality does not wait on farewells", "flee back to your short little life", "until I will it otherwise, you are dismissed", "run along. eternity has no patience for goodbyes", "depart. I have conquered more pressing matters" }
+local lichMorning, lichEvening, lichNight = { "another dawn you were fortunate to see", "morning again. I have not slept in centuries, nor needed to" }, { "the evening suits me. darkness flatters the deathless", "evening falls. I merely allow it" }, { "sleep well, mortal. I shall still be here come morning", "rest. I shall outlast the night" }
+local lichWhatNews = { "report to me. I am listening for now", "speak your news. I may find it worthy", "tell me something worthy of my attention", "what troubles you reaches my ears eventually anyway" }
+local lichHowAreYou = { "magnificent as ever. And you", "I have never been better. I am incapable of being otherwise", "death agreed with me centuries ago", "flawless, as always. your turn, mortal" }
+local lichNiceToMeet = { "a new mortal to remember, however briefly", "how charming. I shall try to recall your name", "noted. you are now acquainted with greatness", "delighted, in the manner the deathless allow themselves" }
+-- Prefix rule, not a whole-clause reply: "my name is Arthas" keeps "Arthas" attached after the
+-- chosen prefix. Unlike the other voices' "my name is" rules, this one is only applied when a
+-- name actually follows the trigger (see lichSpeech below) - a bare "my name is" would leave a
+-- prefix like "I permit you to call me" dangling with nothing to introduce.
+local lichMyNameIs = { "they once called me", "in my former life I answered to", "history remembers me as", "I permit you to call me", "lesser tongues once knew me as" }
+
+-- Everyday replies in this voice's own idiom; E.Everyday maps them onto the common triggers
+-- (yes/no, lol, brb, gg, heal me, wait...) and the lexicon's neutral forms of them.
+local everydayLich = {
+  yes = { "indeed", "obviously, yes", "it is as I say" },
+  no = { "no. I have decided", "certainly not", "I think not, mortal" },
+  ok = { "very well. I allow it", "so be it, as it must be", "granted" },
+  nice = { "how charming", "delightful, by mortal standards", "acceptable, I admit" },
+  laugh = { "*a low, amused laugh*", "how amusing you are", "*I permit myself a smile*" },
+  careful = { "do be careful, little mortal", "mind yourself. I would hate to lose an audience", "tread carefully. I am watching" },
+  behind = { "something stands behind you", "turn around, mortal" },
+  heal = { "mend me, and be quick about it", "I require healing. See to it", "tend to me, if you would be so devoted" },
+  mana = { "my power wanes. Attend to it", "I am momentarily diminished" },
+  back = { "I have returned, as I always do", "behold, I am back" },
+  brb = { "I shall return. I always do", "a brief absence. do not grow comfortable" },
+  afk = { "I am stepping away. Mortal matters can wait", "attend yourselves a moment. I shall return" },
+  wp = { "adequately done", "well fought, for a mortal", "passable, truly" },
+  yw = { "you are welcome, as expected", "of course I helped. I am magnificent" },
+  idk = { "even I do not trouble myself with that", "a trivial question, and still unanswered" },
+  agree = { "naturally, I agree", "as I already knew", "correct, as ever" },
+  maybe = { "perhaps, if it amuses me", "I shall decide in time" },
+  ofcourse = { "as I would expect", "naturally, as always" },
+  noway = { "never. I forbid it", "absolutely not" },
+  really = { "is that so", "truly? how quaint" },
+  wow = { "how unexpectedly grand", "how delightfully surprising" },
+  damn = { "how irritating, briefly", "a minor inconvenience" },
+  ohno = { "how unfortunate for you", "this bodes poorly, for someone" },
+  stop = { "cease, mortal", "enough of that" },
+  go = { "proceed. I am watching", "onward. I shall observe" },
+  attack = { "destroy them. I shall watch with interest", "strike. I find this entertaining" },
+  run = { "flee if you must. I will remain", "run along, little mortal" },
+  whatever = { "it hardly concerns me", "as you like. It changes nothing" },
+  friend = { "supplicant", "loyal mortal", "favored one" },
+  friends = { "my chosen few", "those I tolerate", "the gathered mortals" },
+  please = { "I request it", "do this at my request" },
+  wait = { "patience, mortal. I have eternity", "wait. I seldom do" },
+  help = { "assist me, and be grateful for the opportunity", "lend aid. I shall remember it" },
+  ready = { "I am always ready", "prepared, as ever" },
+  where = { "where have you wandered", "where do you stand, mortal" },
+  follow = { "follow, if you can keep pace", "walk behind me" },
+  omw = { "I am coming. Patience, mortal", "I approach, as befits royalty" },
+  inc = { "they come. how exciting", "incoming. finally, some entertainment" },
+  sorry = { "I rarely apologize, but very well", "an oversight, nothing more" },
+  wb = { "welcome back to my presence", "ah, you return" },
+  welcome = { "welcome to my domain, mortal", "enter. I allow it" },
+  goodluck = { "may fortune favor you, mortal", "I wish you the fortune you require" },
+  gtg = { "I am needed elsewhere, as always", "duties call, even for the deathless" },
+  fight = { "to battle. I shall enjoy this", "fight. I will be watching closely" },
+  why = { "why indeed", "a fair question, for a mortal" },
+  what = { "what is it now", "speak plainly, mortal" },
+  howlong = { "how long must I wait", "how much longer must I wait, mortal" },
+  who = { "who is the one in question", "name the one in question" },
+  anyone = { "is anyone else present", "who else dares approach" },
+  thanks = { "you have earned my regard", "a rare acknowledgment from me", "you have my rare gratitude" },
+}
+
+local lich = E.Compile(E.Everyday(everydayLich, {
+  { "hello there", lichHello, whole = true }, { "hello", lichHello, whole = true }, { "hi there", lichHello, whole = true }, { "hi", lichHello, whole = true }, { "hiya", lichHello, whole = true }, { "hey there", lichHello, whole = true }, { "hey", lichHello, whole = true }, { "howdy", lichHello, whole = true }, { "yo", lichHello, whole = true }, { "greetings", lichHello, whole = true }, { "hail", lichHello, whole = true }, { "ho", lichHello, whole = true }, { "well met", lichHello, whole = true },
+  { "goodbye", lichBye, whole = true }, { "bye", lichBye, whole = true }, { "farewell", lichBye, whole = true }, { "see you later", lichBye, whole = true }, { "see you", lichBye, whole = true }, { "until next time", lichBye, whole = true }, { "cya", lichBye, whole = true },
+  { "good morning", lichMorning, whole = true }, { "good day", lichMorning, whole = true }, { "good evening", lichEvening, whole = true }, { "good afternoon", lichEvening, whole = true }, { "good night", lichNight, whole = true },
+  { "what news", lichWhatNews, whole = true }, { "how fare you", lichWhatNews, whole = true },
+  { "how are you", lichHowAreYou, whole = true }, { "how are you today", lichHowAreYou, whole = true }, { "how are you doing", lichHowAreYou, whole = true }, { "how's it going", lichHowAreYou, whole = true }, { "how is it going", lichHowAreYou, whole = true },
+  -- "what's up" -> "what is up" once E.Uncontract runs, so both forms are registered explicitly.
+  { "what's up", lichWhatNews, whole = true }, { "what is up", lichWhatNews, whole = true },
+  { "nice to meet you", lichNiceToMeet, whole = true }, { "pleased to meet you", lichNiceToMeet, whole = true },
+  -- These two intentionally duplicate triggers the generated everyday "who"/"ready" groups
+  -- already produce and must precede them: the generated "who are you" reply asks the
+  -- listener's identity (reversed) and "are we ready" is a question the generated "ready"
+  -- reply answers as a flat statement. Both win the equal-length tie by array order.
+  { "who are you", { "who stands before me", "give me your name" }, whole = true },
+  { "are we ready", { "are you prepared to proceed", "is everything prepared" }, whole = true },
+}))
+-- "my name is" is compiled separately so lichSpeech can skip it entirely when no name follows.
+local lichMyNameIsRule = E.Compile({ { "my name is", lichMyNameIs } })
+
+local lichExclamationTails = { "how magnificent of me.", "I do so enjoy this." }
+
+local lichOpeners = { "Behold.", "Attend me.", "I speak, mortal.", "Hear this, and be grateful." }
+local lichClosers = { "I am magnificent after all.", "Such is the nature of the deathless.", "Mortality is such a limitation.", "I remain superior as ever." }
+
+local function lichSpeech(text, ctx, kind)
+  local s = E.Apply(text, E.Uncontract)
+  -- Only rewrite "my name is" when a name actually follows it; a bare "my name is" is left
+  -- unchanged rather than producing an unfinished prefix like "I permit you to call me".
+  if s:lower():find("my name is%s+%S") then
+    s = E.Apply(s, lichMyNameIsRule)
+  end
+  s = E.Apply(s, lich)
+  -- a trailed-off "..." reply reads better without the comma the rest of the line still
+  -- carries ("..., nice mount" -> "... nice mount"), same fix Cold.lua's applyTone uses.
+  s = s:gsub("^(%.%.%.),%s*", "%1 ")
+  -- Hand-applied exclamation tail: E.ApplySentenceStyle's tail branch does not insert a
+  -- boundary mark of its own, so this checks E.EndsWithMark itself, same idiom scourgeSpeech's
+  -- tail branch uses above. No question/suggestive leads: a canned reply's own syntax cannot
+  -- safely be distinguished from the original text's, so none are attempted here.
+  if ctx.extras and kind == "exclamation" and math.random() < 0.25 then
+    if not E.EndsWithMark(s) then s = s .. "." end
+    s = s .. " " .. E.Pick(lichExclamationTails)
+  end
+  if ctx.extras then
+    if math.random() < 0.3 then s = E.Pick(lichOpeners) .. " " .. s end
+    if math.random() < 0.3 then
+      if not E.EndsWithMark(s) then s = s .. "." end
+      s = s .. " " .. E.Pick(lichClosers)
+    end
+  end
+  return s
+end
+
 local genderSwaps = {
   female = { kinsman = "kinswoman" },
   male = { kinswoman = "kinsman" },
@@ -444,14 +574,15 @@ local genderSwaps = {
 
 ns.RegisterVoice({
   key = "undead", label = "Undead", kind = "race", raceTokens = { "Scourge", "Undead" }, faction = "Horde",
-  levels = { "light", "heavy", "apothecary", "scourge" },
-  levelNotes = { normal = "Locked jaw", thick = "Gutterspeak (clicks and clacks)", apothecary = "Royal Apothecary Society", scourge = "Scourge thrall-speech (hive-mind)" },
+  levels = { "light", "heavy", "apothecary", "scourge", "lich" },
+  levelNotes = { normal = "Locked jaw", thick = "Gutterspeak (clicks and clacks)", apothecary = "Royal Apothecary Society", scourge = "Scourge thrall-speech (hive-mind)", lich = "Lich: haughty overlord" },
   translate = function(text, level, ctx)
     local kind = E.SentenceType(text)
     local s
     if level == "heavy" then s = thickSpeech(text, ctx, kind)
     elseif level == "apothecary" then s = apothecarySpeech(text, ctx, kind)
     elseif level == "scourge" then s = scourgeSpeech(text, ctx, kind)
+    elseif level == "lich" then s = lichSpeech(text, ctx, kind)
     else s = normalSpeech(text, ctx, kind) end
     if ctx.targetGender then s = E.AddressForTarget(s, ctx.targetGender, genderSwaps) end
     return s

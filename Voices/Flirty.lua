@@ -104,6 +104,17 @@ local normal = E.Compile(E.Everyday(everyday, {
   { "tired", "worn out, but still radiant" }, { "weary", "worn out, but still radiant" },
   { "gold", "a little something" }, { "money", "a little something" },
   { "hurry", "quickly now, darling" }, { "afraid", "a little flustered" }, { "scared", "a bit weak in the knees" },
+  -- Playful, PG-13 misreadings: an innocent chat phrase gets a wink-and-a-nudge reply instead
+  -- of a straight answer. Whole-clause gated and chance-limited so this stays occasional, not
+  -- constant, and never rewrites the player's actual words mid-sentence. Triggers use the
+  -- uncontracted form ("that is") since E.Uncontract runs before this table.
+  { "that is hard", { "Is it now? How intriguing, darling", "Oh? Do tell" }, whole = true, chance = 0.5 },
+  { "that is tough", { "Is it now? How intriguing, darling", "Oh? Do tell" }, whole = true, chance = 0.5 },
+  { "nice package", { "Why, thank you for noticing, darling", "Flattery will get you everywhere" }, whole = true, chance = 0.5 },
+  { "i have wood", { "Do you now? How convenient, darling", "Well, aren't you handy" }, whole = true, chance = 0.5 },
+  { "my staff broke", { "Oh dear, we'll have to find you a new one", "I'm sure it has some life left in it" }, whole = true, chance = 0.5 },
+  { "that is a big one", { "Is it now, darling", "My, my" }, whole = true, chance = 0.5 },
+  { "big pull", { "Ooh, aren't we ambitious", "I do love a bold move, darling" }, whole = true, chance = 0.5 },
 }))
 
 local thick = E.Compile({

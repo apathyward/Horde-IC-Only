@@ -35,7 +35,50 @@ Warm, Cold). Every file registers itself with the shared engine in `Loom/Loom.lu
   a final word-level gsub over the fully-translated string, using `E.MatchCase` to preserve case,
   gated on `ctx.targetGender` being set so unknown targets keep today's default wording unchanged.
 
-## Adding a new voice
+## Multiple levels per voice
+Most voices only expose `"light"`/`"heavy"`, but a voice can register more entries in its
+`levels` array plus matching `levelNotes` (short description shown in the Settings UI dropdown -
+no separate UI code needed, both are read dynamically by `Interface/Panel.lua`'s level dropdown
+and `E.LevelValid` in `Loom/Loom.lua`). `Voices/Undead.lua` is the example to copy: it has 5
+levels - `"light"` (locked jaw), `"heavy"` (Gutterspeak), `"apothecary"` (Royal Apothecary
+Society - clinical/courteous, now with a touch of unhinged mad-scientist flavor), `"scourge"`
+(a cold, passive, collective hive-mind register - "we"/"our"/"us", no sense of individuality,
+mindless-thrall-under-the-Lich-King flavor), and `"lich"` (a haughty, grandiose, singular
+villain-overlord register - "I"/"my"/"me", condescending toward "mortals", the opposite number
+of scourge). Each extra level gets its own dedicated `xSpeech(text, ctx, kind)` function with its
+own vocabulary/everyday table, greeting arrays, sentence-style handling, and opener/closer
+arrays, wired into the voice's `translate` function via an `elseif level == "..."` branch.
+
+## Known engine pitfalls to avoid when adding to any voice
+- **No generic `_tails` suffix arrays appended indiscriminately** to every reply - they can
+  double up with an unrelated word swap on the same line (e.g. a "trail"-themed greeting next to
+  a `friend` -> `trail-mate` swap produced "trail trail-mate" - fixed in `Voices/Hunter.lua`).
+  Keep every canned reply a complete, standalone line instead.
+- **Sentence-style leads/tails must be complete, grammatical sentences on their own** - a
+  dangling fragment like "I propose we" stacked in front of an already-complete canned reply
+  reads as broken grammar. If a tail needs to follow text that might not already end in
+  punctuation, insert a boundary explicitly (`if not E.EndsWithMark(s) then s = s .. "." end`)
+  before appending it, rather than relying on `E.ApplySentenceStyle`'s tail mechanism to add one.
+- **Keep vocabulary swaps narrow/safe** - don't blanket-replace common words that have many valid
+  everyday meanings (e.g. `person`, `dead`, `kill`, `corpse`) just to chase flavor; it breaks
+  ordinary sentences containing that word. Prefer flavoring greetings/canned replies/openers
+  instead of mid-sentence noun/verb swaps when the word has broad legitimate use.
+- **`whole = true` rules only fire when the matched phrase is a genuine clause** - bounded by
+  start-of-string/punctuation on both sides with no intervening words, and the punctuation must
+  immediately follow with no space (see `Loom/Loom.lua`'s `E.Apply`). A multi-word `whole` trigger
+  like `"that is hard"` only matches when the player's message is literally that clause (e.g.
+  "That's hard." - note `E.Uncontract` runs before a voice's own table, so write triggers in their
+  *uncontracted* form), not when it's buried mid-sentence. This is also how `Voices/Flirty.lua`'s
+  playful, PG-13 "innuendo" replies work (`that is hard`, `nice package`, etc.) - occasional,
+  chance-gated misreadings of a whole clause, never a mid-sentence word swap, so they can't ever
+  break grammar.
+- **Check `E.Everyday`/explicit-rule precedence before adding `everyday.X`**: explicit rules in a
+  voice's own table win ties against generated `E.Everyday` rules by array order, so adding a new
+  `everyday.thanks` entry does nothing if that voice already has its own explicit `thanks` rule
+  elsewhere - add new reply variety to the *existing* rule's array instead, or add an explicit
+  override ahead of the generated rule in the table passed to `E.Everyday`.
+
+
 1. Copy the shape of a similar existing voice file.
 2. Register it in `RPMaxxer.toc`'s file list (after `Loom/Loom.lua` and the `Lexicon/*.lua` files).
 3. Add it to whatever selection list surfaces it in `Interface/Panel.lua` and `Data/Settings.lua`

@@ -89,6 +89,21 @@ check("undead scourge no error", (function()
   end
   return true
 end)())
+check("undead lich hello is haughty and singular, not collective", many("undead", "lich", "hello", "[Ii]%f[%A]") or many("undead", "lich", "hello", "mortal"))
+check("undead lich hello has no stray collective pronoun", (function()
+  for _ = 1, 40 do
+    if E.Speak("undead", "lich", "hello", 255, { ic = false }):lower():find("%f[%a]we%f[%A]") then return false end
+  end
+  return true
+end)())
+check("undead lich who are you is not reversed", many("undead", "lich", "who are you?", "[Ww]ho stands before me") or many("undead", "lich", "who are you?", "give me your name"))
+check("undead lich keeps supplied name", many("undead", "lich", "my name is Bob", "Bob"))
+check("undead lich no error", (function()
+  for _ = 1, 40 do
+    assert(type(E.Speak("undead", "lich", "how are you today?", 255, { ic = true, extras = true })) == "string")
+  end
+  return true
+end)())
 
 -- Bear: third person, no articles/be-verbs/plurals/adverbs, cubs, everybear
 UnitName = function() return "Barry" end
